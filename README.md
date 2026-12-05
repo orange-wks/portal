@@ -1,7 +1,7 @@
 # orange-wks portal
 
 orangeの活動・記事・作品をまとめるポータルサイト。
-https://orange-wks.github.io/portal/
+https://orangewks.com/
 
 ## ワークフロー
 
