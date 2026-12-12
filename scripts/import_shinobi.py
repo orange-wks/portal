@@ -106,7 +106,7 @@ def clean_body_html(raw_html):
     return html.strip()
 
 
-SITE_URL = "https://orange-wks.github.io/portal"
+SITE_URL = "https://orangewks.com"
 
 def build_article_html(title, date, tags, body_html, source_url, slug):
     tags_html = "".join(f'<span class="article-tag">{t}</span>' for t in tags)

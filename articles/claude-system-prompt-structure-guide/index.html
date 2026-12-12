@@ -6,10 +6,10 @@
   <title>流出? ClaudeOpus4.7のSystemプロンプト、本人や他LLMに見せてみた — 構造分析 + 付き合い方</title>
   <meta property="og:title" content="流出? ClaudeOpus4.7のSystemプロンプト、本人や他LLMに見せてみた — 構造分析 + 付き合い方">
   <meta property="og:description" content="TL;DR CL4R1T4S に投稿された「Claude Opus 4.7 のシステムプロンプト」を、4.6 / 裸の 4.7 / Agent SDK 4.7 / Codex / Qwen の 6 モデル環境で対照実験した 構造・方針レベル（階層・検索ファースト・著作権ルール・フォーマット規定）は本...">
-  <meta property="og:image" content="https://orange-wks.github.io/portal/assets/ogp.jpg">
-  <meta property="og:url" content="https://orange-wks.github.io/portal/articles/claude-system-prompt-structure-guide/">
+  <meta property="og:image" content="https://orangewks.com/assets/ogp.jpg">
+  <meta property="og:url" content="https://orangewks.com/articles/claude-system-prompt-structure-guide/">
   <meta property="og:type" content="article">
-  <meta name="twitter:image" content="https://orange-wks.github.io/portal/assets/ogp.jpg">
+  <meta name="twitter:image" content="https://orangewks.com/assets/ogp.jpg">
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="../../assets/article.css">
 </head>
@@ -209,7 +209,7 @@
 <p data-line="340" class="code-line">Claude は自分のシステムプロンプトをユーザーには見せませんし、ユーザーからの指示と混ぜて扱います。だから**「前回と同じ感じで」は前回のシステムプロンプト指示が今回のそれと一致しないと再現しない**。再現性が欲しい作業は、フォーマット・長さ・文体を都度明示するのが最も安定します。</p>
 <h3 id="tip-12%3A-memory_user_edits-%E3%81%AB%E8%87%AA%E5%88%86%E3%81%AE%E4%BD%9C%E6%A5%AD%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3%E3%82%92%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B" data-line="342" class="code-line">
 <a class="header-anchor-link" href="#tip-12%3A-memory_user_edits-%E3%81%AB%E8%87%AA%E5%88%86%E3%81%AE%E4%BD%9C%E6%A5%AD%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3%E3%82%92%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B" aria-hidden="true"></a> Tip 12: <code>memory_user_edits</code> に自分の作業パターンを登録する</h3>
-<p data-line="344" class="code-line">AI コーディングを繰り返しているうちに、自分なりの「安定する作業パターン」が確立されてくることがあります。筆者の場合、古い設計仕様をコンテキストから物理的に排除する運用を「<strong>養生パターン</strong>」と呼んでおり（詳細は別記事 <a href="https://orange-wks.github.io/portal/articles/yojo-pattern-shadow-mask-for-ai-coder/" target="_blank" rel="nofollow noopener noreferrer">Yojo（養生）パターン — AI コーダーにシャドーマスクをつける</a> 参照）、こうした自分固有の流儀を <code>memory_user_edits</code> に登録しておくと、新しいセッションでもデフォルトで採用されます。「このユーザーは X パターンを採用している」の一文が記憶に入っているだけで、挙動の安定性が大きく変わります。</p>
+<p data-line="344" class="code-line">AI コーディングを繰り返しているうちに、自分なりの「安定する作業パターン」が確立されてくることがあります。筆者の場合、古い設計仕様をコンテキストから物理的に排除する運用を「<strong>養生パターン</strong>」と呼んでおり（詳細は別記事 <a href="https://orangewks.com/articles/yojo-pattern-shadow-mask-for-ai-coder/" target="_blank" rel="nofollow noopener noreferrer">Yojo（養生）パターン — AI コーダーにシャドーマスクをつける</a> 参照）、こうした自分固有の流儀を <code>memory_user_edits</code> に登録しておくと、新しいセッションでもデフォルトで採用されます。「このユーザーは X パターンを採用している」の一文が記憶に入っているだけで、挙動の安定性が大きく変わります。</p>
 <hr data-line="346" class="code-line">
 <h2 id="6.-%E3%81%BE%E3%81%A8%E3%82%81-%E2%80%94-1-%E5%88%86%E3%81%A7%E6%8C%AF%E3%82%8A%E8%BF%94%E3%82%8B" data-line="348" class="code-line">
 <a class="header-anchor-link" href="#6.-%E3%81%BE%E3%81%A8%E3%82%81-%E2%80%94-1-%E5%88%86%E3%81%A7%E6%8C%AF%E3%82%8A%E8%BF%94%E3%82%8B" aria-hidden="true"></a> 6. まとめ — 1 分で振り返る</h2>
