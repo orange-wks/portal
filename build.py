@@ -24,10 +24,14 @@ def load_articles():
     articles.sort(key=lambda a: a.get('date', '0000-00-00'), reverse=True)
     return articles
 
+def is_external(url):
+    """url が別サイトを指すときだけ新しいタブで開く。サイト内のページ（例: mathdesk/）は同じタブ。"""
+    return bool(url) and url.startswith(('http://', 'https://'))
+
 def render_card(article):
     tags_html = ''.join(f'<span class="card-tag">{t}</span>' for t in article.get('tags', []))
     href = article.get('url') or f"articles/{article['_dir']}/"
-    target = ' target="_blank" rel="noopener"' if article.get('url') else ''
+    target = ' target="_blank" rel="noopener"' if is_external(article.get('url')) else ''
     platform = article.get('platform', '')
     badge = f'<span class="card-badge card-badge--{platform.lower()}">{platform}</span>' if platform else ''
     cover_src = article['cover'] if article['cover'].startswith('assets/') else f"articles/{article['_dir']}/{article['cover']}"
@@ -47,7 +51,7 @@ def render_card(article):
 def render_compact_item(article):
     tags_html = ''.join(f'<span class="card-tag">{t}</span>' for t in article.get('tags', []))
     href = article.get('url') or f"articles/{article['_dir']}/"
-    target = ' target="_blank" rel="noopener"' if article.get('url') else ''
+    target = ' target="_blank" rel="noopener"' if is_external(article.get('url')) else ''
     platform = article.get('platform', '')
     badge = f'<span class="card-badge card-badge--{platform.lower()}">{platform}</span>' if platform else ''
     return f'''    <a class="compact-item" href="{href}"{target}>
