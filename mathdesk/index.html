@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MathDesk — 数学を、攻略できる世界に。</title>
+<meta name="description" content="分からないところを先生に聞く。地図で前の単元までたどる。テストで「できるようになった」を確かめる。共通テストの数学と、その前提の中学・小学の内容を扱う学習アプリです。">
+<meta property="og:title" content="MathDesk — 数学を、攻略できる世界に。">
+<meta property="og:description" content="分からないところを先生に聞く。地図で前の単元までたどる。テストで「できるようになった」を確かめる。共通テストの数学と、その前提の中学・小学の内容を扱う学習アプリです。">
+<meta property="og:image" content="https://orangewks.com/assets/ogp.jpg">
+<meta property="og:url" content="https://orangewks.com/mathdesk/">
+<meta property="og:type" content="website">
+<meta name="twitter:image" content="https://orangewks.com/assets/ogp.jpg">
+<meta name="twitter:card" content="summary">
+<style>
+  :root {
+    --bg: #0f172a; --surface: #1f2b40; --raised: #334155; --line: #3a4660;
+    --text: #f4f1e6; --sub: #d4d1c6; --muted: #7d879c;
+    --teal: #14b8a6; --teal-edge: #0f766e; --cta: #f5a524; --cta-edge: #b97a10; --gold: #ffd166;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Inter", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+    line-height: 1.75; font-size: 16px; -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  header.top { border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; gap: 14px; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; letter-spacing: .02em; }
+  .brand img { width: 40px; height: 40px; margin: 0 -4px; }
+  .chip { font-size: 12px; color: var(--gold); border: 1px solid rgba(255,209,102,.45); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+  header.top nav { margin-left: auto; display: flex; gap: 22px; font-size: 14px; color: var(--sub); }
+  header.top .contact { margin-left: 18px; font-size: 14px; font-weight: 700; color: var(--teal); border: 1px solid var(--teal); border-radius: 10px; padding: 6px 14px; white-space: nowrap; }
+
+  .btn { display: inline-block; font-weight: 800; border-radius: 12px; padding: 13px 26px; font-size: 16px; }
+  .btn.primary { background: var(--cta); color: #0f172a; box-shadow: 0 4px 0 var(--cta-edge); }
+  .btn.ghost { border: 1px solid var(--line); color: var(--text); background: var(--surface); }
+
+  .hero { padding: 56px 0 64px; background: radial-gradient(900px 480px at 78% 20%, rgba(20,184,166,.16), transparent 70%); }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 40px; align-items: center; }
+  .eyebrow { color: var(--teal); font-weight: 700; font-size: 14px; letter-spacing: .08em; }
+  h1 { font-size: clamp(34px, 5.2vw, 56px); line-height: 1.25; margin: 12px 0 18px; font-weight: 800; letter-spacing: .01em; }
+  .lead { color: var(--sub); font-size: 17px; margin: 0 0 28px; max-width: 34em; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .cta-note { font-size: 13px; color: var(--muted); margin-top: 14px; }
+
+  .hero-visual { position: relative; min-height: 520px; }
+  .phone { border-radius: 26px; border: 6px solid #0a1020; outline: 1px solid var(--line); overflow: hidden; background: #0a1020; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+  .phone img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-visual .phone { width: 300px; aspect-ratio: 600 / 1006; margin-left: auto; margin-right: 30px; }
+  .hero-visual .teacher { position: absolute; left: 0; bottom: -18px; width: 230px; filter: drop-shadow(0 12px 18px rgba(0,0,0,.45)); }
+  .hero-visual .kopen { position: absolute; left: 190px; bottom: -8px; width: 92px; filter: drop-shadow(0 8px 10px rgba(0,0,0,.45)); }
+
+  section { padding: 72px 0; }
+  section.alt { background: #131d33; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  h2 { font-size: clamp(24px, 3.2vw, 34px); line-height: 1.35; margin: 0 0 10px; font-weight: 800; }
+  .sec-lead { color: var(--sub); margin: 0 0 40px; max-width: 40em; }
+
+  .feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; margin-bottom: 72px; }
+  .feature:last-child { margin-bottom: 0; }
+  .feature.flip .f-visual { order: 2; }
+  .f-num { display: inline-flex; align-items: center; gap: 10px; color: var(--teal); font-weight: 800; font-size: 14px; letter-spacing: .08em; }
+  .f-num b { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--teal); color: #0f172a; font-size: 15px; }
+  .feature h3 { font-size: 24px; line-height: 1.4; margin: 12px 0 10px; }
+  .feature p { color: var(--sub); margin: 0 0 10px; }
+  .feature ul { margin: 12px 0 0; padding-left: 1.2em; color: var(--sub); }
+  .f-visual { display: flex; justify-content: center; }
+  .f-visual .phone { width: 280px; aspect-ratio: 600 / 1006; }
+  figure.shot { margin: 0; }
+  figure.shot figcaption { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 12px; }
+  .kari { color: var(--muted); font-size: 13px; }
+  .f-visual .phone.wide { width: 380px; aspect-ratio: 600 / 453; border-radius: 18px; }
+
+  .kopen-box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+  .kopen-row { display: flex; align-items: flex-end; justify-content: center; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 34px 18px 26px; flex-wrap: wrap; }
+  .kopen-row { flex-wrap: nowrap; }
+  .kopen-row img { width: 62px; }
+  .kopen-row .egg { width: 50px; }
+  .pull { border-left: 3px solid var(--gold); padding: 4px 0 4px 16px; color: var(--text); font-weight: 700; margin: 18px 0 0; }
+
+  .scope { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .tile .big { font-size: 34px; font-weight: 800; line-height: 1.2; color: var(--text); }
+  .tile .big small { font-size: 15px; font-weight: 700; color: var(--sub); margin-left: 4px; }
+  .tile .cap { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .tile p { margin: 10px 0 0; color: var(--sub); font-size: 14.5px; }
+
+  .video { position: relative; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); max-width: 860px; margin: 0 auto; }
+  .video video { display: block; width: 100%; height: auto; background: #0a1020; }
+  .video-cap { text-align: center; color: var(--muted); font-size: 13px; margin-top: 12px; }
+  .video-cap a { color: var(--teal); text-decoration: underline; }
+
+  .stage { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: center; background: var(--surface); border: 1px solid rgba(255,209,102,.35); border-radius: 20px; padding: 28px; }
+  .stage img { width: 110px; }
+  .stage h2 { font-size: 24px; }
+  .stage p { margin: 0; color: var(--sub); }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--muted); font-size: 13px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; }
+  footer .links { margin-left: auto; display: flex; gap: 20px; color: var(--sub); }
+
+  @media (max-width: 760px) {
+    header.top nav { display: none; }
+    header.top .contact { margin-left: auto; }
+    .hero { padding: 36px 0 44px; }
+    .hero .wrap, .feature, .kopen-box { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .hero-visual { min-height: 0; padding-bottom: 6px; }
+    .hero-visual .phone { width: 220px; margin-right: 6px; }
+    .hero-visual .teacher { width: 160px; bottom: -10px; }
+    .hero-visual .kopen { width: 64px; left: 128px; bottom: -4px; }
+    section { padding: 52px 0; }
+    .feature { margin-bottom: 52px; }
+    .feature.flip .f-visual { order: 0; }
+    .f-visual .phone { width: 240px; }
+    .scope { grid-template-columns: minmax(0, 1fr); }
+    .stage { grid-template-columns: minmax(0, 1fr); text-align: left; }
+    .stage img { width: 84px; }
+    .kopen-row { gap: 6px; padding: 26px 10px 20px; }
+    .kopen-row img { width: 46px; }
+    .kopen-row .egg { width: 38px; }
+    .f-visual .phone.wide { width: 100%; max-width: 340px; }
+    footer .links { margin-left: 0; }
+    .btn { padding: 12px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/symbol-transparent.png" alt="">MathDesk</a>
+    <span class="chip">無料βテスト中</span>
+    <nav>
+      <a href="#dekiru">できること</a>
+      <a href="#kopen">コペン</a>
+      <a href="#hani">範囲</a>
+      <a href="#douga">動画</a>
+    </nav>
+    <a class="contact" href="#hajimeru">はじめ方</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">高校数学の学習アプリ</div>
+      <h1>数学を、<br>攻略できる世界に。</h1>
+      <p class="lead">分からないところをペンギン先生に聞く。地図で前の単元までたどる。テストで「できるようになった」を確かめる。共通テストの数学と、その前提になる中学・小学の内容を扱います。</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#douga">49 秒の動画を見る</a>
+        <a class="btn ghost" href="../articles/mathdesk-hajimekata/">はじめ方を読む</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="phone"><img src="img/s10-answer.jpg" alt="授業の画面。先生が加法定理を図の言葉で説明している"></div>
+      <img class="teacher" src="img/guide-smile.png" alt="ペンギン先生">
+      <img class="kopen" src="img/k-kopen-c05-idle.png" alt="コペン">
+    </div>
+  </div>
+</div>
+
+<section id="dekiru">
+  <div class="wrap">
+    <h2>できること</h2>
+    <p class="sec-lead">聞く、たどる、確かめる。この 3 つが 1 つのアプリの中でつながっています。</p>
+
+    <div class="feature">
+      <div class="f-visual"><div class="phone"><img src="img/s07-ask.jpg" alt="ホームで先生に質問を書いている画面"></div></div>
+      <div>
+        <div class="f-num"><b>1</b>聞く</div>
+        <h3>聞かれたことに、要点から答える</h3>
+        <p>言葉で質問するか、問題の写真を送ります。先生は意味や解き方を要点から説明し、必要なら図を描きます。</p>
+        <ul>
+          <li>「公式は覚えているけど、なぜそうなるか分からない」から始められます。</li>
+          <li>練習問題は、その場で出して採点します。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature flip">
+      <div class="f-visual"><div class="phone wide"><img src="img/s13-map-crop.jpg" alt="学習の地図。いまの単元の前に学ぶことが並んでいる"></div></div>
+      <div>
+        <div class="f-num"><b>2</b>たどる</div>
+        <h3>つまずきの手前まで、地図で戻る</h3>
+        <p>単元どうしの前後のつながりを、地図で見られます。いまの単元の前に学ぶことへ、小学校の内容までさかのぼれます。</p>
+        <ul>
+          <li>学年の順番ではなく、内容のつながりで進めます。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="f-visual"><figure class="shot"><div class="phone"><img src="img/s14-test.jpg" alt="実力テストの学年を選ぶ画面"></div><figcaption>写真は、現在地を確かめる実力テストの画面</figcaption></figure></div>
+      <div>
+        <div class="f-num"><b>3</b>確かめる</div>
+        <h3>習得は、テストだけが決める</h3>
+        <p>会話でうなずいただけでは、習得にはしません。問題に自分で答えて、決まった採点で正解したときだけ、認定が付きます。</p>
+        <ul>
+          <li>はじめに実力テストで、いまの現在地を確かめられます。</li>
+          <li>認定が付くのは、授業のあとに受ける習得のテストです。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="kopen">
+  <div class="wrap kopen-box">
+    <div>
+      <h2>続けた分だけ、相棒が育つ</h2>
+      <p class="sec-lead" style="margin-bottom:0">相棒のコペンは、勉強した日だけ育ちます。卵から迎えて、部屋で世話をします。育った姿は 9 通りあります。</p>
+      <p class="pull">コペンを育てても、認定は動きません。<br>遊びは「続ける」を、テストは「できた」を受け持ちます。</p>
+    </div>
+    <div class="kopen-row">
+      <img class="egg" src="img/k-idle.png" alt="小さいころのコペン">
+      <img src="img/k-kopen-c01-idle.png" alt="">
+      <img src="img/k-kopen-c03-idle.png" alt="">
+      <img src="img/k-kopen-c05-idle.png" alt="">
+      <img src="img/k-kopen-c07-idle.png" alt="">
+      <img src="img/k-kopen-c09-idle.png" alt="">
+    </div>
+  </div>
+</section>
+
+<section id="hani">
+  <div class="wrap">
+    <h2>小学校の算数から、共通テストまで</h2>
+    <p class="sec-lead">高校の内容でつまずく理由は、中学や小学校の内容にあることがあります。そこまで同じアプリの中で戻れます。</p>
+    <div class="scope">
+      <div class="tile"><div class="big">527<small>項目</small></div><div class="cap">学習項目の数</div><p>小学校から高校までの内容を、項目に分けて扱います。</p></div>
+      <div class="tile"><div class="big">数学 I・A・II・B・C</div><div class="cap">高校の範囲</div><p>大学入学共通テストの数学の範囲です。</p></div>
+      <div class="tile"><div class="big">小学校 〜 高 3</div><div class="cap">さかのぼれる範囲</div><p>実力テストは、小学校と、中 1 から高 3 までの学年ごとに受けられます。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="douga">
+  <div class="wrap">
+    <h2 style="text-align:center">49 秒で見る、はじめての MathDesk</h2>
+    <p class="sec-lead" style="text-align:center;margin-left:auto;margin-right:auto">ログインから、最初の授業、地図、テストまでの流れです。</p>
+    <div class="video"><video controls playsinline preload="none" poster="../articles/mathdesk-hajimekata/video/hajimete-wide-poster.jpg" width="1920" height="1080"><source src="../articles/mathdesk-hajimekata/video/hajimete-wide.mp4" type="video/mp4"></video></div>
+    <div class="video-cap">使い方を順に読みたい方は「<a href="../articles/mathdesk-hajimekata/">MathDesk のはじめ方</a>」へ。</div>
+  </div>
+</section>
+
+<section id="hajimeru">
+  <div class="wrap">
+    <div class="stage">
+      <img src="img/guide-teacher.png" alt="">
+      <div>
+        <h2>いまは、無料のβテスト中です</h2>
+        <p>招待した少人数で試しながら、学習体験を改善しています。利用料金はかかりません。使ってみたい方は、Google でログインして利用を申請できます。手順は「MathDesk のはじめ方」にまとめています。</p>
+        <div class="cta-row" style="margin-top:18px">
+          <a class="btn primary" href="../articles/mathdesk-hajimekata/">はじめ方を読む</a>
+          <a class="btn ghost" href="https://mathdesk.orangewks.com/">MathDesk を開く</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <div class="wrap">
+    <span>© MathDesk</span>
+    <span>音声: VOICEVOX 東北きりたん／効果音: OtoLogic</span>
+    <span class="links"><a href="../articles/mathdesk-hajimekata/">はじめ方</a><a href="../">orange creatives portal</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
