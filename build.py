@@ -11,7 +11,7 @@ import json, glob, os, sys, io
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
 BLOG_DIR = os.path.dirname(os.path.abspath(__file__))
-SITE_URL = "https://orange-wks.github.io/portal"
+SITE_URL = "https://orangewks.com"
 
 def load_articles():
     articles = []

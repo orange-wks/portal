@@ -28,7 +28,7 @@ def _find_zenn_dir():
 
 ZENN_DIR = _find_zenn_dir()
 ZENN_USERNAME = "orangewk"
-SITE_URL = "https://orange-wks.github.io/portal"
+SITE_URL = "https://orangewks.com"
 
 ARTICLE_CSS_LINK = '  <link rel="stylesheet" href="../../assets/article.css">'
 
