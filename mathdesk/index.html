@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MathDesk — 数学を、攻略できる世界に。</title>
-<meta name="description" content="分からないところを先生に聞く。地図で前の単元までたどる。テストで「できるようになった」を確かめる。共通テストの数学と、その前提の中学・小学の内容を扱う学習アプリです。">
-<meta property="og:title" content="MathDesk — 数学を、攻略できる世界に。">
-<meta property="og:description" content="分からないところを先生に聞く。地図で前の単元までたどる。テストで「できるようになった」を確かめる。共通テストの数学と、その前提の中学・小学の内容を扱う学習アプリです。">
+<title>MathDesk — つまずいた所まで、戻って学べる。</title>
+<meta name="description" content="分からない所を先生に聞く。地図で前の単元までたどる。テストで「できるようになった」を確かめる。共通テストの数学と、その前提の中学・小学の内容を扱う学習アプリです。">
+<meta property="og:title" content="MathDesk — つまずいた所まで、戻って学べる。">
+<meta property="og:description" content="分からない所を先生に聞く。地図で前の単元までたどる。テストで「できるようになった」を確かめる。共通テストの数学と、その前提の中学・小学の内容を扱う学習アプリです。">
 <meta property="og:image" content="https://orangewks.com/assets/ogp.jpg">
 <meta property="og:url" content="https://orangewks.com/mathdesk/">
 <meta property="og:type" content="website">
@@ -74,7 +74,7 @@
   .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--teal); font-weight: 800; font-size: 14px; letter-spacing: .1em; }
   .eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--teal); border-radius: 2px; }
   h1 { font-size: clamp(34px, 4.7vw, 60px); line-height: 1.18; margin: 16px 0 22px; font-weight: 900; letter-spacing: .005em; }
-  h1 .nw { white-space: nowrap; }
+  h1 .nw, .final .nw { white-space: nowrap; }
   h1 .hl { background: linear-gradient(90deg, #7ff0e0, var(--teal) 55%, #a5b4fc); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .lead { color: var(--sub); font-size: 18px; margin: 0 0 30px; max-width: 31em; }
   .cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
@@ -314,8 +314,8 @@
   <div class="wrap hero-grid">
     <div>
       <div class="eyebrow">高校数学の学習アプリ</div>
-      <h1>数学を、<br><span class="nw"><span class="hl">攻略できる</span>世界に。</span></h1>
-      <p class="lead">分からないところを、ペンギン先生に聞く。地図で、つまずきの手前までたどる。テストで「できるようになった」を確かめる。</p>
+      <h1>つまずいた所まで、<br><span class="nw"><span class="hl">戻って学べる</span>。</span></h1>
+      <p class="lead">分からない所を、ペンギン先生に聞く。地図で、つまずきの手前までたどる。テストで「できるようになった」を確かめる。</p>
       <div class="cta-row">
         <a class="btn primary" href="#hajimeru">はじめ方を見る <span class="arrow">→</span></a>
         <a class="btn ghost" href="#douga">▶ 39 秒の動画を見る</a>
@@ -334,7 +334,7 @@
   </div>
   <div class="wrap">
     <div class="facts">
-      <div class="fact"><b>527<small>項目</small></b><span>学習項目の数</span></div>
+      <div class="fact"><b>527<small>項目</small></b><span>加法定理、平方完成など、学ぶ内容の数</span></div>
       <div class="fact"><b>60<small>単元</small></b><span>小学校の算数から数学 C まで</span></div>
       <div class="fact"><b>小学校 〜 高 3</b><span>さかのぼれる範囲</span></div>
       <div class="fact"><b>無料</b><span>招待制のβテスト中</span></div>
@@ -370,7 +370,7 @@
       </div>
       <div>
         <div class="f-num"><b>1</b>聞く</div>
-        <h3>聞かれたことに、<br>要点から答える。</h3>
+        <h3>分からない所を、<br>そのまま聞ける。</h3>
         <p>言葉で質問するか、問題の写真を送ります。先生は意味や解き方を要点から説明し、必要なら図を描きます。</p>
         <ul class="checks">
           <li>「公式は覚えているけど、なぜそうなるか分からない」から始められます。</li>
@@ -392,7 +392,6 @@
         <h3>つまずきの手前まで、<br>地図で戻る。</h3>
         <p>単元どうしの前後のつながりを、地図で見られます。いまの単元の前に学ぶことへ、小学校の内容までさかのぼれます。</p>
         <ul class="checks">
-          <li>学年の順番ではなく、内容のつながりで進めます。</li>
           <li>高校の内容でつまずく理由が中学や小学校にあるときも、同じアプリの中で戻れます。</li>
         </ul>
       </div>
@@ -401,18 +400,18 @@
     <div class="feature rv">
       <div class="f-visual">
         <div class="panel p3">
-          <div class="phone"><img src="img/s14-test.jpg" alt="実力テストの学年を選ぶ画面"></div>
-          <div class="snip"><img src="img/c-question.jpg" alt="実力テストの問題に答える画面"></div>
+          <div class="phone"><img src="img/s30-assessment.jpg" alt="習得判定の問題に答える画面"></div>
+          <div class="snip"><img src="img/c-certified.jpg" alt="習得判定の結果。加法定理が認定されたと表示されている"></div>
           <img class="mascot" src="img/k-kopen-c07-idle.png" alt="">
         </div>
       </div>
       <div>
         <div class="f-num"><b>3</b>確かめる</div>
-        <h3>習得は、<br>テストだけが決める。</h3>
-        <p>会話でうなずいただけでは、習得にはしません。問題に自分で答えて、決まった採点で正解したときだけ、認定が付きます。</p>
+        <h3>できるようになったかを、<br>テストで確かめる。</h3>
+        <p>授業のあとに、習得判定（自分で問題を解くテスト）を受けられます。正解した内容は、「認定」として記録に残ります。</p>
         <ul class="checks">
-          <li>はじめに実力テストで、いまの現在地を確かめられます。</li>
-          <li>認定が付くのは、授業のあとに受ける習得のテストです。</li>
+          <li>はじめに実力テストで、いまの実力を確かめられます。</li>
+          <li>認定が付くのは、授業のあとに受ける習得判定です。</li>
           <li>間違えた問題は、解説で見直せます。</li>
         </ul>
       </div>
@@ -424,14 +423,14 @@
   <div class="wrap">
     <div class="center">
       <p class="kicker">授業の流れ</p>
-      <h2 class="rv">質問から、習得のテストまで。</h2>
+      <h2 class="rv">質問から、習得判定まで。</h2>
       <p class="sec-lead rv">質問してから、認定が付くまでの流れです。</p>
     </div>
     <div class="steps rv">
       <div class="step"><h3>聞く</h3><p>分からない所を言葉で書くか、問題の写真を送ります。</p></div>
       <div class="step"><h3>説明を読む</h3><p>先生が要点から説明します。必要なら図を描きます。</p></div>
       <div class="step"><h3>練習問題を解く</h3><p>先生がその場で問題を出し、答えを採点します。</p></div>
-      <div class="step"><h3>習得のテストを受ける</h3><p>授業のあとに受けます。正解すると認定が付きます。</p></div>
+      <div class="step"><h3>習得判定を受ける</h3><p>授業のあとに受けます。正解すると認定が付きます。</p></div>
     </div>
   </div>
 </section>
@@ -443,7 +442,6 @@
         <p class="kicker">続ける</p>
         <h2>続けた分だけ、<br>相棒が育つ。</h2>
         <p class="sec-lead" style="margin-bottom:0">相棒のコペンは、勉強した日だけ育ちます。卵から迎えて、部屋で世話をします。育った姿は 9 通りあります。</p>
-        <p class="pull">コペンを育てても、認定は動きません。<br>遊びは「続ける」を、テストは「できた」を受け持ちます。</p>
       </div>
       <div class="kopen-row">
         <img class="egg" src="img/k-idle.png" alt="小さいころのコペン">
@@ -501,8 +499,8 @@
       <details><summary>だれでも使えますか</summary><p>招待制です。Google でログインして利用を申請し、承認されると使えます。</p></details>
       <details><summary>スマホでも使えますか</summary><p>使えます。スマホとパソコンのブラウザで開いて使います。</p></details>
       <details><summary>どの範囲を扱いますか</summary><p>大学入学共通テストの数学 I・A・II・B・C と、その前提になる中学・小学校の内容です。</p></details>
-      <details><summary>先生は人ですか</summary><p>ペンギン先生は AI です。AI の回答には、誤りが含まれることがあります。習得の認定は、問題に自分で答えるテストの、決まった採点で決まります。</p></details>
-      <details><summary>コペンを育てると、成績に影響しますか</summary><p>影響しません。コペンを育てても、認定は動きません。</p></details>
+      <details><summary>先生は人ですか</summary><p>ペンギン先生は AI です。AI の回答には、誤りが含まれることがあります。認定は、テストに自分で答えた結果で決まります。採点は、あらかじめ決めてある正解と照らして行います。</p></details>
+      <details><summary>コペンを育てると、成績に影響しますか</summary><p>影響しません。認定は、テストの結果だけで決まります。</p></details>
     </div>
   </div>
 </section>
@@ -534,8 +532,8 @@
 <section>
   <div class="wrap">
     <div class="final rv">
-      <h2>数学を、攻略できる世界に。</h2>
-      <p>いまは、招待した少人数で試しながら、学習体験を改善しています。利用料金はかかりません。</p>
+      <h2>つまずいた所まで、戻って学べる。</h2>
+      <p><span class="nw">いまは招待制のβテスト中です。</span><span class="nw">利用料金はかかりません。</span></p>
       <div class="cta-row">
         <a class="btn primary" href="../articles/mathdesk-hajimekata/">はじめ方を読む <span class="arrow">→</span></a>
         <a class="btn ghost" href="https://mathdesk.orangewks.com/">MathDesk を開く</a>
