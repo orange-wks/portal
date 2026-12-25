@@ -11,24 +11,23 @@
   <meta property="og:type" content="article">
   <meta name="twitter:image" content="https://orangewks.com/assets/ogp.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
   <link rel="stylesheet" href="../../assets/article.css">
 </head>
 <body>
 
-<header>
-  <h1>unityでGetInstanceIDを使うと便利だったケース: 簡易UIアニメーション振動メソッドの実装</h1>
-</header>
+<!-- portal:head -->
+<header class="bar on-orange"><a class="logo" href="../../"><img src="../../assets/orange.png" width="34" height="34" alt="">orange-wks</a><nav><a href="../../#list">記事</a><a href="../../archive.html">Archive</a></nav></header>
+<header class="hero plain long"><div class="in"><div class="tx"><p class="meta"><span>2020.04.27</span><span class="article-tag">C#</span><span class="article-tag">Unity</span><span class="article-tag">uGUI</span><span class="article-tag">dotween</span></p><h1>unityでGetInstanceIDを使うと便利だったケース: 簡易UIアニメーション振動メソッドの実装</h1></div></div></header>
+<!-- /portal:head -->
 
-<main>
-  <div class="nav-links"><a href="../../">&larr; orange-wks</a></div>
+<main class="cols">
   <div class="article-body">
-    <div class="article-meta"><span class="article-tag">C#</span><span class="article-tag">Unity</span><span class="article-tag">uGUI</span><span class="article-tag">dotween</span><span>2020-04-27</span></div>
-    <img class="article-cover" src="../../assets/ogp.jpg" alt="unityでGetInstanceIDを使うと便利だったケース: 簡易UIアニメーション振動メソッドの実装">
-    <h2>前提</h2>
+    <h2 id="s1">前提</h2>
 <ul>
 <li>Dotweenが導入済みであること</li>
 </ul>
-<h2>これは何</h2>
+<h2 id="s2">これは何</h2>
 <ul>
 <li>GetInstanceIDがDotweenと相性がいいという気づきの紹介</li>
 <li>下の例でいうと対象のRectTransformを指定して振動開始・任意のタイミングで停止というメソッド</li>
@@ -65,9 +64,10 @@ using UnityEngine.UI;
 <li>アニメーション時間の引数増やすのも賢い気がする</li>
 </ul>
     <div class="source-link">初出: <a href="https://qiita.com/orangewk/items/5d684dd79c227d1922ae" target="_blank" rel="noopener">Qiita</a></div>
-<div class="bottom-nav"><a href="../../">&larr; orange-wks</a></div>
   </div>
 </main>
+<!-- portal:next -->
+<section class="wrap next"><h2 class="sec">次に読む</h2><div class="grid"><a class="card moji" href="../../articles/qiita-09be0d70ca2776826972/"><span class="tx"><span class="meta"><span>2020.04.11</span></span><strong>重みづけ抽選関数</strong><span class="ds">cで書いた重みづけ抽選関数。タプルを利用しています。 シンプルなので使いやすいかと。  　RandomPickWithWeight.cs     int Ran...</span></span></a><a class="card moji" href="../../articles/qiita-91e63be11c3798be9896/"><span class="tx"><span class="meta"><span>2020.03.25</span></span><strong>[PlayFab] データをクラウドセーブしたい時のAPIの選び方</strong><span class="ds">前置き - クラウドにファイルをセーブする機能を実装するために関連するPlayFabの仕様を調べました - 2019/Dec時点の仕様です。調べてから時間が空い...</span></span></a><a class="card moji" href="../../articles/qiita-ca7eb844ce7e0e6f458e/"><span class="tx"><span class="meta"><span>2020.02.17</span></span><strong>App Store Connectで、提出準備中のAPPのバージョン番号を変更する方法</strong><span class="ds">- 調べないとわからなかったので記録しておく  1. AppStoreConnectにログイン 2. iOS App x.x.x 提出準備中の画面を下にスクロー...</span></span></a></div></section><!-- /portal:next -->
 
 <footer><p>orange</p></footer>
 

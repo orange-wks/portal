@@ -11,23 +11,21 @@
   <meta property="og:type" content="article">
   <meta name="twitter:image" content="https://orangewks.com/articles/claude-limit-qwen/cover.png">
   <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
   <link rel="stylesheet" href="../../assets/article.css">
 </head>
 <body>
 
-<header>
-  <h1>Claude難民になったので Alibaba Cloud に行ってみた話（Codexではなく）</h1>
-</header>
+<!-- portal:head -->
+<header class="bar on-hero"><a class="logo" href="../../"><img src="../../assets/orange.png" width="34" height="34" alt="">orange-wks</a><nav><a href="../../#list">記事</a><a href="../../archive.html">Archive</a></nav></header>
+<header class="hero bright long"><img src="../../articles/claude-limit-qwen/hero.jpg" width="1376" height="768" alt=""><div class="in"><div class="tx"><p class="meta"><b>開発</b><span>2026.04.05</span><span>約 3 分</span></p><h1>Claude難民になったので Alibaba Cloud に行ってみた話（Codexではなく）</h1><p class="lede">ClaudeQuotaGate の週、詫び石 $200 をもらって1時間強で $70 溶かし、Alibaba Cloud に逃げた記録。</p></div></div></header>
+<!-- /portal:head -->
 
-<main>
-  <div class="nav-links"><a href="../../">&larr; orange-wks</a></div>
+<main class="cols">
   <div class="article-body">
-    <div class="article-meta">
-      <span>2026-04-05</span>
-    </div>
-    <img class="article-cover" src="cover.png" alt="Claude の制限を気にするのをやめた話">
+<!-- portal:toc-s --><details class="p-toc-s"><summary>目次</summary><a href="#s1">火、水、木とClaudeが使えなかった</a><a href="#s2">運営の詫び石 $200</a><a href="#s3">Alibaba Cloud で Qwen を使う</a><a href="#s4">コーディングプランの契約方法がわからない</a></details><!-- /portal:toc-s -->
 
-    <h2>火、水、木とClaudeが使えなかった</h2>
+    <h2 id="s1">火、水、木とClaudeが使えなかった</h2>
 
     <p>Anthropic がクォータ騒動の対応で揺れていた週、火曜・水曜・木曜と Claude がまともに使えない状態になった。「#ClaudeQuotaGate」のタグとともに制限到達のスクショが大量に流れていた。Claude Code にはプロンプトキャッシュが正常に機能しないバグもあり、意図せず大量トークンを消費させていたらしい。</p>
 
@@ -35,7 +33,7 @@
 
     <p>禁断症状的に、中華系はどうだろうと調べ、木曜のうちに Alibaba Cloud（Qwen API）のアカウントを登録した。すぐ使えるわけではなく、身分証明（免許証かパスポート）の審査に2日ほどかかる。先手を打った。</p>
 
-    <h2>運営の詫び石 $200</h2>
+    <h2 id="s2">運営の詫び石 $200</h2>
 
     <p>さて週末からQwen使うかと思っていた土曜日12時ころに、Anthropic から補償として $200 のクレジットが届いた。これがあれば Qwen 要らんかも？</p>
 
@@ -43,7 +41,7 @@
 
     <p>これはダメだと判断。Claude MAX $200 プランだけで生きていくのは無理筋。Alibaba 利用計画実行だ。</p>
 
-    <h2>Alibaba Cloud で Qwen を使う</h2>
+    <h2 id="s3">Alibaba Cloud で Qwen を使う</h2>
 
     <p>中華系とかいつ急に日本から使えませんってなるかもで仕事で使うのは怖い。しかしホビー用途なら別に構わない気がする。性能に興味もある。GLM など他にも選択肢はあるが、よく知らないのでメジャーな Qwen にした。</p>
 
@@ -53,7 +51,7 @@
 
     <p>要件定義や設計が済んでいるタスクは Qwen に投げるのが具合がいい。凡ミスが少なく、応答が速く、安い。Claude が大局を握って Qwen が手を動かす、という分業が自然に成立している。</p>
 
-    <h2>コーディングプランの契約方法がわからない</h2>
+    <h2 id="s4">コーディングプランの契約方法がわからない</h2>
 
     <p>ここで詰まっている。</p>
 
@@ -62,7 +60,11 @@
     <p>なおAPI経由で今日1日でどんだけ金を使ってしまったのかは実はよくわかっていない。無料枠の1Mトークンを利用開始から57分で使い切ったことはメール見てわかっている。ブログ執筆日曜17時時点での請求額は $1.47 だ。キャッシュが効いているのか、無料枠なのか、まだ反映されていないだけなのか、よくわからない。このあとどうなるかドキドキしている。</p>
 
   </div><!-- /.article-body -->
+<!-- portal:toc --><nav class="p-toc" aria-label="目次"><p>目次</p><a href="#s1">火、水、木とClaudeが使えなかった</a><a href="#s2">運営の詫び石 $200</a><a href="#s3">Alibaba Cloud で Qwen を使う</a><a href="#s4">コーディングプランの契約方法がわからない</a></nav><!-- /portal:toc -->
 </main>
+<!-- portal:next -->
+<section class="wrap next"><h2 class="sec">次に読む</h2><div class="grid"><a class="card" data-topic="開発" href="../../articles/security-zero-burden-2026-03/"><img src="../../articles/security-zero-burden-2026-03/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>開発</b><span>2026.03.22</span></span><strong>GlassWorm を調べたら自分のリポが丸裸だった — 半日で防御を組んだ記録</strong><span class="ds">VS Code拡張900万件汚染、GitHub履歴改竄。個人リポ17個を監査して対策を組んだ記録。</span></span></a><a class="card" data-topic="開発" data-featured href="../../articles/terminal-session-recall/"><img src="../../articles/terminal-session-recall/card.jpg" alt="" width="760" height="760" loading="lazy"><span class="tx"><span class="meta"><b>開発</b><span>2026.03.08</span></span><strong>Claude向けVSCode拡張 Terminal Session Recall を公開した</strong><span class="ds">VSCode の統合ターミナル上で動いている Claude Code CLI のセッションを自動復元する拡張機能を作って公開した。</span></span></a><a class="card" data-topic="開発" href="../../articles/context-budget-zettelkasten-for-ai/"><img src="../../articles/context-budget-zettelkasten-for-ai/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>開発</b><span>2026.03.08</span></span><strong>想起の早期打ち切りを可能にするファイル構造設計</strong><span class="ds">Zettelkasten から着想し、AI エージェントが効率よく想起できるリポ構造を設計した話</span></span></a></div></section><!-- /portal:next -->
 
+<script src="../../assets/portal.js"></script>
 </body>
 </html>

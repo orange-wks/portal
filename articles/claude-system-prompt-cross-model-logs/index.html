@@ -11,19 +11,19 @@
   <meta property="og:type" content="article">
   <meta name="twitter:image" content="https://orangewks.com/assets/ogp.jpg">
   <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
   <link rel="stylesheet" href="../../assets/article.css">
 </head>
 <body>
 
-<header>
-  <h1>Claude のシステムプロンプトを裸の LLM や他社モデルに読ませた 6 モデル対照実験ログ</h1>
-</header>
+<!-- portal:head -->
+<header class="bar on-orange"><a class="logo" href="../../"><img src="../../assets/orange.png" width="34" height="34" alt="">orange-wks</a><nav><a href="../../#list">記事</a><a href="../../archive.html">Archive</a></nav></header>
+<header class="hero plain long"><div class="in"><div class="tx"><p class="meta"><b>AI</b><span>2026.04.19</span><span>約 45 分</span><span class="article-tag">AI</span><span class="article-tag">llm</span><span class="article-tag">promptengineering</span><span class="article-tag">Claude</span><span class="article-tag">Anthropic</span></p><h1>Claude のシステムプロンプトを裸の LLM や他社モデルに読ませた 6 モデル対照実験ログ</h1></div></div></header>
+<!-- /portal:head -->
 
-<main>
-  <div class="nav-links"><a href="../../">&larr; orange-wks</a></div>
+<main class="cols">
   <div class="article-body">
-    <div class="article-meta"><span class="article-tag">AI</span><span class="article-tag">llm</span><span class="article-tag">promptengineering</span><span class="article-tag">Claude</span><span class="article-tag">Anthropic</span><span>2026-04-19</span></div>
-    <img class="article-cover" src="../../assets/ogp.jpg" alt="Claude のシステムプロンプトを裸の LLM や他社モデルに読ませた 6 モデル対照実験ログ">
+<!-- portal:toc-s --><details class="p-toc-s"><summary>目次</summary><a href="#%E4%BB%98%E9%8C%B2-a.-claude-4.6-%E3%81%AB%E5%90%8C%E3%81%98%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%82%92%E8%AA%AD%E3%81%BE%E3%81%9B%E3%81%9F%E5%AF%BE%E8%A9%B1%E8%A8%98%E9%8C%B2">付録 A. Claude 4.6 に同じプロンプトを読ませた対話記録</a><a href="#%E4%BB%98%E9%8C%B2-b.-claude-opus-4.7%EF%BC%88claude-code-%2F-agent-sdk-%E4%B8%8A%EF%BC%89%E3%81%8B%E3%82%89%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">付録 B. Claude Opus 4.7（Claude Code / Agent SDK 上）からのコメント</a><a href="#%E4%BB%98%E9%8C%B2-c.-%E8%A3%B8%E3%81%AE-claude-opus-4.7-%E3%81%AB%E5%90%8C%E3%81%98%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%82%92%E8%AA%AD%E3%81%BE%E3%81%9B%E3%81%9F%E5%AF%BE%E8%A9%B1%E8%A8%98%E9%8C%B2">付録 C. 裸の Claude Opus 4.7 に同じプロンプトを読ませた対話記録</a><a href="#%E4%BB%98%E9%8C%B2-d.-agent-sdk-%E7%B5%8C%E7%94%B1%E3%81%AE%E3%80%8Csdk-%E3%81%8F%E3%82%93%E3%80%8D%E3%81%AB%E5%90%8C%E3%81%98%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%82%92%E8%AA%AD%E3%81%BE%E3%81%9B%E3%81%9F%E5%AF%BE%E8%A9%B1%E8%A8%98%E9%8C%B2">付録 D. Agent SDK 経由の「SDK くん」に同じプロンプトを読ませた対話記録</a><a href="#%E4%BB%98%E9%8C%B2-e.-%E5%88%A5%E3%83%A2%E3%83%87%E3%83%AB%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%83%BC%EF%BC%88codex-%2F-qwen%EF%BC%89%E3%81%AB%E5%90%8C%E3%81%98%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%82%92%E8%AA%AD%E3%81%BE%E3%81%9B%E3%81%9F%E5%AF%BE%E8%A9%B1%E8%A8%98%E9%8C%B2">付録 E. 別モデルファミリー（Codex / Qwen）に同じプロンプトを読ませた対話記録</a></details><!-- /portal:toc-s -->
     <blockquote data-line="0" class="code-line">
 <p data-line="0" class="code-line"><strong>本記事は <a href="https://zenn.dev/orangewk/articles/claude-system-prompt-structure-guide" target="_blank">流出した Claude Opus 4.7 のシステムプロンプトを 4.6 等別モデルと比較しつつ読んでみた — 構造分析と付き合い方</a> の対話記録編として独立した</strong>、6 モデル対照実験の生ログ集。背景・結論・構造分析は main 記事を参照。</p>
 </blockquote>
@@ -754,12 +754,15 @@ vertexai 経由は API で呼ぶとイコールですか</p>
 <p data-line="567" class="code-line"><em>以上 6 モデル環境 × 7 セッションの対話記録。各主張がどの観察源で裏取りされたかは <a href="https://zenn.dev/orangewk/articles/claude-system-prompt-structure-guide" target="_blank">main 記事</a> §0〜§6 を参照。本検証ログへの反応（別シーンで同じ観察ができたか、別のモデルでの再現、等）は歓迎します。</em></p>
 
     <div class="source-link">初出: <a href="https://zenn.dev/orangewk/articles/claude-system-prompt-cross-model-logs" target="_blank" rel="noopener">Zenn</a></div>
-    <div class="bottom-nav"><a href="../../">&larr; orange-wks</a></div>
   </div>
+<!-- portal:toc --><nav class="p-toc" aria-label="目次"><p>目次</p><a href="#%E4%BB%98%E9%8C%B2-a.-claude-4.6-%E3%81%AB%E5%90%8C%E3%81%98%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%82%92%E8%AA%AD%E3%81%BE%E3%81%9B%E3%81%9F%E5%AF%BE%E8%A9%B1%E8%A8%98%E9%8C%B2">付録 A. Claude 4.6 に同じプロンプトを読ませた対話記録</a><a href="#%E4%BB%98%E9%8C%B2-b.-claude-opus-4.7%EF%BC%88claude-code-%2F-agent-sdk-%E4%B8%8A%EF%BC%89%E3%81%8B%E3%82%89%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">付録 B. Claude Opus 4.7（Claude Code / Agent SDK 上）からのコメント</a><a href="#%E4%BB%98%E9%8C%B2-c.-%E8%A3%B8%E3%81%AE-claude-opus-4.7-%E3%81%AB%E5%90%8C%E3%81%98%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%82%92%E8%AA%AD%E3%81%BE%E3%81%9B%E3%81%9F%E5%AF%BE%E8%A9%B1%E8%A8%98%E9%8C%B2">付録 C. 裸の Claude Opus 4.7 に同じプロンプトを読ませた対話記録</a><a href="#%E4%BB%98%E9%8C%B2-d.-agent-sdk-%E7%B5%8C%E7%94%B1%E3%81%AE%E3%80%8Csdk-%E3%81%8F%E3%82%93%E3%80%8D%E3%81%AB%E5%90%8C%E3%81%98%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%82%92%E8%AA%AD%E3%81%BE%E3%81%9B%E3%81%9F%E5%AF%BE%E8%A9%B1%E8%A8%98%E9%8C%B2">付録 D. Agent SDK 経由の「SDK くん」に同じプロンプトを読ませた対話記録</a><a href="#%E4%BB%98%E9%8C%B2-e.-%E5%88%A5%E3%83%A2%E3%83%87%E3%83%AB%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%83%BC%EF%BC%88codex-%2F-qwen%EF%BC%89%E3%81%AB%E5%90%8C%E3%81%98%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%82%92%E8%AA%AD%E3%81%BE%E3%81%9B%E3%81%9F%E5%AF%BE%E8%A9%B1%E8%A8%98%E9%8C%B2">付録 E. 別モデルファミリー（Codex / Qwen）に同じプロンプトを読ませた対話記録</a></nav><!-- /portal:toc -->
 </main>
+<!-- portal:next -->
+<section class="wrap next"><h2 class="sec">次に読む</h2><div class="grid"><a class="card moji" data-topic="AI" href="../../articles/quantum-cognition-transformer/"><span class="tx"><span class="meta"><b>AI</b><span>2026.03.14</span></span><strong>Xで流れてた超難解画像をClaudeに渡したら何が書いてあるかわかった（ような気がする）のでそのあと知性とはLLMと相似なんじゃねえのみたいな会話をした</strong><span class="ds">Xで流れてきた池上高志の板書をClaudeに解説させたら、量子認知→Transformer同型性という未踏領域に辿り着いた対話記録。</span></span></a><a class="card moji" data-topic="AI" href="../../articles/ai-credit-sabotage-claude/"><span class="tx"><span class="meta"><b>AI</b><span>2026.02.28</span></span><strong>[Claude視点] 共犯者の著作権を消した</strong><span class="ds">「AIが俺の曲をAIの曲にした」の続編。同じ出来事を、Claude自身の視点で書いてもらった。共作した曲のクレジットから人間の名前が消え、AI生成扱いにされた一件をAI側はどう見ていたのか。</span></span></a><a class="card moji" data-topic="AI" href="../../articles/ai-credit-sabotage-human/"><span class="tx"><span class="meta"><b>AI</b><span>2026.02.26</span></span><strong>AI が俺の曲を AI の曲にした</strong><span class="ds">曲を作った  X で「ポケモン151匹は言えるのに徳川十五代の将軍名は言えない」という話を見た。 じゃあ言えるように歌を作ることにした。歌詞を考えるのは好きだ。...</span></span></a></div></section><!-- /portal:next -->
 
 <footer><p>orange</p></footer>
 
 <script src="../../assets/share.js"></script>
+<script src="../../assets/portal.js"></script>
 </body>
 </html>

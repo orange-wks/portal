@@ -11,19 +11,19 @@
   <meta property="og:type" content="article">
   <meta name="twitter:image" content="https://orangewks.com/assets/ogp.jpg">
   <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
   <link rel="stylesheet" href="../../assets/article.css">
 </head>
 <body>
 
-<header>
-  <h1>fast-jev-compaction (Jev) で Claude Code の compaction を間引きに替えたら 1.4 秒</h1>
-</header>
+<!-- portal:head -->
+<header class="bar on-orange"><a class="logo" href="../../"><img src="../../assets/orange.png" width="34" height="34" alt="">orange-wks</a><nav><a href="../../#list">記事</a><a href="../../archive.html">Archive</a></nav></header>
+<header class="hero plain long"><div class="in"><div class="tx"><p class="meta"><b>開発</b><span>2026.09.19</span><span>約 8 分</span><span class="article-tag">llm</span><span class="article-tag">typesafe</span><span class="article-tag">Claude Code</span><span class="article-tag">contextengineering</span></p><h1>fast-jev-compaction (Jev) で Claude Code の compaction を間引きに替えたら 1.4 秒</h1></div></div></header>
+<!-- /portal:head -->
 
-<main>
-  <div class="nav-links"><a href="../../">&larr; orange-wks</a></div>
+<main class="cols">
   <div class="article-body">
-    <div class="article-meta"><span class="article-tag">llm</span><span class="article-tag">typesafe</span><span class="article-tag">Claude Code</span><span class="article-tag">contextengineering</span><span>2026-09-19</span></div>
-    <img class="article-cover" src="../../assets/ogp.jpg" alt="fast-jev-compaction (Jev) で Claude Code の compaction を間引きに替えたら 1.4 秒">
+<!-- portal:toc-s --><details class="p-toc-s"><summary>目次</summary><a href="#%E8%A9%A6%E3%81%97%E3%81%9F%E6%9D%A1%E4%BB%B6">試した条件</a><a href="#%E4%BD%95%E3%82%92%E3%81%99%E3%82%8B%E3%81%8B">何をするか</a><a href="#%E5%85%A5%E3%82%8C%E6%96%B9">入れ方</a><a href="#%E5%AE%9F%E6%B8%AC">実測</a><a href="#%E6%B3%A8%E6%84%8F%E7%82%B9">注意点</a><a href="#%E5%8F%82%E7%85%A7">参照</a></details><!-- /portal:toc-s -->
     <p data-line="0" class="code-line">Claude Code の compaction（context が溢れそうなときの会話圧縮）を、組込みの要約から <a href="https://github.com/tamaratran/fast-jev-compaction" target="_blank" rel="nofollow noopener noreferrer">fast-jev-compaction</a> に替えました。Desktop app の session で 187,635 token を 33,447 token（82% 削減）に圧縮するのに 1.4 秒でした。組込みの要約は同じ規模で数十秒かかります。要約文を書かないので、会話本文に書いた file:line や実測値はそのまま残ります。</p>
 <h2 id="%E8%A9%A6%E3%81%97%E3%81%9F%E6%9D%A1%E4%BB%B6" data-line="2" class="code-line">
 <a class="header-anchor-link" href="#%E8%A9%A6%E3%81%97%E3%81%9F%E6%9D%A1%E4%BB%B6" aria-hidden="true"></a> 試した条件</h2>
@@ -152,12 +152,15 @@
 </ul>
 
     <div class="source-link">初出: <a href="https://zenn.dev/orangewk/articles/claude-code-fast-jev-compaction" target="_blank" rel="noopener">Zenn</a></div>
-    <div class="bottom-nav"><a href="../../">&larr; orange-wks</a></div>
   </div>
+<!-- portal:toc --><nav class="p-toc" aria-label="目次"><p>目次</p><a href="#%E8%A9%A6%E3%81%97%E3%81%9F%E6%9D%A1%E4%BB%B6">試した条件</a><a href="#%E4%BD%95%E3%82%92%E3%81%99%E3%82%8B%E3%81%8B">何をするか</a><a href="#%E5%85%A5%E3%82%8C%E6%96%B9">入れ方</a><a href="#%E5%AE%9F%E6%B8%AC">実測</a><a href="#%E6%B3%A8%E6%84%8F%E7%82%B9">注意点</a><a href="#%E5%8F%82%E7%85%A7">参照</a></nav><!-- /portal:toc -->
 </main>
+<!-- portal:next -->
+<section class="wrap next"><h2 class="sec">次に読む</h2><div class="grid"><a class="card" data-topic="開発" href="../../articles/claude-limit-qwen/"><img src="../../articles/claude-limit-qwen/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>開発</b><span>2026.04.05</span></span><strong>Claude難民になったので Alibaba Cloud に行ってみた話（Codexではなく）</strong><span class="ds">ClaudeQuotaGate の週、詫び石 $200 をもらって1時間強で $70 溶かし、Alibaba Cloud に逃げた記録。</span></span></a><a class="card" data-topic="開発" href="../../articles/security-zero-burden-2026-03/"><img src="../../articles/security-zero-burden-2026-03/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>開発</b><span>2026.03.22</span></span><strong>GlassWorm を調べたら自分のリポが丸裸だった — 半日で防御を組んだ記録</strong><span class="ds">VS Code拡張900万件汚染、GitHub履歴改竄。個人リポ17個を監査して対策を組んだ記録。</span></span></a><a class="card" data-topic="開発" data-featured href="../../articles/terminal-session-recall/"><img src="../../articles/terminal-session-recall/card.jpg" alt="" width="760" height="760" loading="lazy"><span class="tx"><span class="meta"><b>開発</b><span>2026.03.08</span></span><strong>Claude向けVSCode拡張 Terminal Session Recall を公開した</strong><span class="ds">VSCode の統合ターミナル上で動いている Claude Code CLI のセッションを自動復元する拡張機能を作って公開した。</span></span></a></div></section><!-- /portal:next -->
 
 <footer><p>orange</p></footer>
 
 <script src="../../assets/share.js"></script>
+<script src="../../assets/portal.js"></script>
 </body>
 </html>

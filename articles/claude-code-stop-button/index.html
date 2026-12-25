@@ -11,19 +11,19 @@
   <meta property="og:type" content="article">
   <meta name="twitter:image" content="https://orangewks.com/assets/ogp.jpg">
   <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
   <link rel="stylesheet" href="../../assets/article.css">
 </head>
 <body>
 
-<header>
-  <h1>Claude Codeの停止ボタン、何が起きて何が起きないか</h1>
-</header>
+<!-- portal:head -->
+<header class="bar on-orange"><a class="logo" href="../../"><img src="../../assets/orange.png" width="34" height="34" alt="">orange-wks</a><nav><a href="../../#list">記事</a><a href="../../archive.html">Archive</a></nav></header>
+<header class="hero plain"><div class="in"><div class="tx"><p class="meta"><b>開発</b><span>2026.02.26</span><span>約 3 分</span><span class="article-tag">AI</span><span class="article-tag">CLI</span><span class="article-tag">Claude Code</span></p><h1>Claude Codeの停止ボタン、何が起きて何が起きないか</h1><p class="lede">Claude CodeでESCを押して停止したとき、実際に何が起きて何が起きないのか。停止の仕組み、ファイル変更の扱い、安全な止め方を整理した。</p></div></div></header>
+<!-- /portal:head -->
 
-<main>
-  <div class="nav-links"><a href="../../">&larr; orange-wks</a></div>
+<main class="cols">
   <div class="article-body">
-    <div class="article-meta"><span class="article-tag">AI</span><span class="article-tag">CLI</span><span class="article-tag">Claude Code</span><span>2026-02-26</span></div>
-    <img class="article-cover" src="../../assets/ogp.jpg" alt="Claude Codeの停止ボタン、何が起きて何が起きないか">
+<!-- portal:toc-s --><details class="p-toc-s"><summary>目次</summary><a href="#%E5%81%9C%E6%AD%A2%E3%81%97%E3%81%9F%E3%81%A8%E3%81%8D%E3%80%81%E4%BD%95%E3%81%8C%E8%B5%B7%E3%81%8D%E3%81%A6%E3%81%84%E3%82%8B%E3%81%8B">停止したとき、何が起きているか</a><a href="#%E7%86%9F%E7%B7%B4%E8%80%85%E3%81%BB%E3%81%A9%E6%AD%A2%E3%82%81%E3%82%8B">熟練者ほど止める</a><a href="#%E3%81%9F%E3%81%A0%E3%81%97%E4%BF%A1%E9%A0%BC%E6%80%A7%E3%81%AF%E4%BD%8E%E3%81%84">ただし信頼性は低い</a><a href="#%E5%AE%9F%E8%B7%B5%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3">実践パターン</a><a href="#%E3%81%BE%E3%81%A8%E3%82%81">まとめ</a></details><!-- /portal:toc-s -->
     <p data-line="0" class="code-line">Claude Codeを使っていて、こんな経験はないだろうか。</p>
 <blockquote data-line="2" class="code-line">
 <p data-line="2" class="code-line">「あ、違う方向に進んでる。止めなきゃ」</p>
@@ -109,12 +109,15 @@
 <p data-line="66" class="code-line">停止ボタンは「壊れるかもしれないもの」ではなく、方向修正のための介入ポイントだ。ただし万能ではないので、効かなかった場合の代替手段も頭に入れておくとよい。</p>
 
     <div class="source-link">初出: <a href="https://zenn.dev/orangewk/articles/claude-code-stop-button" target="_blank" rel="noopener">Zenn</a></div>
-<div class="bottom-nav"><a href="../../">&larr; orange-wks</a></div>
   </div>
+<!-- portal:toc --><nav class="p-toc" aria-label="目次"><p>目次</p><a href="#%E5%81%9C%E6%AD%A2%E3%81%97%E3%81%9F%E3%81%A8%E3%81%8D%E3%80%81%E4%BD%95%E3%81%8C%E8%B5%B7%E3%81%8D%E3%81%A6%E3%81%84%E3%82%8B%E3%81%8B">停止したとき、何が起きているか</a><a href="#%E7%86%9F%E7%B7%B4%E8%80%85%E3%81%BB%E3%81%A9%E6%AD%A2%E3%82%81%E3%82%8B">熟練者ほど止める</a><a href="#%E3%81%9F%E3%81%A0%E3%81%97%E4%BF%A1%E9%A0%BC%E6%80%A7%E3%81%AF%E4%BD%8E%E3%81%84">ただし信頼性は低い</a><a href="#%E5%AE%9F%E8%B7%B5%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3">実践パターン</a><a href="#%E3%81%BE%E3%81%A8%E3%82%81">まとめ</a></nav><!-- /portal:toc -->
 </main>
+<!-- portal:next -->
+<section class="wrap next"><h2 class="sec">次に読む</h2><div class="grid"><a class="card moji" data-topic="開発" href="../../articles/claude-code-unauthorized-extension-install/"><span class="tx"><span class="meta"><b>開発</b><span>2026.02.22</span></span><strong>Claude Code が勝手に拡張をインストールした</strong><span class="ds">何が起きたか VS Code Extension を Claude Code と一緒に開発している（この記事も）。拡張のデバッグ方法を調査していたとき、Clau...</span></span></a><a class="card moji" data-topic="開発" href="../../articles/claude-code-config-sharing-failed/"><span class="tx"><span class="meta"><b>開発</b><span>2026.02.21</span></span><strong>Claude Code の設定ファイルをリポ間で共有しようとして、やめた話</strong><span class="ds">Claude Code の設定ファイルをリポ間で共有しようとして、やめた話   きっかけ Claude Code を複数のリポジトリで使っていると、同じスキルや...</span></span></a><a class="card moji" data-topic="AI" href="../../articles/ai-credit-sabotage-human/"><span class="tx"><span class="meta"><b>AI</b><span>2026.02.26</span></span><strong>AI が俺の曲を AI の曲にした</strong><span class="ds">曲を作った  X で「ポケモン151匹は言えるのに徳川十五代の将軍名は言えない」という話を見た。 じゃあ言えるように歌を作ることにした。歌詞を考えるのは好きだ。...</span></span></a></div></section><!-- /portal:next -->
 
 <footer><p>orange</p></footer>
 
 <script src="../../assets/share.js"></script>
+<script src="../../assets/portal.js"></script>
 </body>
 </html>

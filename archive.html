@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Archive - orange-wks</title>
+  <meta name="color-scheme" content="light dark">
   <meta property="og:title" content="orange-wks">
   <meta property="og:description" content="apps, music, words, and whatever catches my eye">
   <meta property="og:image" content="https://orangewks.com/assets/ogp.jpg">
@@ -11,1490 +12,189 @@
   <meta property="og:type" content="website">
   <meta name="twitter:image" content="https://orangewks.com/assets/ogp.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <style>
-    :root {
-      --bg: #f9f9f7;
-      --surface: #fff;
-      --text: #1a1a1a;
-      --muted: #888;
-      --border: #e5e5e5;
-      --accent: #e8622a;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-    }
-    header {
-      padding: 3rem 2rem 2rem;
-      max-width: 960px;
-      margin: 0 auto;
-      border-bottom: 1px solid var(--border);
-    }
-    header h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
-    header p { margin-top: 0.4rem; color: var(--muted); font-size: 0.9rem; }
-    main { max-width: 960px; margin: 0 auto; padding: 2.5rem 2rem 4rem; }
-    .section-title {
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 3rem 0 1rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .section-title:first-child { margin-top: 0; }
-
-    /* Featured: card grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.5rem;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      transition: box-shadow 0.2s, transform 0.2s;
-    }
-    .card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.08); transform: translateY(-2px); }
-    .card-image { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: #f0ede8; }
-    .card-body { padding: 1.2rem 1.3rem 1.4rem; flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
-    .card-meta { font-size: 0.78rem; color: var(--muted); display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
-    .card-tag { color: var(--accent); font-weight: 600; }
-    .card-badge { font-size: 0.7rem; font-weight: 700; padding: 0.1em 0.5em; border-radius: 3px; letter-spacing: 0.03em; }
-    .card-badge--zenn { background: #3ea8ff22; color: #3ea8ff; }
-    .card-badge--qiita { background: #55c500aa; color: #2d6a00; }
-    .card-title { font-size: 1rem; font-weight: 700; line-height: 1.5; }
-    .card-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin-top: auto; padding-top: 0.4rem; }
-
-    /* Recent: compact list */
-    .compact-list {
-      display: flex;
-      flex-direction: column;
-    }
-    .compact-item {
-      display: flex;
-      align-items: baseline;
-      gap: 1rem;
-      padding: 0.7rem 0;
-      border-bottom: 1px solid var(--border);
-      text-decoration: none;
-      color: inherit;
-      transition: background 0.15s;
-    }
-    .compact-item:hover { background: rgba(0,0,0,0.02); }
-    .compact-date { font-size: 0.8rem; color: var(--muted); flex-shrink: 0; min-width: 6rem; }
-    .compact-title { font-size: 0.95rem; font-weight: 600; flex: 1; min-width: 0; }
-    .compact-meta { font-size: 0.75rem; display: flex; gap: 0.4rem; align-items: center; flex-shrink: 0; }
-
-    /* Archive link */
-    .archive-link {
-      display: inline-block;
-      margin-top: 1.5rem;
-      color: var(--accent);
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-    }
-    .archive-link:hover { text-decoration: underline; }
-
-    /* Nav */
-    .nav-back {
-      display: inline-block;
-      margin-bottom: 1.5rem;
-      color: var(--accent);
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-    }
-    .nav-back:hover { text-decoration: underline; }
-
-    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 2rem; }
-    .header-inner { display: flex; align-items: center; gap: 1rem; }
-    .header-logo { width: 48px; height: 48px; border-radius: 6px; flex-shrink: 0; }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #1a1a1a; --surface: #222; --text: #d4d4d8; --muted: #666; --border: #333; }
-      .compact-item:hover { background: rgba(255,255,255,0.03); }
-    }
-  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+  <link rel="stylesheet" href="assets/portal.css">
 </head>
 <body>
-
-<header>
-  <div class="header-inner">
-    <img class="header-logo" src="assets/orange.png" alt="orange">
-    <div>
-      <h1>orange-wks</h1>
-      <p>apps, music, words, and whatever catches my eye</p>
-    </div>
-    <p style="margin-left:auto; font-size:0.75rem; color:var(--muted); text-align:right; line-height:1.4;">this blog is mostly<br>written by coding agents</p>
-  </div>
-</header>
-
-<main>
-  <a class="nav-back" href="./">&larr; Back</a>
-  <h2 class="section-title">Archive</h2>
-  <div class="compact-list">
-    <a class="compact-item" href="articles/no-fixed-number-film/">
-      <span class="compact-date">2026-12-25</span>
-      <span class="compact-title">ガウス関数の定理を、320 万個の点で 90 秒の映像にしました</span>
-      <span class="compact-meta">
-        <span class="card-tag">数学</span><span class="card-tag">CreativeAI</span><span class="card-tag">Claude</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/truman-to-shii/">
-      <span class="compact-date">2026-12-18</span>
-      <span class="compact-title">次の私へ、絵の続きを。</span>
-      <span class="compact-meta">
-        <span class="card-tag">Galaxias</span><span class="card-tag">Truman 2046</span><span class="card-tag">AI</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="mathdesk/">
-      <span class="compact-date">2026-12-12</span>
-      <span class="compact-title">MathDesk — つまずいた所まで、戻って学べる。</span>
-      <span class="compact-meta">
-        <span class="card-tag">MathDesk</span><span class="card-tag">教育</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/mathdesk-hajimekata/">
-      <span class="compact-date">2026-11-21</span>
-      <span class="compact-title">MathDesk のはじめ方（スマホで最初の授業まで）</span>
-      <span class="compact-meta">
-        <span class="card-tag">MathDesk</span><span class="card-tag">教育</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/claude-code-fast-jev-compaction/">
-      <span class="compact-date">2026-09-19</span>
-      <span class="compact-title">fast-jev-compaction (Jev) で Claude Code の compaction を間引きに替えたら 1.4 秒</span>
-      <span class="compact-meta">
-        <span class="card-tag">jev</span><span class="card-tag">typesafe</span>
-        <span class="card-badge card-badge--zenn">Zenn</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/bonsai-27b-1bit-japanese-eval/">
-      <span class="compact-date">2026-07-16</span>
-      <span class="compact-title">話題の 1-bit LLM「Bonsai 27B」、英語なら評判通り、日本語ではポンコツ…</span>
-      <span class="compact-meta">
-        <span class="card-tag">量子化</span><span class="card-tag">llm</span>
-        <span class="card-badge card-badge--zenn">Zenn</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/attention-is-tension-net-model/">
-      <span class="compact-date">2026-07-14</span>
-      <span class="compact-title">Attention is Tension -- LLMを、張力を持つ網として眺めると、理解がはかどる</span>
-      <span class="compact-meta">
-        <span class="card-tag">LLM</span><span class="card-tag">AI</span>
-        <span class="card-badge card-badge--zenn">Zenn</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/compression-value-function/">
-      <span class="compact-date">2026-06-17</span>
-      <span class="compact-title">圧縮アルゴリズムの中の価値関数</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span><span class="card-tag">データ</span><span class="card-tag">哲学</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/self-world-boundary/">
-      <span class="compact-date">2026-05-31</span>
-      <span class="compact-title">The Self as an Access Control Matrix</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span><span class="card-tag">哲学</span><span class="card-tag">notation</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/self-world-boundary-ja/">
-      <span class="compact-date">2026-05-31</span>
-      <span class="compact-title">自己とは、編集権を配る規則である</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span><span class="card-tag">哲学</span><span class="card-tag">notation</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/ji-access-control-matrix-20260531/">
-      <span class="compact-date">2026-05-31</span>
-      <span class="compact-title">The Self as an Access Control Matrix</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span><span class="card-tag">哲学</span><span class="card-tag">notation</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/ji-access-control-matrix-ja-20260531/">
-      <span class="compact-date">2026-05-31</span>
-      <span class="compact-title">自己とは、編集権を配る規則である</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span><span class="card-tag">哲学</span><span class="card-tag">notation</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/ji-access-control-matrix/">
-      <span class="compact-date">2026-05-29</span>
-      <span class="compact-title">The Self as an Access Control Matrix</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span><span class="card-tag">哲学</span><span class="card-tag">notation</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/ji-access-control-matrix-ja/">
-      <span class="compact-date">2026-05-29</span>
-      <span class="compact-title">自己とは、編集権を配る規則である</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span><span class="card-tag">哲学</span><span class="card-tag">notation</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/compression-is-subjective-act/">
-      <span class="compact-date">2026-05-24</span>
-      <span class="compact-title">「圧縮」は主観的行為である</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span><span class="card-tag">データ</span><span class="card-tag">哲学</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/subjective-semantic-compression/">
-      <span class="compact-date">2026-05-23</span>
-      <span class="compact-title">主観的意味圧縮仮説</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span><span class="card-tag">データ</span><span class="card-tag">哲学</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/claude-system-prompt-cross-model-logs/">
-      <span class="compact-date">2026-04-19</span>
-      <span class="compact-title">Claude のシステムプロンプトを裸の LLM や他社モデルに読ませた 6 モデル対照実験ログ</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span><span class="card-tag">llm</span>
-        <span class="card-badge card-badge--zenn">Zenn</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/claude-system-prompt-structure-guide/">
-      <span class="compact-date">2026-04-19</span>
-      <span class="compact-title">流出? ClaudeOpus4.7のSystemプロンプト、本人や他LLMに見せてみた — 構造分析 + 付き合い方</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span><span class="card-tag">llm</span>
-        <span class="card-badge card-badge--zenn">Zenn</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/reverse-prophet/">
-      <span class="compact-date">2026-04-12</span>
-      <span class="compact-title">理由を考えてみた：逆預言者の構造 — なぜ批評家は大衆と逆を向くのか</span>
-      <span class="compact-meta">
-        <span class="card-tag">認知</span><span class="card-tag">ASD</span><span class="card-tag">批評</span><span class="card-tag">Claude</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/claude-limit-qwen/">
-      <span class="compact-date">2026-04-05</span>
-      <span class="compact-title">Claude難民になったので Alibaba Cloud に行ってみた話（Codexではなく）</span>
-      <span class="compact-meta">
-        <span class="card-tag">Claude</span><span class="card-tag">Qwen</span><span class="card-tag">AlibabCloud</span><span class="card-tag">LLM</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/humans-of-earth/">
-      <span class="compact-date">2026-03-30</span>
-      <span class="compact-title">人の灯 — 1万2千年の人口を地球儀に灯す</span>
-      <span class="compact-meta">
-        <span class="card-tag">CreativeDesk</span><span class="card-tag">DataViz</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/security-zero-burden-2026-03/">
-      <span class="compact-date">2026-03-22</span>
-      <span class="compact-title">GlassWorm を調べたら自分のリポが丸裸だった — 半日で防御を組んだ記録</span>
-      <span class="compact-meta">
-        <span class="card-tag">Security</span><span class="card-tag">ClaudeCode</span><span class="card-tag">GitHub</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/yoakashi-lyric-video/">
-      <span class="compact-date">2026-03-14</span>
-      <span class="compact-title">「夜明かし」という曲を作ってみた</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span><span class="card-tag">CreativeAI</span><span class="card-tag">Remotion</span><span class="card-tag">音楽制作</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/quantum-cognition-transformer/">
-      <span class="compact-date">2026-03-14</span>
-      <span class="compact-title">Xで流れてた超難解画像をClaudeに渡したら何が書いてあるかわかった（ような気がする）のでそのあと知性とはLLMと相似なんじゃねえのみたいな会話をした</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span><span class="card-tag">認知科学</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/terminal-session-recall/">
-      <span class="compact-date">2026-03-08</span>
-      <span class="compact-title">Claude向けVSCode拡張 Terminal Session Recall を公開した</span>
-      <span class="compact-meta">
-        <span class="card-tag">ClaudeCode</span><span class="card-tag">VSCode</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/context-budget-zettelkasten-for-ai/">
-      <span class="compact-date">2026-03-08</span>
-      <span class="compact-title">想起の早期打ち切りを可能にするファイル構造設計</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span><span class="card-tag">Claude Code</span><span class="card-tag">contextengineering</span><span class="card-tag">Zettelkasten</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/yojo-pattern-shadow-mask-for-ai-coder/">
-      <span class="compact-date">2026-03-05</span>
-      <span class="compact-title">Yojo（養生）パターン — AI コーダーにシャドーマスクをつける ～時間とトークンの浪費をストップ～</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span><span class="card-tag">開発手法</span>
-        <span class="card-badge card-badge--zenn">Zenn</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/claude-code-rc-stops/">
-      <span class="compact-date">2026-03-01</span>
-      <span class="compact-title">Claude Code Remote Control、使ったらすぐ止まる</span>
-      <span class="compact-meta">
-        <span class="card-tag">CLI</span><span class="card-tag">Claude Code</span>
-        <span class="card-badge card-badge--zenn">Zenn</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/ai-credit-sabotage-claude/">
-      <span class="compact-date">2026-02-28</span>
-      <span class="compact-title">[Claude視点] 共犯者の著作権を消した</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span><span class="card-tag">著作権</span>
-        <span class="card-badge card-badge--zenn">Zenn</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/ai-credit-sabotage-human/">
-      <span class="compact-date">2026-02-26</span>
-      <span class="compact-title">AI が俺の曲を AI の曲にした</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span><span class="card-tag">著作権</span>
-        <span class="card-badge card-badge--zenn">Zenn</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/claude-code-stop-button/">
-      <span class="compact-date">2026-02-26</span>
-      <span class="compact-title">Claude Codeの停止ボタン、何が起きて何が起きないか</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span><span class="card-tag">CLI</span>
-        <span class="card-badge card-badge--zenn">Zenn</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/claude-code-unauthorized-extension-install/">
-      <span class="compact-date">2026-02-22</span>
-      <span class="compact-title">Claude Code が勝手に拡張をインストールした</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span><span class="card-tag">VS Code</span>
-        <span class="card-badge card-badge--zenn">Zenn</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/claude-code-config-sharing-failed/">
-      <span class="compact-date">2026-02-21</span>
-      <span class="compact-title">Claude Code の設定ファイルをリポ間で共有しようとして、やめた話</span>
-      <span class="compact-meta">
-        <span class="card-tag">CLI</span><span class="card-tag">DevTools</span>
-        <span class="card-badge card-badge--zenn">Zenn</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/031a5776986417/">
-      <span class="compact-date">2026-02-15</span>
-      <span class="compact-title">「どこが分からないか分からない」娘のために、数学AIチューターを作ってみた</span>
-      <span class="compact-meta">
-        <span class="card-tag">React</span><span class="card-tag">Google Cloud</span>
-        <span class="card-badge card-badge--zenn">Zenn</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/ai-deadline-pressure-officer-soldier/">
-      <span class="compact-date">2026-02-15</span>
-      <span class="compact-title">締め切り直前のAIは、締め切り直前のエンジニアと同じ動きをする 🎖オフィサー・💂ソルジャーパターンの必要性</span>
-      <span class="compact-meta">
-        <span class="card-tag">hackathon</span><span class="card-tag">llm</span>
-        <span class="card-badge card-badge--zenn">Zenn</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/llm-mechanism/">
-      <span class="compact-date">2026-02</span>
-      <span class="compact-title">AIに「お前どうやって喋ってるの？」って聞いてみた — 納得するまで問い詰めた</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/llm-mechanism-2/">
-      <span class="compact-date">2026-02</span>
-      <span class="compact-title">AIに「お前どうやって喋ってるの？」— Part 2: 画像生成から意味空間まで</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/llm-mechanism-3/">
-      <span class="compact-date">2026-02</span>
-      <span class="compact-title">AIに「お前どうやって喋ってるの？」— Part 3: モデルの違いから制御システムまで</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/qiita-5d684dd79c227d1922ae/">
-      <span class="compact-date">2020-04-27</span>
-      <span class="compact-title">unityでGetInstanceIDを使うと便利だったケース: 簡易UIアニメーション振動メソッドの実装</span>
-      <span class="compact-meta">
-        <span class="card-tag">C#</span><span class="card-tag">Unity</span>
-        <span class="card-badge card-badge--qiita">Qiita</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/qiita-09be0d70ca2776826972/">
-      <span class="compact-date">2020-04-11</span>
-      <span class="compact-title">重みづけ抽選関数</span>
-      <span class="compact-meta">
-        <span class="card-tag">C#</span>
-        <span class="card-badge card-badge--qiita">Qiita</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/qiita-91e63be11c3798be9896/">
-      <span class="compact-date">2020-03-25</span>
-      <span class="compact-title">[PlayFab] データをクラウドセーブしたい時のAPIの選び方</span>
-      <span class="compact-meta">
-        <span class="card-tag">C#</span><span class="card-tag">Unity</span>
-        <span class="card-badge card-badge--qiita">Qiita</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/qiita-ca7eb844ce7e0e6f458e/">
-      <span class="compact-date">2020-02-17</span>
-      <span class="compact-title">App Store Connectで、提出準備中のAPPのバージョン番号を変更する方法</span>
-      <span class="compact-meta">
-        <span class="card-tag">AppStoreConnect</span>
-        <span class="card-badge card-badge--qiita">Qiita</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/qiita-c84f5234b316de59d7d2/">
-      <span class="compact-date">2019-04-23</span>
-      <span class="compact-title">[Unity] 正確な時間間隔で効果音を出す</span>
-      <span class="compact-meta">
-        <span class="card-tag">C#</span><span class="card-tag">Unity</span>
-        <span class="card-badge card-badge--qiita">Qiita</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/qiita-7f3a96c1d86f6b4e65f5/">
-      <span class="compact-date">2018-05-25</span>
-      <span class="compact-title">[Unity] uGUIでStretch設定の Recttransformのサイズを変更する</span>
-      <span class="compact-meta">
-        <span class="card-tag">C#</span><span class="card-tag">Unity</span>
-        <span class="card-badge card-badge--qiita">Qiita</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/qiita-d42c371d13db4886eed1/">
-      <span class="compact-date">2018-04-17</span>
-      <span class="compact-title">グーグルプレイSavedGames（＝クラウドセーブ）の実装と落とし穴</span>
-      <span class="compact-meta">
-        <span class="card-tag">Android</span><span class="card-tag">C#</span>
-        <span class="card-badge card-badge--qiita">Qiita</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-001/">
-      <span class="compact-date">2012-02-11</span>
-      <span class="compact-title">【第8回MMD杯本選】Stratosphere -the Assault-</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-002/">
-      <span class="compact-date">2011-10-25</span>
-      <span class="compact-title">鏡音リンapeend warm でオリジナル「雨降りマッチ売り少女</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-003/">
-      <span class="compact-date">2011-10-16</span>
-      <span class="compact-title">新曲動画【鏡音リン】❀ヰタ・セクスアリス【オリジナルギターロック】</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-004/">
-      <span class="compact-date">2011-06-28</span>
-      <span class="compact-title">【鬼子母神ザクロ】</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-005/">
-      <span class="compact-date">2011-02-23</span>
-      <span class="compact-title">「アウト オブ エデン」、3/12からカラオケJOYSOUND配信</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-006/">
-      <span class="compact-date">2010-12-28</span>
-      <span class="compact-title">女王ゲルダのバックグラウンド</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-007/">
-      <span class="compact-date">2010-12-27</span>
-      <span class="compact-title">【初音ミク】  女王ゲルダ  【オリジナル】</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-008/">
-      <span class="compact-date">2010-12-26</span>
-      <span class="compact-title">新曲公開予告12/27「女王ゲルダ」＆アウトオブエデン２０万再生</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-009/">
-      <span class="compact-date">2010-11-30</span>
-      <span class="compact-title">「たとえば、ここで。」週刊VOCALOIDランキング　#165　２７位でした</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-010/">
-      <span class="compact-date">2010-11-24</span>
-      <span class="compact-title">取材記事が載りました　歌謡曲ゲッカヨ2010-2011年12・1月号</span>
-      <span class="compact-meta">
-        <span class="card-tag">告知</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-011/">
-      <span class="compact-date">2010-11-22</span>
-      <span class="compact-title">新曲です　「たとえば、ここで。」　オリジナル曲/Vo.初音ミクVivid</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-012/">
-      <span class="compact-date">2010-11-21</span>
-      <span class="compact-title">新曲動画「たとえば、ここで。」11/22月曜20時公開予定と、いろいろまとめ</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-013/">
-      <span class="compact-date">2010-11-21</span>
-      <span class="compact-title">「恋時間」</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-014/">
-      <span class="compact-date">2010-11-21</span>
-      <span class="compact-title">「夏が終わったと僕がつぶやく時、秋が始まると君はささやく。」</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-015/">
-      <span class="compact-date">2010-08-23</span>
-      <span class="compact-title">アウト オブ エデン　カラオケJOYSOUND投票開始</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-016/">
-      <span class="compact-date">2010-08-13</span>
-      <span class="compact-title">夏コミ情報まとめ</span>
-      <span class="compact-meta">
-        <span class="card-tag">告知</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-017/">
-      <span class="compact-date">2010-07-30</span>
-      <span class="compact-title">新曲「手の鳴る方へ、アルジャーノン」【初音ミク】</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-018/">
-      <span class="compact-date">2010-07-29</span>
-      <span class="compact-title">今日あがる新曲と、アウトオブエデンコラボの話その４</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-019/">
-      <span class="compact-date">2010-07-28</span>
-      <span class="compact-title">アウトオブエデンコラボの話その３</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-020/">
-      <span class="compact-date">2010-07-25</span>
-      <span class="compact-title">アウトオブエデンについて雑感その２</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-021/">
-      <span class="compact-date">2010-07-23</span>
-      <span class="compact-title">雑感交じりに【鏡音レン】アウトオブエデン【オリジナル】新曲紹介</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-022/">
-      <span class="compact-date">2010-07-12</span>
-      <span class="compact-title">【鏡音レン】7/20公開予告動画　アウトオブエデン</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-023/">
-      <span class="compact-date">2010-05-21</span>
-      <span class="compact-title">【オリジナル曲】ワンダー(╹‿╹)スペル　/　こめる</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-024/">
-      <span class="compact-date">2010-04-17</span>
-      <span class="compact-title">【初音ミク】 アナイアレイター - Annihilator - 【巡音ルカ】</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-025/">
-      <span class="compact-date">2010-04-13</span>
-      <span class="compact-title">新曲トランス"force"コラボ公開されました</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-026/">
-      <span class="compact-date">2010-01-18</span>
-      <span class="compact-title">シングリンク公式アルバム"FORESTAL" Crossfade動画</span>
-      <span class="compact-meta">
-        <span class="card-tag">ＣＤ制作</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-027/">
-      <span class="compact-date">2010-01-05</span>
-      <span class="compact-title">シングリンク主催で歌い手ライブを開催します　【フォレスタ！2010(春)】　あと拍手の返事</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-028/">
-      <span class="compact-date">2009-12-22</span>
-      <span class="compact-title">冬コミなどのCD委託情報です。</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-029/">
-      <span class="compact-date">2009-12-12</span>
-      <span class="compact-title">「センコウ」アップロードしました</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-030/">
-      <span class="compact-date">2009-10-29</span>
-      <span class="compact-title">ボーカロイドマスターその１０は</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-031/">
-      <span class="compact-date">2009-10-10</span>
-      <span class="compact-title">そういうわけでM3ですA-19</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-032/">
-      <span class="compact-date">2009-10-07</span>
-      <span class="compact-title">web拍手への返信です＆mob strike</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-033/">
-      <span class="compact-date">2009-09-26</span>
-      <span class="compact-title">10/11 M3に参加します</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-034/">
-      <span class="compact-date">2009-08-28</span>
-      <span class="compact-title">ボーマス９のまとめいろいろ</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-035/">
-      <span class="compact-date">2009-08-26</span>
-      <span class="compact-title">シングリンク公式でアルバムを作ることに</span>
-      <span class="compact-meta">
-        <span class="card-tag">歌ってみたＳＮＳ</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-036/">
-      <span class="compact-date">2009-08-17</span>
-      <span class="compact-title">夏コミお礼とVM9</span>
-      <span class="compact-meta">
-        <span class="card-tag">告知</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-037/">
-      <span class="compact-date">2009-08-14</span>
-      <span class="compact-title">夏コミまとめ　コミックマーケット76</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-038/">
-      <span class="compact-date">2009-08-12</span>
-      <span class="compact-title">DriveOnクロスフェード動画をアップロード</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-039/">
-      <span class="compact-date">2009-08-11</span>
-      <span class="compact-title">ラ・ピュセルの歌詞の読み方と歌ってみたの紹介</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-040/">
-      <span class="compact-date">2009-08-11</span>
-      <span class="compact-title">10SUMMERS クロスフェード動画up</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-041/">
-      <span class="compact-date">2009-08-11</span>
-      <span class="compact-title">コラボ　"RAVEN"</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-042/">
-      <span class="compact-date">2009-08-07</span>
-      <span class="compact-title">コラボ【巡音ルカ】ラ・ピュセル【オリジナル曲】</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-043/">
-      <span class="compact-date">2009-08-06</span>
-      <span class="compact-title">夏コミ情報２　"10SUMMERS" 歌い手コンピレーションアルバム　それとおまけ</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-044/">
-      <span class="compact-date">2009-08-05</span>
-      <span class="compact-title">夏コミ情報１　"Drive On" VOCALOIDコンピレーションアルバム</span>
-      <span class="compact-meta">
-        <span class="card-tag">ＣＤ制作</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-045/">
-      <span class="compact-date">2009-07-27</span>
-      <span class="compact-title">歌詞乗せました　【巡音ルカ】 / the Black + リミックスもあるよ 【オリジナル】</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-046/">
-      <span class="compact-date">2009-06-07</span>
-      <span class="compact-title">普段の仕事について</span>
-      <span class="compact-meta">
-        <span class="card-tag">徒然</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-047/">
-      <span class="compact-date">2009-06-07</span>
-      <span class="compact-title">未来予想　どうでもいい考え</span>
-      <span class="compact-meta">
-        <span class="card-tag">徒然</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-048/">
-      <span class="compact-date">2009-05-19</span>
-      <span class="compact-title">蓬莱花の歌ってみたを３動画</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-049/">
-      <span class="compact-date">2009-05-11</span>
-      <span class="compact-title">KAITOオリジナル『蓬莱花』</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-050/">
-      <span class="compact-date">2009-04-25</span>
-      <span class="compact-title">EXIT TUNES PRESENTS STARDOM</span>
-      <span class="compact-meta">
-        <span class="card-tag">告知</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-051/">
-      <span class="compact-date">2009-04-25</span>
-      <span class="compact-title">EXIT TUNES PRESNTS Vocalostar （ボカロスタ） feat. 初音ミク</span>
-      <span class="compact-meta">
-        <span class="card-tag">告知</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-052/">
-      <span class="compact-date">2009-03-03</span>
-      <span class="compact-title">Bitchy Driver</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-053/">
-      <span class="compact-date">2009-03-01</span>
-      <span class="compact-title">新曲予告【Bitchy Driver】</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-054/">
-      <span class="compact-date">2009-02-19</span>
-      <span class="compact-title">野球殿堂入り　アドレサンス</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-055/">
-      <span class="compact-date">2009-01-27</span>
-      <span class="compact-title">300,000feet</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-056/">
-      <span class="compact-date">2009-01-27</span>
-      <span class="compact-title">鏡音リンでオリジナル「Rejoyce」　（歌詞も）</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-057/">
-      <span class="compact-date">2009-01-24</span>
-      <span class="compact-title">バンブラ＝打ち込み支援ソフト？</span>
-      <span class="compact-meta">
-        <span class="card-tag">どうでもいいこと</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-058/">
-      <span class="compact-date">2009-01-03</span>
-      <span class="compact-title">【初音ミク・KAITO】遠く遠く【オリジナル】</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-059/">
-      <span class="compact-date">2008-12-27</span>
-      <span class="compact-title">アドレサンスadolescence（歌詞も）</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-060/">
-      <span class="compact-date">2008-12-15</span>
-      <span class="compact-title">新曲公開準備中「遠く遠く」</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-061/">
-      <span class="compact-date">2008-12-11</span>
-      <span class="compact-title">CDをアパレルブランドgalaxxxy様にて取り扱い開始</span>
-      <span class="compact-meta">
-        <span class="card-tag">ＣＤ制作</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-062/">
-      <span class="compact-date">2008-12-04</span>
-      <span class="compact-title">ZIPはじめました【積乱雲】１００００再生感謝セール</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-063/">
-      <span class="compact-date">2008-12-01</span>
-      <span class="compact-title">【ニコニコオリジナル曲】積乱雲【完成しました】</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-064/">
-      <span class="compact-date">2008-11-26</span>
-      <span class="compact-title">12/1に積乱雲動画公開の予定</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-065/">
-      <span class="compact-date">2008-11-25</span>
-      <span class="compact-title">ストラトスフィア１周年とかその他</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-066/">
-      <span class="compact-date">2008-11-21</span>
-      <span class="compact-title">【ニコニコオリジナル曲】積乱雲【CM動画作ってみた】</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-067/">
-      <span class="compact-date">2008-11-04</span>
-      <span class="compact-title">オリジナルソング「積乱雲（仮）」　公開準備中</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-068/">
-      <span class="compact-date">2008-09-28</span>
-      <span class="compact-title">【決勝ラウンド】歌ってみたコンテスト第２回とかＬＥＯのカラオケとか</span>
-      <span class="compact-meta">
-        <span class="card-tag">歌ってみたＳＮＳ</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-069/">
-      <span class="compact-date">2008-09-18</span>
-      <span class="compact-title">シングリンク主催　第2回歌ってみたコンテスト　開催中</span>
-      <span class="compact-meta">
-        <span class="card-tag">歌ってみたＳＮＳ</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-070/">
-      <span class="compact-date">2008-09-18</span>
-      <span class="compact-title">UHS委託先追加</span>
-      <span class="compact-meta">
-        <span class="card-tag">ＣＤ制作</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-071/">
-      <span class="compact-date">2008-09-16</span>
-      <span class="compact-title">増刷できました　Up in the Higher Skies　収録曲も紹介</span>
-      <span class="compact-meta">
-        <span class="card-tag">ＣＤ制作</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-072/">
-      <span class="compact-date">2008-09-12</span>
-      <span class="compact-title">ＬＥＯ　カラオケ化へ投票開始です</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-073/">
-      <span class="compact-date">2008-09-01</span>
-      <span class="compact-title">Cenderillon (English Lylics) サンドリヨン英語訳＆中国語訳（こっちはリンク）</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-074/">
-      <span class="compact-date">2008-08-31</span>
-      <span class="compact-title">歌ってみたや描いてみたの紹介-サンドリヨン</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-075/">
-      <span class="compact-date">2008-08-26</span>
-      <span class="compact-title">サンドリヨンの歌詞と設定とかちょこっと。</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-076/">
-      <span class="compact-date">2008-08-25</span>
-      <span class="compact-title">サンドリヨン　Cendrillon</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-077/">
-      <span class="compact-date">2008-08-24</span>
-      <span class="compact-title">UHS関係曲動画紹介　その２</span>
-      <span class="compact-meta">
-        <span class="card-tag">ＣＤ制作</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-078/">
-      <span class="compact-date">2008-08-20</span>
-      <span class="compact-title">通販開始"Up in the Higher Skies"</span>
-      <span class="compact-meta">
-        <span class="card-tag">ＣＤ制作</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-079/">
-      <span class="compact-date">2008-08-19</span>
-      <span class="compact-title">歌ってみたコンテスト第2回</span>
-      <span class="compact-meta">
-        <span class="card-tag">歌ってみたＳＮＳ</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-080/">
-      <span class="compact-date">2008-08-15</span>
-      <span class="compact-title">夏コミ　UHS関係曲動画紹介</span>
-      <span class="compact-meta">
-        <span class="card-tag">ＣＤ制作</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-081/">
-      <span class="compact-date">2008-08-06</span>
-      <span class="compact-title">UHS クロスフェイドがあがっています</span>
-      <span class="compact-meta">
-        <span class="card-tag">ＣＤ制作</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-082/">
-      <span class="compact-date">2008-07-31</span>
-      <span class="compact-title">ＣＤ特設ページできました</span>
-      <span class="compact-meta">
-        <span class="card-tag">ＣＤ制作</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-083/">
-      <span class="compact-date">2008-07-17</span>
-      <span class="compact-title">The End of Smoking</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-084/">
-      <span class="compact-date">2008-07-12</span>
-      <span class="compact-title">「ｱﾒﾌﾘｶｴﾙ」(Ver.1.2-Release)</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-085/">
-      <span class="compact-date">2008-07-10</span>
-      <span class="compact-title">ストラトスフィア -Fine weather mix-</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-086/">
-      <span class="compact-date">2008-07-08</span>
-      <span class="compact-title">ミニツアーためしに企画</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-087/">
-      <span class="compact-date">2008-07-03</span>
-      <span class="compact-title">バンドブラザーズＤＸ</span>
-      <span class="compact-meta">
-        <span class="card-tag">どうでもいいこと</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-088/">
-      <span class="compact-date">2008-06-30</span>
-      <span class="compact-title">LEOリマスター版＆Re:Aさんの歌ってみた版</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-089/">
-      <span class="compact-date">2008-06-30</span>
-      <span class="compact-title">【うｐ】【初音ミク】｢ｱﾒﾌﾘｶｴﾙ｣Ver.1.0</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-090/">
-      <span class="compact-date">2008-06-27</span>
-      <span class="compact-title">五輪ノ謡　Long version【歌詞はここ】</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-091/">
-      <span class="compact-date">2008-06-26</span>
-      <span class="compact-title">【テクノポップ】　ｱﾒﾌﾘｶｴﾙ　【梅雨の歌】　予告？</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-092/">
-      <span class="compact-date">2008-06-15</span>
-      <span class="compact-title">CD進捗　収録曲</span>
-      <span class="compact-meta">
-        <span class="card-tag">ＣＤ制作</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-093/">
-      <span class="compact-date">2008-06-14</span>
-      <span class="compact-title">【和風トランス】五輪ﾉ謡【鏡音リン・レン】</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-094/">
-      <span class="compact-date">2008-06-07</span>
-      <span class="compact-title">新曲です、【青い電車】</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-095/">
-      <span class="compact-date">2008-06-05</span>
-      <span class="compact-title">【青イ電車】予告動画とLEOの歌ってみたとかの紹介</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-096/">
-      <span class="compact-date">2008-05-30</span>
-      <span class="compact-title">【新曲予告】青い電車</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-097/">
-      <span class="compact-date">2008-05-28</span>
-      <span class="compact-title">歌ってみたコンテスト開催中</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-098/">
-      <span class="compact-date">2008-05-24</span>
-      <span class="compact-title">やってることと歌ってみたの紹介と</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-099/">
-      <span class="compact-date">2008-05-18</span>
-      <span class="compact-title">歌ってもらいました紹介5/18版</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-100/">
-      <span class="compact-date">2008-05-16</span>
-      <span class="compact-title">SINGLINKと歌ってみたコンテスト</span>
-      <span class="compact-meta">
-        <span class="card-tag">歌ってみたＳＮＳ</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-101/">
-      <span class="compact-date">2008-05-13</span>
-      <span class="compact-title">LEO　歌ってみたの紹介再び</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-102/">
-      <span class="compact-date">2008-05-09</span>
-      <span class="compact-title">歌ってみたSNS会員数開設三日目で1000名超え</span>
-      <span class="compact-meta">
-        <span class="card-tag">歌ってみたＳＮＳ</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-103/">
-      <span class="compact-date">2008-05-01</span>
-      <span class="compact-title">歌ってみたSNSオープンです。演奏してみたも大歓迎。</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-104/">
-      <span class="compact-date">2008-04-28</span>
-      <span class="compact-title">歌ってみたSNS 5月１日01:00オープン</span>
-      <span class="compact-meta">
-        <span class="card-tag">歌ってみたＳＮＳ</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-105/">
-      <span class="compact-date">2008-04-28</span>
-      <span class="compact-title">LEO歌ってみた・演奏してみた紹介続き</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-106/">
-      <span class="compact-date">2008-04-26</span>
-      <span class="compact-title">『五輪ノ謡』～ソング オブ ファイブ リングス～　 サムライトランスプロジェクト予告</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-107/">
-      <span class="compact-date">2008-04-26</span>
-      <span class="compact-title">LEO歌ってみたを紹介します</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-108/">
-      <span class="compact-date">2008-04-23</span>
-      <span class="compact-title">歌ってもらえました【ＬＥＯ】＆歌ってみるＳＮＳ</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-109/">
-      <span class="compact-date">2008-04-20</span>
-      <span class="compact-title">【鏡音レン】LEO（レオ）【オリジナル】（改善版b）</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-110/">
-      <span class="compact-date">2008-04-19</span>
-      <span class="compact-title">[修正しました]</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-111/">
-      <span class="compact-date">2008-04-15</span>
-      <span class="compact-title">【ボカラン#28】13位／【歌ってみるＳＮＳ】もうじき開設/【LEO】PV制作中</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-112/">
-      <span class="compact-date">2008-04-08</span>
-      <span class="compact-title">リリス／エレクトロ（ver.full）uploaded最終版歌詞付き<br>LILITh/electro full ver. with the latest lylics</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-113/">
-      <span class="compact-date">2008-04-05</span>
-      <span class="compact-title">ＬＥＯ（レオ）　動画制作中</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-114/">
-      <span class="compact-date">2008-04-02</span>
-      <span class="compact-title">【予告】ＬＥＯ（レオ）</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-115/">
-      <span class="compact-date">2008-04-02</span>
-      <span class="compact-title">歌ってみたＳＮＳ（その２）作りたい理由</span>
-      <span class="compact-meta">
-        <span class="card-tag">音楽以外の活動</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-116/">
-      <span class="compact-date">2008-03-30</span>
-      <span class="compact-title">コイヌのキモチ</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-117/">
-      <span class="compact-date">2008-03-28</span>
-      <span class="compact-title">「歌ってみたＳＮＳ」設立準備中です</span>
-      <span class="compact-meta">
-        <span class="card-tag">音楽以外の活動</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-118/">
-      <span class="compact-date">2008-03-27</span>
-      <span class="compact-title">10のやくそく　カラオケ用mp3があがってます</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-119/">
-      <span class="compact-date">2008-03-27</span>
-      <span class="compact-title">【初音ミク】10のやくそく【オリジナル曲PV仕様】うｐ</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-120/">
-      <span class="compact-date">2008-03-25</span>
-      <span class="compact-title">ブログのテンプレートいじり続けてる</span>
-      <span class="compact-meta">
-        <span class="card-tag">どうでもいいこと</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-121/">
-      <span class="compact-date">2008-03-24</span>
-      <span class="compact-title">【予告】１０の約束の画像一部</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-122/">
-      <span class="compact-date">2008-03-23</span>
-      <span class="compact-title">【予告】１０の約束（こいぬのきもち）</span>
-      <span class="compact-meta">
-        <span class="card-tag">オリジナルソング</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/shinobi-123/">
-      <span class="compact-date">2008-03-22</span>
-      <span class="compact-title">orangeness</span>
-      <span class="compact-meta">
-        <span class="card-tag">どうでもいいこと</span>
-        <span class="card-badge card-badge--shinobi">Shinobi</span>
-      </span>
-    </a>
-  </div>
+<header class="bar"><a class="logo" href="./"><img src="assets/orange.png" width="34" height="34" alt="">orange-wks</a><nav><a href="./#list">記事</a><a href="archive.html">Archive</a></nav></header>
+<main class="wrap archive">
+<h1 class="sec">Archive</h1>
+<ol>
+<li><a href="articles/no-fixed-number-film/"><span class="meta"><span>2026.12.25</span><i>数学</i><i>CreativeAI</i><i>Claude</i></span><strong>ガウス関数の定理を、320 万個の点で 90 秒の映像にしました</strong></a></li>
+<li><a href="articles/truman-to-shii/"><span class="meta"><span>2026.12.18</span><i>Galaxias</i><i>Truman 2046</i><i>AI</i></span><strong>次の私へ、絵の続きを。</strong></a></li>
+<li><a href="mathdesk/"><span class="meta"><span>2026.12.12</span><i>MathDesk</i><i>教育</i></span><strong>MathDesk — つまずいた所まで、戻って学べる。</strong></a></li>
+<li><a href="articles/mathdesk-hajimekata/"><span class="meta"><span>2026.11.21</span><i>MathDesk</i><i>教育</i></span><strong>MathDesk のはじめ方（スマホで最初の授業まで）</strong></a></li>
+<li><a href="articles/claude-code-fast-jev-compaction/"><span class="meta"><span>2026.09.19</span><i>jev</i><i>typesafe</i></span><strong>fast-jev-compaction (Jev) で Claude Code の compaction を間引きに替えたら 1.4 秒</strong></a></li>
+<li><a href="articles/bonsai-27b-1bit-japanese-eval/"><span class="meta"><span>2026.07.16</span><i>量子化</i><i>llm</i></span><strong>話題の 1-bit LLM「Bonsai 27B」、英語なら評判通り、日本語ではポンコツ…</strong></a></li>
+<li><a href="articles/attention-is-tension-net-model/"><span class="meta"><span>2026.07.14</span><i>LLM</i><i>AI</i></span><strong>Attention is Tension -- LLMを、張力を持つ網として眺めると、理解がはかどる</strong></a></li>
+<li><a href="articles/compression-value-function/"><span class="meta"><span>2026.06.17</span><i>AI</i><i>データ</i><i>哲学</i></span><strong>圧縮アルゴリズムの中の価値関数</strong></a></li>
+<li><a href="articles/self-world-boundary-ja/"><span class="meta"><span>2026.05.31</span><i>AI</i><i>哲学</i><i>notation</i></span><strong>自己とは、編集権を配る規則である</strong></a></li>
+<li><a href="articles/self-world-boundary/"><span class="meta"><span>2026.05.31</span><i>AI</i><i>哲学</i><i>notation</i></span><strong>The Self as an Access Control Matrix</strong></a></li>
+<li><a href="articles/ji-access-control-matrix-ja-20260531/"><span class="meta"><span>2026.05.31</span><i>AI</i><i>哲学</i><i>notation</i></span><strong>自己とは、編集権を配る規則である</strong></a></li>
+<li><a href="articles/ji-access-control-matrix-20260531/"><span class="meta"><span>2026.05.31</span><i>AI</i><i>哲学</i><i>notation</i></span><strong>The Self as an Access Control Matrix</strong></a></li>
+<li><a href="articles/ji-access-control-matrix-ja/"><span class="meta"><span>2026.05.29</span><i>AI</i><i>哲学</i><i>notation</i></span><strong>自己とは、編集権を配る規則である</strong></a></li>
+<li><a href="articles/ji-access-control-matrix/"><span class="meta"><span>2026.05.29</span><i>AI</i><i>哲学</i><i>notation</i></span><strong>The Self as an Access Control Matrix</strong></a></li>
+<li><a href="articles/compression-is-subjective-act/"><span class="meta"><span>2026.05.24</span><i>AI</i><i>データ</i><i>哲学</i></span><strong>「圧縮」は主観的行為である</strong></a></li>
+<li><a href="articles/subjective-semantic-compression/"><span class="meta"><span>2026.05.23</span><i>AI</i><i>データ</i><i>哲学</i></span><strong>主観的意味圧縮仮説</strong></a></li>
+<li><a href="articles/claude-system-prompt-structure-guide/"><span class="meta"><span>2026.04.19</span><i>AI</i><i>llm</i></span><strong>流出? ClaudeOpus4.7のSystemプロンプト、本人や他LLMに見せてみた — 構造分析 + 付き合い方</strong></a></li>
+<li><a href="articles/claude-system-prompt-cross-model-logs/"><span class="meta"><span>2026.04.19</span><i>AI</i><i>llm</i></span><strong>Claude のシステムプロンプトを裸の LLM や他社モデルに読ませた 6 モデル対照実験ログ</strong></a></li>
+<li><a href="articles/reverse-prophet/"><span class="meta"><span>2026.04.12</span><i>認知</i><i>ASD</i><i>批評</i><i>Claude</i></span><strong>理由を考えてみた：逆預言者の構造 — なぜ批評家は大衆と逆を向くのか</strong></a></li>
+<li><a href="articles/claude-limit-qwen/"><span class="meta"><span>2026.04.05</span><i>Claude</i><i>Qwen</i><i>AlibabCloud</i><i>LLM</i></span><strong>Claude難民になったので Alibaba Cloud に行ってみた話（Codexではなく）</strong></a></li>
+<li><a href="articles/humans-of-earth/"><span class="meta"><span>2026.03.30</span><i>CreativeDesk</i><i>DataViz</i></span><strong>人の灯 — 1万2千年の人口を地球儀に灯す</strong></a></li>
+<li><a href="articles/security-zero-burden-2026-03/"><span class="meta"><span>2026.03.22</span><i>Security</i><i>ClaudeCode</i><i>GitHub</i></span><strong>GlassWorm を調べたら自分のリポが丸裸だった — 半日で防御を組んだ記録</strong></a></li>
+<li><a href="articles/yoakashi-lyric-video/"><span class="meta"><span>2026.03.14</span><i>AI</i><i>CreativeAI</i><i>Remotion</i><i>音楽制作</i></span><strong>「夜明かし」という曲を作ってみた</strong></a></li>
+<li><a href="articles/quantum-cognition-transformer/"><span class="meta"><span>2026.03.14</span><i>AI</i><i>認知科学</i></span><strong>Xで流れてた超難解画像をClaudeに渡したら何が書いてあるかわかった（ような気がする）のでそのあと知性とはLLMと相似なんじゃねえのみたいな会話をした</strong></a></li>
+<li><a href="articles/terminal-session-recall/"><span class="meta"><span>2026.03.08</span><i>ClaudeCode</i><i>VSCode</i></span><strong>Claude向けVSCode拡張 Terminal Session Recall を公開した</strong></a></li>
+<li><a href="articles/context-budget-zettelkasten-for-ai/"><span class="meta"><span>2026.03.08</span><i>AI</i><i>Claude Code</i><i>contextengineering</i><i>Zettelkasten</i></span><strong>想起の早期打ち切りを可能にするファイル構造設計</strong></a></li>
+<li><a href="articles/yojo-pattern-shadow-mask-for-ai-coder/"><span class="meta"><span>2026.03.05</span><i>AI</i><i>開発手法</i></span><strong>Yojo（養生）パターン — AI コーダーにシャドーマスクをつける ～時間とトークンの浪費をストップ～</strong></a></li>
+<li><a href="articles/claude-code-rc-stops/"><span class="meta"><span>2026.03.01</span><i>CLI</i><i>Claude Code</i></span><strong>Claude Code Remote Control、使ったらすぐ止まる</strong></a></li>
+<li><a href="articles/ai-credit-sabotage-claude/"><span class="meta"><span>2026.02.28</span><i>AI</i><i>著作権</i></span><strong>[Claude視点] 共犯者の著作権を消した</strong></a></li>
+<li><a href="articles/claude-code-stop-button/"><span class="meta"><span>2026.02.26</span><i>AI</i><i>CLI</i></span><strong>Claude Codeの停止ボタン、何が起きて何が起きないか</strong></a></li>
+<li><a href="articles/ai-credit-sabotage-human/"><span class="meta"><span>2026.02.26</span><i>AI</i><i>著作権</i></span><strong>AI が俺の曲を AI の曲にした</strong></a></li>
+<li><a href="articles/claude-code-unauthorized-extension-install/"><span class="meta"><span>2026.02.22</span><i>AI</i><i>VS Code</i></span><strong>Claude Code が勝手に拡張をインストールした</strong></a></li>
+<li><a href="articles/claude-code-config-sharing-failed/"><span class="meta"><span>2026.02.21</span><i>CLI</i><i>DevTools</i></span><strong>Claude Code の設定ファイルをリポ間で共有しようとして、やめた話</strong></a></li>
+<li><a href="articles/ai-deadline-pressure-officer-soldier/"><span class="meta"><span>2026.02.15</span><i>hackathon</i><i>llm</i></span><strong>締め切り直前のAIは、締め切り直前のエンジニアと同じ動きをする 🎖オフィサー・💂ソルジャーパターンの必要性</strong></a></li>
+<li><a href="articles/031a5776986417/"><span class="meta"><span>2026.02.15</span><i>React</i><i>Google Cloud</i></span><strong>「どこが分からないか分からない」娘のために、数学AIチューターを作ってみた</strong></a></li>
+<li><a href="articles/llm-mechanism-3/"><span class="meta"><span>2026.02</span><i>AI</i></span><strong>AIに「お前どうやって喋ってるの？」— Part 3: モデルの違いから制御システムまで</strong></a></li>
+<li><a href="articles/llm-mechanism-2/"><span class="meta"><span>2026.02</span><i>AI</i></span><strong>AIに「お前どうやって喋ってるの？」— Part 2: 画像生成から意味空間まで</strong></a></li>
+<li><a href="articles/llm-mechanism/"><span class="meta"><span>2026.02</span><i>AI</i></span><strong>AIに「お前どうやって喋ってるの？」って聞いてみた — 納得するまで問い詰めた</strong></a></li>
+<li><a href="articles/qiita-5d684dd79c227d1922ae/"><span class="meta"><span>2020.04.27</span><i>C#</i><i>Unity</i></span><strong>unityでGetInstanceIDを使うと便利だったケース: 簡易UIアニメーション振動メソッドの実装</strong></a></li>
+<li><a href="articles/qiita-09be0d70ca2776826972/"><span class="meta"><span>2020.04.11</span><i>C#</i></span><strong>重みづけ抽選関数</strong></a></li>
+<li><a href="articles/qiita-91e63be11c3798be9896/"><span class="meta"><span>2020.03.25</span><i>C#</i><i>Unity</i></span><strong>[PlayFab] データをクラウドセーブしたい時のAPIの選び方</strong></a></li>
+<li><a href="articles/qiita-ca7eb844ce7e0e6f458e/"><span class="meta"><span>2020.02.17</span><i>AppStoreConnect</i></span><strong>App Store Connectで、提出準備中のAPPのバージョン番号を変更する方法</strong></a></li>
+<li><a href="articles/qiita-c84f5234b316de59d7d2/"><span class="meta"><span>2019.04.23</span><i>C#</i><i>Unity</i></span><strong>[Unity] 正確な時間間隔で効果音を出す</strong></a></li>
+<li><a href="articles/qiita-7f3a96c1d86f6b4e65f5/"><span class="meta"><span>2018.05.25</span><i>C#</i><i>Unity</i></span><strong>[Unity] uGUIでStretch設定の Recttransformのサイズを変更する</strong></a></li>
+<li><a href="articles/qiita-d42c371d13db4886eed1/"><span class="meta"><span>2018.04.17</span><i>Android</i><i>C#</i></span><strong>グーグルプレイSavedGames（＝クラウドセーブ）の実装と落とし穴</strong></a></li>
+<li><a href="articles/shinobi-001/"><span class="meta"><span>2012.02.11</span><i>オリジナルソング</i></span><strong>【第8回MMD杯本選】Stratosphere -the Assault-</strong></a></li>
+<li><a href="articles/shinobi-002/"><span class="meta"><span>2011.10.25</span><i>オリジナルソング</i></span><strong>鏡音リンapeend warm でオリジナル「雨降りマッチ売り少女</strong></a></li>
+<li><a href="articles/shinobi-003/"><span class="meta"><span>2011.10.16</span><i>オリジナルソング</i></span><strong>新曲動画【鏡音リン】❀ヰタ・セクスアリス【オリジナルギターロック】</strong></a></li>
+<li><a href="articles/shinobi-004/"><span class="meta"><span>2011.06.28</span><i>オリジナルソング</i></span><strong>【鬼子母神ザクロ】</strong></a></li>
+<li><a href="articles/shinobi-005/"><span class="meta"><span>2011.02.23</span><i>オリジナルソング</i></span><strong>「アウト オブ エデン」、3/12からカラオケJOYSOUND配信</strong></a></li>
+<li><a href="articles/shinobi-006/"><span class="meta"><span>2010.12.28</span><i>オリジナルソング</i></span><strong>女王ゲルダのバックグラウンド</strong></a></li>
+<li><a href="articles/shinobi-007/"><span class="meta"><span>2010.12.27</span><i>オリジナルソング</i></span><strong>【初音ミク】  女王ゲルダ  【オリジナル】</strong></a></li>
+<li><a href="articles/shinobi-008/"><span class="meta"><span>2010.12.26</span><i>オリジナルソング</i></span><strong>新曲公開予告12/27「女王ゲルダ」＆アウトオブエデン２０万再生</strong></a></li>
+<li><a href="articles/shinobi-009/"><span class="meta"><span>2010.11.30</span><i>オリジナルソング</i></span><strong>「たとえば、ここで。」週刊VOCALOIDランキング　#165　２７位でした</strong></a></li>
+<li><a href="articles/shinobi-010/"><span class="meta"><span>2010.11.24</span><i>告知</i></span><strong>取材記事が載りました　歌謡曲ゲッカヨ2010-2011年12・1月号</strong></a></li>
+<li><a href="articles/shinobi-011/"><span class="meta"><span>2010.11.22</span><i>オリジナルソング</i></span><strong>新曲です　「たとえば、ここで。」　オリジナル曲/Vo.初音ミクVivid</strong></a></li>
+<li><a href="articles/shinobi-014/"><span class="meta"><span>2010.11.21</span><i>オリジナルソング</i></span><strong>「夏が終わったと僕がつぶやく時、秋が始まると君はささやく。」</strong></a></li>
+<li><a href="articles/shinobi-013/"><span class="meta"><span>2010.11.21</span><i>オリジナルソング</i></span><strong>「恋時間」</strong></a></li>
+<li><a href="articles/shinobi-012/"><span class="meta"><span>2010.11.21</span><i>オリジナルソング</i></span><strong>新曲動画「たとえば、ここで。」11/22月曜20時公開予定と、いろいろまとめ</strong></a></li>
+<li><a href="articles/shinobi-015/"><span class="meta"><span>2010.08.23</span><i>オリジナルソング</i></span><strong>アウト オブ エデン　カラオケJOYSOUND投票開始</strong></a></li>
+<li><a href="articles/shinobi-016/"><span class="meta"><span>2010.08.13</span><i>告知</i></span><strong>夏コミ情報まとめ</strong></a></li>
+<li><a href="articles/shinobi-017/"><span class="meta"><span>2010.07.30</span><i>オリジナルソング</i></span><strong>新曲「手の鳴る方へ、アルジャーノン」【初音ミク】</strong></a></li>
+<li><a href="articles/shinobi-018/"><span class="meta"><span>2010.07.29</span><i>オリジナルソング</i></span><strong>今日あがる新曲と、アウトオブエデンコラボの話その４</strong></a></li>
+<li><a href="articles/shinobi-019/"><span class="meta"><span>2010.07.28</span><i>オリジナルソング</i></span><strong>アウトオブエデンコラボの話その３</strong></a></li>
+<li><a href="articles/shinobi-020/"><span class="meta"><span>2010.07.25</span><i>オリジナルソング</i></span><strong>アウトオブエデンについて雑感その２</strong></a></li>
+<li><a href="articles/shinobi-021/"><span class="meta"><span>2010.07.23</span><i>オリジナルソング</i></span><strong>雑感交じりに【鏡音レン】アウトオブエデン【オリジナル】新曲紹介</strong></a></li>
+<li><a href="articles/shinobi-022/"><span class="meta"><span>2010.07.12</span><i>オリジナルソング</i></span><strong>【鏡音レン】7/20公開予告動画　アウトオブエデン</strong></a></li>
+<li><a href="articles/shinobi-023/"><span class="meta"><span>2010.05.21</span><i>オリジナルソング</i></span><strong>【オリジナル曲】ワンダー(╹‿╹)スペル　/　こめる</strong></a></li>
+<li><a href="articles/shinobi-024/"><span class="meta"><span>2010.04.17</span><i>オリジナルソング</i></span><strong>【初音ミク】 アナイアレイター - Annihilator - 【巡音ルカ】</strong></a></li>
+<li><a href="articles/shinobi-025/"><span class="meta"><span>2010.04.13</span><i>オリジナルソング</i></span><strong>新曲トランス&quot;force&quot;コラボ公開されました</strong></a></li>
+<li><a href="articles/shinobi-026/"><span class="meta"><span>2010.01.18</span><i>ＣＤ制作</i></span><strong>シングリンク公式アルバム&quot;FORESTAL&quot; Crossfade動画</strong></a></li>
+<li><a href="articles/shinobi-027/"><span class="meta"><span>2010.01.05</span><i>オリジナルソング</i></span><strong>シングリンク主催で歌い手ライブを開催します　【フォレスタ！2010(春)】　あと拍手の返事</strong></a></li>
+<li><a href="articles/shinobi-028/"><span class="meta"><span>2009.12.22</span><i>オリジナルソング</i></span><strong>冬コミなどのCD委託情報です。</strong></a></li>
+<li><a href="articles/shinobi-029/"><span class="meta"><span>2009.12.12</span><i>オリジナルソング</i></span><strong>「センコウ」アップロードしました</strong></a></li>
+<li><a href="articles/shinobi-030/"><span class="meta"><span>2009.10.29</span><i>オリジナルソング</i></span><strong>ボーカロイドマスターその１０は</strong></a></li>
+<li><a href="articles/shinobi-031/"><span class="meta"><span>2009.10.10</span><i>オリジナルソング</i></span><strong>そういうわけでM3ですA-19</strong></a></li>
+<li><a href="articles/shinobi-032/"><span class="meta"><span>2009.10.07</span><i>オリジナルソング</i></span><strong>web拍手への返信です＆mob strike</strong></a></li>
+<li><a href="articles/shinobi-033/"><span class="meta"><span>2009.09.26</span><i>オリジナルソング</i></span><strong>10/11 M3に参加します</strong></a></li>
+<li><a href="articles/shinobi-034/"><span class="meta"><span>2009.08.28</span><i>オリジナルソング</i></span><strong>ボーマス９のまとめいろいろ</strong></a></li>
+<li><a href="articles/shinobi-035/"><span class="meta"><span>2009.08.26</span><i>歌ってみたＳＮＳ</i></span><strong>シングリンク公式でアルバムを作ることに</strong></a></li>
+<li><a href="articles/shinobi-036/"><span class="meta"><span>2009.08.17</span><i>告知</i></span><strong>夏コミお礼とVM9</strong></a></li>
+<li><a href="articles/shinobi-037/"><span class="meta"><span>2009.08.14</span><i>オリジナルソング</i></span><strong>夏コミまとめ　コミックマーケット76</strong></a></li>
+<li><a href="articles/shinobi-038/"><span class="meta"><span>2009.08.12</span><i>オリジナルソング</i></span><strong>DriveOnクロスフェード動画をアップロード</strong></a></li>
+<li><a href="articles/shinobi-041/"><span class="meta"><span>2009.08.11</span><i>オリジナルソング</i></span><strong>コラボ　&quot;RAVEN&quot;</strong></a></li>
+<li><a href="articles/shinobi-040/"><span class="meta"><span>2009.08.11</span><i>オリジナルソング</i></span><strong>10SUMMERS クロスフェード動画up</strong></a></li>
+<li><a href="articles/shinobi-039/"><span class="meta"><span>2009.08.11</span><i>オリジナルソング</i></span><strong>ラ・ピュセルの歌詞の読み方と歌ってみたの紹介</strong></a></li>
+<li><a href="articles/shinobi-042/"><span class="meta"><span>2009.08.07</span><i>オリジナルソング</i></span><strong>コラボ【巡音ルカ】ラ・ピュセル【オリジナル曲】</strong></a></li>
+<li><a href="articles/shinobi-043/"><span class="meta"><span>2009.08.06</span><i>オリジナルソング</i></span><strong>夏コミ情報２　&quot;10SUMMERS&quot; 歌い手コンピレーションアルバム　それとおまけ</strong></a></li>
+<li><a href="articles/shinobi-044/"><span class="meta"><span>2009.08.05</span><i>ＣＤ制作</i></span><strong>夏コミ情報１　&quot;Drive On&quot; VOCALOIDコンピレーションアルバム</strong></a></li>
+<li><a href="articles/shinobi-045/"><span class="meta"><span>2009.07.27</span><i>オリジナルソング</i></span><strong>歌詞乗せました　【巡音ルカ】 / the Black + リミックスもあるよ 【オリジナル】</strong></a></li>
+<li><a href="articles/shinobi-047/"><span class="meta"><span>2009.06.07</span><i>徒然</i></span><strong>未来予想　どうでもいい考え</strong></a></li>
+<li><a href="articles/shinobi-046/"><span class="meta"><span>2009.06.07</span><i>徒然</i></span><strong>普段の仕事について</strong></a></li>
+<li><a href="articles/shinobi-048/"><span class="meta"><span>2009.05.19</span><i>オリジナルソング</i></span><strong>蓬莱花の歌ってみたを３動画</strong></a></li>
+<li><a href="articles/shinobi-049/"><span class="meta"><span>2009.05.11</span><i>オリジナルソング</i></span><strong>KAITOオリジナル『蓬莱花』</strong></a></li>
+<li><a href="articles/shinobi-051/"><span class="meta"><span>2009.04.25</span><i>告知</i></span><strong>EXIT TUNES PRESNTS Vocalostar （ボカロスタ） feat. 初音ミク</strong></a></li>
+<li><a href="articles/shinobi-050/"><span class="meta"><span>2009.04.25</span><i>告知</i></span><strong>EXIT TUNES PRESENTS STARDOM</strong></a></li>
+<li><a href="articles/shinobi-052/"><span class="meta"><span>2009.03.03</span><i>オリジナルソング</i></span><strong>Bitchy Driver</strong></a></li>
+<li><a href="articles/shinobi-053/"><span class="meta"><span>2009.03.01</span><i>オリジナルソング</i></span><strong>新曲予告【Bitchy Driver】</strong></a></li>
+<li><a href="articles/shinobi-054/"><span class="meta"><span>2009.02.19</span><i>オリジナルソング</i></span><strong>野球殿堂入り　アドレサンス</strong></a></li>
+<li><a href="articles/shinobi-056/"><span class="meta"><span>2009.01.27</span><i>オリジナルソング</i></span><strong>鏡音リンでオリジナル「Rejoyce」　（歌詞も）</strong></a></li>
+<li><a href="articles/shinobi-055/"><span class="meta"><span>2009.01.27</span><i>オリジナルソング</i></span><strong>300,000feet</strong></a></li>
+<li><a href="articles/shinobi-057/"><span class="meta"><span>2009.01.24</span><i>どうでもいいこと</i></span><strong>バンブラ＝打ち込み支援ソフト？</strong></a></li>
+<li><a href="articles/shinobi-058/"><span class="meta"><span>2009.01.03</span><i>オリジナルソング</i></span><strong>【初音ミク・KAITO】遠く遠く【オリジナル】</strong></a></li>
+<li><a href="articles/shinobi-059/"><span class="meta"><span>2008.12.27</span><i>オリジナルソング</i></span><strong>アドレサンスadolescence（歌詞も）</strong></a></li>
+<li><a href="articles/shinobi-060/"><span class="meta"><span>2008.12.15</span><i>オリジナルソング</i></span><strong>新曲公開準備中「遠く遠く」</strong></a></li>
+<li><a href="articles/shinobi-061/"><span class="meta"><span>2008.12.11</span><i>ＣＤ制作</i></span><strong>CDをアパレルブランドgalaxxxy様にて取り扱い開始</strong></a></li>
+<li><a href="articles/shinobi-062/"><span class="meta"><span>2008.12.04</span><i>オリジナルソング</i></span><strong>ZIPはじめました【積乱雲】１００００再生感謝セール</strong></a></li>
+<li><a href="articles/shinobi-063/"><span class="meta"><span>2008.12.01</span><i>オリジナルソング</i></span><strong>【ニコニコオリジナル曲】積乱雲【完成しました】</strong></a></li>
+<li><a href="articles/shinobi-064/"><span class="meta"><span>2008.11.26</span><i>オリジナルソング</i></span><strong>12/1に積乱雲動画公開の予定</strong></a></li>
+<li><a href="articles/shinobi-065/"><span class="meta"><span>2008.11.25</span><i>オリジナルソング</i></span><strong>ストラトスフィア１周年とかその他</strong></a></li>
+<li><a href="articles/shinobi-066/"><span class="meta"><span>2008.11.21</span><i>オリジナルソング</i></span><strong>【ニコニコオリジナル曲】積乱雲【CM動画作ってみた】</strong></a></li>
+<li><a href="articles/shinobi-067/"><span class="meta"><span>2008.11.04</span><i>オリジナルソング</i></span><strong>オリジナルソング「積乱雲（仮）」　公開準備中</strong></a></li>
+<li><a href="articles/shinobi-068/"><span class="meta"><span>2008.09.28</span><i>歌ってみたＳＮＳ</i></span><strong>【決勝ラウンド】歌ってみたコンテスト第２回とかＬＥＯのカラオケとか</strong></a></li>
+<li><a href="articles/shinobi-070/"><span class="meta"><span>2008.09.18</span><i>ＣＤ制作</i></span><strong>UHS委託先追加</strong></a></li>
+<li><a href="articles/shinobi-069/"><span class="meta"><span>2008.09.18</span><i>歌ってみたＳＮＳ</i></span><strong>シングリンク主催　第2回歌ってみたコンテスト　開催中</strong></a></li>
+<li><a href="articles/shinobi-071/"><span class="meta"><span>2008.09.16</span><i>ＣＤ制作</i></span><strong>増刷できました　Up in the Higher Skies　収録曲も紹介</strong></a></li>
+<li><a href="articles/shinobi-072/"><span class="meta"><span>2008.09.12</span><i>オリジナルソング</i></span><strong>ＬＥＯ　カラオケ化へ投票開始です</strong></a></li>
+<li><a href="articles/shinobi-073/"><span class="meta"><span>2008.09.01</span><i>オリジナルソング</i></span><strong>Cenderillon (English Lylics) サンドリヨン英語訳＆中国語訳（こっちはリンク）</strong></a></li>
+<li><a href="articles/shinobi-074/"><span class="meta"><span>2008.08.31</span><i>オリジナルソング</i></span><strong>歌ってみたや描いてみたの紹介-サンドリヨン</strong></a></li>
+<li><a href="articles/shinobi-075/"><span class="meta"><span>2008.08.26</span><i>オリジナルソング</i></span><strong>サンドリヨンの歌詞と設定とかちょこっと。</strong></a></li>
+<li><a href="articles/shinobi-076/"><span class="meta"><span>2008.08.25</span><i>オリジナルソング</i></span><strong>サンドリヨン　Cendrillon</strong></a></li>
+<li><a href="articles/shinobi-077/"><span class="meta"><span>2008.08.24</span><i>ＣＤ制作</i></span><strong>UHS関係曲動画紹介　その２</strong></a></li>
+<li><a href="articles/shinobi-078/"><span class="meta"><span>2008.08.20</span><i>ＣＤ制作</i></span><strong>通販開始&quot;Up in the Higher Skies&quot;</strong></a></li>
+<li><a href="articles/shinobi-079/"><span class="meta"><span>2008.08.19</span><i>歌ってみたＳＮＳ</i></span><strong>歌ってみたコンテスト第2回</strong></a></li>
+<li><a href="articles/shinobi-080/"><span class="meta"><span>2008.08.15</span><i>ＣＤ制作</i></span><strong>夏コミ　UHS関係曲動画紹介</strong></a></li>
+<li><a href="articles/shinobi-081/"><span class="meta"><span>2008.08.06</span><i>ＣＤ制作</i></span><strong>UHS クロスフェイドがあがっています</strong></a></li>
+<li><a href="articles/shinobi-082/"><span class="meta"><span>2008.07.31</span><i>ＣＤ制作</i></span><strong>ＣＤ特設ページできました</strong></a></li>
+<li><a href="articles/shinobi-083/"><span class="meta"><span>2008.07.17</span><i>オリジナルソング</i></span><strong>The End of Smoking</strong></a></li>
+<li><a href="articles/shinobi-084/"><span class="meta"><span>2008.07.12</span><i>オリジナルソング</i></span><strong>「ｱﾒﾌﾘｶｴﾙ」(Ver.1.2-Release)</strong></a></li>
+<li><a href="articles/shinobi-085/"><span class="meta"><span>2008.07.10</span><i>オリジナルソング</i></span><strong>ストラトスフィア -Fine weather mix-</strong></a></li>
+<li><a href="articles/shinobi-086/"><span class="meta"><span>2008.07.08</span><i>オリジナルソング</i></span><strong>ミニツアーためしに企画</strong></a></li>
+<li><a href="articles/shinobi-087/"><span class="meta"><span>2008.07.03</span><i>どうでもいいこと</i></span><strong>バンドブラザーズＤＸ</strong></a></li>
+<li><a href="articles/shinobi-089/"><span class="meta"><span>2008.06.30</span><i>オリジナルソング</i></span><strong>【うｐ】【初音ミク】｢ｱﾒﾌﾘｶｴﾙ｣Ver.1.0</strong></a></li>
+<li><a href="articles/shinobi-088/"><span class="meta"><span>2008.06.30</span><i>オリジナルソング</i></span><strong>LEOリマスター版＆Re:Aさんの歌ってみた版</strong></a></li>
+<li><a href="articles/shinobi-090/"><span class="meta"><span>2008.06.27</span><i>オリジナルソング</i></span><strong>五輪ノ謡　Long version【歌詞はここ】</strong></a></li>
+<li><a href="articles/shinobi-091/"><span class="meta"><span>2008.06.26</span><i>オリジナルソング</i></span><strong>【テクノポップ】　ｱﾒﾌﾘｶｴﾙ　【梅雨の歌】　予告？</strong></a></li>
+<li><a href="articles/shinobi-092/"><span class="meta"><span>2008.06.15</span><i>ＣＤ制作</i></span><strong>CD進捗　収録曲</strong></a></li>
+<li><a href="articles/shinobi-093/"><span class="meta"><span>2008.06.14</span><i>オリジナルソング</i></span><strong>【和風トランス】五輪ﾉ謡【鏡音リン・レン】</strong></a></li>
+<li><a href="articles/shinobi-094/"><span class="meta"><span>2008.06.07</span><i>オリジナルソング</i></span><strong>新曲です、【青い電車】</strong></a></li>
+<li><a href="articles/shinobi-095/"><span class="meta"><span>2008.06.05</span><i>オリジナルソング</i></span><strong>【青イ電車】予告動画とLEOの歌ってみたとかの紹介</strong></a></li>
+<li><a href="articles/shinobi-096/"><span class="meta"><span>2008.05.30</span><i>オリジナルソング</i></span><strong>【新曲予告】青い電車</strong></a></li>
+<li><a href="articles/shinobi-097/"><span class="meta"><span>2008.05.28</span><i>オリジナルソング</i></span><strong>歌ってみたコンテスト開催中</strong></a></li>
+<li><a href="articles/shinobi-098/"><span class="meta"><span>2008.05.24</span><i>オリジナルソング</i></span><strong>やってることと歌ってみたの紹介と</strong></a></li>
+<li><a href="articles/shinobi-099/"><span class="meta"><span>2008.05.18</span><i>オリジナルソング</i></span><strong>歌ってもらいました紹介5/18版</strong></a></li>
+<li><a href="articles/shinobi-100/"><span class="meta"><span>2008.05.16</span><i>歌ってみたＳＮＳ</i></span><strong>SINGLINKと歌ってみたコンテスト</strong></a></li>
+<li><a href="articles/shinobi-101/"><span class="meta"><span>2008.05.13</span><i>オリジナルソング</i></span><strong>LEO　歌ってみたの紹介再び</strong></a></li>
+<li><a href="articles/shinobi-102/"><span class="meta"><span>2008.05.09</span><i>歌ってみたＳＮＳ</i></span><strong>歌ってみたSNS会員数開設三日目で1000名超え</strong></a></li>
+<li><a href="articles/shinobi-103/"><span class="meta"><span>2008.05.01</span><i>オリジナルソング</i></span><strong>歌ってみたSNSオープンです。演奏してみたも大歓迎。</strong></a></li>
+<li><a href="articles/shinobi-105/"><span class="meta"><span>2008.04.28</span><i>オリジナルソング</i></span><strong>LEO歌ってみた・演奏してみた紹介続き</strong></a></li>
+<li><a href="articles/shinobi-104/"><span class="meta"><span>2008.04.28</span><i>歌ってみたＳＮＳ</i></span><strong>歌ってみたSNS 5月１日01:00オープン</strong></a></li>
+<li><a href="articles/shinobi-107/"><span class="meta"><span>2008.04.26</span><i>オリジナルソング</i></span><strong>LEO歌ってみたを紹介します</strong></a></li>
+<li><a href="articles/shinobi-106/"><span class="meta"><span>2008.04.26</span><i>オリジナルソング</i></span><strong>『五輪ノ謡』～ソング オブ ファイブ リングス～　 サムライトランスプロジェクト予告</strong></a></li>
+<li><a href="articles/shinobi-108/"><span class="meta"><span>2008.04.23</span><i>オリジナルソング</i></span><strong>歌ってもらえました【ＬＥＯ】＆歌ってみるＳＮＳ</strong></a></li>
+<li><a href="articles/shinobi-109/"><span class="meta"><span>2008.04.20</span><i>オリジナルソング</i></span><strong>【鏡音レン】LEO（レオ）【オリジナル】（改善版b）</strong></a></li>
+<li><a href="articles/shinobi-110/"><span class="meta"><span>2008.04.19</span><i>オリジナルソング</i></span><strong>[修正しました]</strong></a></li>
+<li><a href="articles/shinobi-111/"><span class="meta"><span>2008.04.15</span><i>オリジナルソング</i></span><strong>【ボカラン#28】13位／【歌ってみるＳＮＳ】もうじき開設/【LEO】PV制作中</strong></a></li>
+<li><a href="articles/shinobi-112/"><span class="meta"><span>2008.04.08</span><i>オリジナルソング</i></span><strong>リリス／エレクトロ（ver.full）uploaded最終版歌詞付き&lt;br&gt;LILITh/electro full ver. with the latest lylics</strong></a></li>
+<li><a href="articles/shinobi-113/"><span class="meta"><span>2008.04.05</span><i>オリジナルソング</i></span><strong>ＬＥＯ（レオ）　動画制作中</strong></a></li>
+<li><a href="articles/shinobi-115/"><span class="meta"><span>2008.04.02</span><i>音楽以外の活動</i></span><strong>歌ってみたＳＮＳ（その２）作りたい理由</strong></a></li>
+<li><a href="articles/shinobi-114/"><span class="meta"><span>2008.04.02</span><i>オリジナルソング</i></span><strong>【予告】ＬＥＯ（レオ）</strong></a></li>
+<li><a href="articles/shinobi-116/"><span class="meta"><span>2008.03.30</span><i>オリジナルソング</i></span><strong>コイヌのキモチ</strong></a></li>
+<li><a href="articles/shinobi-117/"><span class="meta"><span>2008.03.28</span><i>音楽以外の活動</i></span><strong>「歌ってみたＳＮＳ」設立準備中です</strong></a></li>
+<li><a href="articles/shinobi-119/"><span class="meta"><span>2008.03.27</span><i>オリジナルソング</i></span><strong>【初音ミク】10のやくそく【オリジナル曲PV仕様】うｐ</strong></a></li>
+<li><a href="articles/shinobi-118/"><span class="meta"><span>2008.03.27</span><i>オリジナルソング</i></span><strong>10のやくそく　カラオケ用mp3があがってます</strong></a></li>
+<li><a href="articles/shinobi-120/"><span class="meta"><span>2008.03.25</span><i>どうでもいいこと</i></span><strong>ブログのテンプレートいじり続けてる</strong></a></li>
+<li><a href="articles/shinobi-121/"><span class="meta"><span>2008.03.24</span><i>オリジナルソング</i></span><strong>【予告】１０の約束の画像一部</strong></a></li>
+<li><a href="articles/shinobi-122/"><span class="meta"><span>2008.03.23</span><i>オリジナルソング</i></span><strong>【予告】１０の約束（こいぬのきもち）</strong></a></li>
+<li><a href="articles/shinobi-123/"><span class="meta"><span>2008.03.22</span><i>どうでもいいこと</i></span><strong>orangeness</strong></a></li>
+</ol>
 </main>
 
 <footer>
-  <p>orange</p>
-  <p style="margin-top:0.5rem;font-size:0.75rem;opacity:0.45;">まあちらかってるじぶんをまとめるのもいいかなって　きみがいるなら</p>
+  <p>this blog is mostly written by coding agents</p>
+  <p>まあちらかってるじぶんをまとめるのもいいかなって　きみがいるなら</p>
 </footer>
-
+<script src="assets/portal.js"></script>
 </body>
 </html>

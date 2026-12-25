@@ -11,21 +11,22 @@
   <meta property="og:type" content="article">
   <meta name="twitter:image" content="https://orangewks.com/articles/yoakashi-lyric-video/cover.png">
   <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
   <link rel="stylesheet" href="../../assets/article.css">
 </head>
 <body>
 
-<header>
-  <h1>「夜明かし」という曲を作ってみた</h1>
-</header>
+<!-- portal:head -->
+<header class="bar on-hero"><a class="logo" href="../../"><img src="../../assets/orange.png" width="34" height="34" alt="">orange-wks</a><nav><a href="../../#list">記事</a><a href="../../archive.html">Archive</a></nav></header>
+<header class="hero"><img src="../../articles/yoakashi-lyric-video/hero.jpg" width="1376" height="768" alt=""><div class="in"><div class="tx"><p class="meta"><b>作品</b><span>2026.03.14</span><span>約 3 分</span><span class="article-tag">AI</span><span class="article-tag">CreativeAI</span><span class="article-tag">Remotion</span><span class="article-tag">音楽制作</span></p><h1>「夜明かし」という曲を作ってみた</h1><p class="lede">ずっとしっくりこなかった歌のタイトルが「村下孝蔵がつけるとしたら？」で決まった。AI画像生成、Remotion動画制作、YouTubeアップロード自動化までの記録。</p></div></div></header>
+<!-- /portal:head -->
 
-<main>
-  <div class="nav-links"><a href="../../">&larr; orange-wks</a></div>
+<main class="cols">
   <div class="article-body">
-    <div class="article-meta"><span class="article-tag">AI</span><span class="article-tag">CreativeAI</span><span class="article-tag">Remotion</span><span class="article-tag">音楽制作</span><span>2026-03-14</span></div>
+<!-- portal:toc-s --><details class="p-toc-s"><summary>目次</summary><a href="#s1">ずっとしっくりきてなかった</a><a href="#s2">短いプロンプトが「一貫性」を生む</a><a href="#s3">Remotion で歌詞スクロール動画</a><a href="#s4">YouTube アップロード自動化</a><a href="#s5">できたもの</a></details><!-- /portal:toc-s -->
 <p><iframe width="560" height="315" src="https://www.youtube.com/embed/4DbW1Tes868" title="夜明かし — Lyric Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></p>
 
-    <h2>ずっとしっくりきてなかった</h2>
+    <h2 id="s1">ずっとしっくりきてなかった</h2>
 
 <p>だいぶ昔に書いた歌詞がある。いいワード書いたと思ってた。
 でも聴いた人に何を表現してる歌か伝わってない気がしてた。「恋時間」というタイトルで呼んでいたが、これ自体もしっくりきてなかった。</p>
@@ -41,7 +42,7 @@
 全部の歌詞が夜を明かすことを歌っている。午前零時の鐘が鳴り終わっても。まだ寝かさないで。キャンドル灯して。答えは最初から決まってた。
 こんだけ時間をあけてしっくりするタイトルがでたｗ</p>
 
-    <h2>短いプロンプトが「一貫性」を生む</h2>
+    <h2 id="s2">短いプロンプトが「一貫性」を生む</h2>
 
 <p>背景画像は Gemini 3 Pro Image（Nano Banana Pro）で生成した。ポータルサイトの Art Bible に「ラフ、手描き、3色以内」とあるので、それをそのままプロンプトにした。</p>
 
@@ -54,7 +55,7 @@ wobbly ink lines. Only 3 colors: black, cream-white, warm orange.</code></pre>
 
 <p>プロンプトが長くなると、スタイル指示より歌詞の内容のほうが勝つ。短いキーワードのほうが画風が安定するのは、モデルに「どう描くか」の判断を委ねてるからだと思う。制約だけ渡して、あとは任せる。</p>
 
-    <h2>Remotion で歌詞スクロール動画</h2>
+    <h2 id="s3">Remotion で歌詞スクロール動画</h2>
 
 <p>動画は Remotion で組んだ。歌詞が下から上にスクロールするだけ。</p>
 
@@ -62,7 +63,7 @@ wobbly ink lines. Only 3 colors: black, cream-white, warm orange.</code></pre>
 
 <p>最後はキャンドルが消える背景にクロスフェードして、フェードアウト。背景画像を3枚生成して切り替えてるだけ。フォントは Klee One。</p>
 
-    <h2>YouTube アップロード自動化</h2>
+    <h2 id="s4">YouTube アップロード自動化</h2>
 
 <p>前回は手動でアップロードした。今回は YouTube Data API v3 でスクリプトにした。</p>
 
@@ -70,12 +71,16 @@ wobbly ink lines. Only 3 colors: black, cream-white, warm orange.</code></pre>
 
 <p>でも一回やれば次からはコマンド一発で上がる。限定公開で上げて確認、よければ公開。</p>
 
-    <h2>できたもの</h2>
+    <h2 id="s5">できたもの</h2>
 
 <p>歌詞スクロールするだけの動画。でも画像生成→動画組み立て→アップロードまで全部スクリプトで回せるようになった。次はもうちょっとちゃんとした PV を作りたい。</p>
 
   </div>
+<!-- portal:toc --><nav class="p-toc" aria-label="目次"><p>目次</p><a href="#s1">ずっとしっくりきてなかった</a><a href="#s2">短いプロンプトが「一貫性」を生む</a><a href="#s3">Remotion で歌詞スクロール動画</a><a href="#s4">YouTube アップロード自動化</a><a href="#s5">できたもの</a></nav><!-- /portal:toc -->
 </main>
+<!-- portal:next -->
+<section class="wrap next"><h2 class="sec">次に読む</h2><div class="grid"><a class="card moji" data-topic="作品" href="../../articles/031a5776986417/"><span class="tx"><span class="meta"><b>作品</b><span>2026.02.15</span></span><strong>「どこが分からないか分からない」娘のために、数学AIチューターを作ってみた</strong><span class="ds">第4回 Agentic AI Hackathon with Google Cloud 審査向け記事。「どこが分からないか分からない」状態の中学生向けに、AIが対話で理解度を探りながら教える数学チューターを開発中。</span></span></a><a class="card moji" data-topic="AI" href="../../articles/quantum-cognition-transformer/"><span class="tx"><span class="meta"><b>AI</b><span>2026.03.14</span></span><strong>Xで流れてた超難解画像をClaudeに渡したら何が書いてあるかわかった（ような気がする）のでそのあと知性とはLLMと相似なんじゃねえのみたいな会話をした</strong><span class="ds">Xで流れてきた池上高志の板書をClaudeに解説させたら、量子認知→Transformer同型性という未踏領域に辿り着いた対話記録。</span></span></a><a class="card" data-topic="開発" data-featured href="../../articles/terminal-session-recall/"><img src="../../articles/terminal-session-recall/card.jpg" alt="" width="760" height="760" loading="lazy"><span class="tx"><span class="meta"><b>開発</b><span>2026.03.08</span></span><strong>Claude向けVSCode拡張 Terminal Session Recall を公開した</strong><span class="ds">VSCode の統合ターミナル上で動いている Claude Code CLI のセッションを自動復元する拡張機能を作って公開した。</span></span></a></div></section><!-- /portal:next -->
 
+<script src="../../assets/portal.js"></script>
 </body>
 </html>

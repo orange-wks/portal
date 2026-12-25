@@ -11,27 +11,27 @@
   <meta property="og:type" content="article">
   <meta name="twitter:image" content="https://orangewks.com/articles/terminal-session-recall/cover.png">
   <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
   <link rel="stylesheet" href="../../assets/article.css">
 </head>
 <body>
 
-<header>
-  <h1>Claude向けVSCode拡張 Terminal Session Recall を公開した</h1>
-</header>
+<!-- portal:head -->
+<header class="bar on-hero"><a class="logo" href="../../"><img src="../../assets/orange.png" width="34" height="34" alt="">orange-wks</a><nav><a href="../../#list">記事</a><a href="../../archive.html">Archive</a></nav></header>
+<header class="hero bright long"><img src="../../articles/terminal-session-recall/hero.jpg" width="820" height="820" alt=""><div class="in"><div class="tx"><p class="meta"><b>開発</b><span>2026.03.08</span><span>約 5 分</span><span class="article-tag">ClaudeCode</span><span class="article-tag">VSCode</span></p><h1>Claude向けVSCode拡張 Terminal Session Recall を公開した</h1><p class="lede">VSCode の統合ターミナル上で動いている Claude Code CLI のセッションを自動復元する拡張機能を作って公開した。</p></div></div></header>
+<!-- /portal:head -->
 
-<main>
-  <div class="nav-links"><a href="../../">&larr; orange-wks</a></div>
+<main class="cols">
   <div class="article-body">
-    <div class="article-meta"><span class="article-tag">ClaudeCode</span><span class="article-tag">VSCode</span><span>2026-03-08</span></div>
-    <img class="article-cover" src="cover.png" alt="Claude向けVSCode拡張 Terminal Session Recall を公開した">
+<!-- portal:toc-s --><details class="p-toc-s"><summary>目次</summary><a href="#s1">操作の起点</a><a href="#s2">UX</a><a href="#s3">仕組み</a><a href="#s4">インストール</a><a href="#s5">制限事項</a><a href="#s6">リンク</a><a href="#s7">追記（v1.0.4）</a></details><!-- /portal:toc-s -->
 
     <p><a href="https://marketplace.visualstudio.com/items?itemName=orange-wks.terminal-session-recall">Terminal Session Recall</a> は、VSCode の統合ターミナル上で動いている Claude Code CLI のセッションを自動復元する拡張機能。VSCode を再起動するとターミナルのプロセスが死ぬ。複数セッションを並行して使っていると、毎回 <code>--resume</code> し直すのが面倒だった。この拡張はセッションの状態を追跡し、起動時に自動で復元する。</p>
 
-    <h2>操作の起点</h2>
+    <h2 id="s1">操作の起点</h2>
     <p>VSCode のどこから操作するか。設計時に6箇所の候補を検討して、最終的に <strong>ステータスバー</strong> を選んだ。</p>
     <p>クリックすると Quick Pick メニューが開き、セッションの一覧・新規作成・再開ができる。ターミナルのすぐ下にあるので視線の移動が小さい。</p>
 
-    <h2>UX</h2>
+    <h2 id="s2">UX</h2>
 
     <h3>ステータスバー兼メニューボタン</h3>
     <p>ステータスバーの右側に、現在のプロジェクトの Claude セッション数が表示される。</p>
@@ -71,7 +71,7 @@ sequenceDiagram
     </div>
     <p>復元対象は直近 24 時間以内のセッションに限定される（設定で変更可能）。</p>
 
-    <h2>仕組み</h2>
+    <h2 id="s3">仕組み</h2>
 
     <h3>セッションの追跡</h3>
     <p>拡張が新しいセッションを作るとき、UUID を生成して <code>claude --session-id &lt;uuid&gt;</code> で CLI を起動する。UUID は CLI 起動前に VSCode の <code>globalState</code> に保存する。この順序により、ターミナル作成中に VSCode がクラッシュしてもセッション ID は失われない。</p>
@@ -125,7 +125,7 @@ flowchart TB
 
     <p>しばらくドッグフーディングしてきたが、そろそろよさそうなので v1.0.0 として公開した。</p>
 
-    <h2>インストール</h2>
+    <h2 id="s4">インストール</h2>
     <p>VS Code Marketplace からインストールできる。</p>
     <p><strong><a href="https://marketplace.visualstudio.com/items?itemName=orange-wks.terminal-session-recall">Terminal Session Recall — VS Marketplace</a></strong></p>
     <p>前提: Claude Code CLI がインストール済みで PATH に通っていること。</p>
@@ -142,30 +142,31 @@ flowchart TB
       </tbody>
     </table>
 
-    <h2>制限事項</h2>
+    <h2 id="s5">制限事項</h2>
     <ul>
       <li><strong>別プロジェクトのセッションは表示されない。</strong> 開いているワークスペースに対応するセッションだけが対象。</li>
       <li><strong>読み取り専用。</strong> セッションの削除は Claude CLI 側で行う。</li>
     </ul>
 
-    <h2>リンク</h2>
+    <h2 id="s6">リンク</h2>
     <ul class="links">
       <li><a href="https://marketplace.visualstudio.com/items?itemName=orange-wks.terminal-session-recall">VS Marketplace</a></li>
       <li><a href="https://github.com/orangewk/terminal-session-recall">GitHub</a></li>
       <li>ライセンス: MIT</li>
     </ul>
 
-    <h2>追記（v1.0.4）</h2>
+    <h2 id="s7">追記（v1.0.4）</h2>
     <p>v1.0.0 公開後、主にセッションのライフサイクル管理を改善した。</p>
     <ul>
       <li><strong>v1.0.2</strong> — ゾンビセッション対策。起動時にOSプロセスの生存を確認し、死んだセッションを自動で inactive にするようにした。PID とプロセス作成時刻を記録して PID 再利用にも対応。</li>
       <li><strong>v1.0.3</strong> — Windows 11 でゾンビセッションが残り続ける問題を修正。プロセス確認を <code>wmic</code> から PowerShell に切り替えた。</li>
       <li><strong>v1.0.4</strong> — VSCode の Full Close → Restart 後に autoRestore が動作しない問題を修正。</li>
     </ul>
-
-<div class="bottom-nav"><a href="../../">&larr; orange-wks</a></div>
   </div>
+<!-- portal:toc --><nav class="p-toc" aria-label="目次"><p>目次</p><a href="#s1">操作の起点</a><a href="#s2">UX</a><a href="#s3">仕組み</a><a href="#s4">インストール</a><a href="#s5">制限事項</a><a href="#s6">リンク</a><a href="#s7">追記（v1.0.4）</a></nav><!-- /portal:toc -->
 </main>
+<!-- portal:next -->
+<section class="wrap next"><h2 class="sec">次に読む</h2><div class="grid"><a class="card" data-topic="開発" href="../../articles/context-budget-zettelkasten-for-ai/"><img src="../../articles/context-budget-zettelkasten-for-ai/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>開発</b><span>2026.03.08</span></span><strong>想起の早期打ち切りを可能にするファイル構造設計</strong><span class="ds">Zettelkasten から着想し、AI エージェントが効率よく想起できるリポ構造を設計した話</span></span></a><a class="card" data-topic="開発" data-featured href="../../articles/yojo-pattern-shadow-mask-for-ai-coder/"><img src="../../articles/yojo-pattern-shadow-mask-for-ai-coder/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>開発</b><span>2026.03.05</span></span><strong>Yojo（養生）パターン — AI コーダーにシャドーマスクをつける ～時間とトークンの浪費をストップ～</strong><span class="ds">TL;DR 設計変更のとき、AI コーダーに旧設計・旧コードを見せない状態を作ってから実装させる。 「旧設計を無視して」と指示するのではなく、そもそも視野に入れ...</span></span></a><a class="card moji" data-topic="開発" href="../../articles/claude-code-rc-stops/"><span class="tx"><span class="meta"><b>開発</b><span>2026.03.01</span></span><strong>Claude Code Remote Control、使ったらすぐ止まる</strong><span class="ds">Claude Code の Remote Control を iPhone から使っている。通勤中に進捗を確認したり、指示を出したりできるやつだ。 が、すぐ止ま...</span></span></a></div></section><!-- /portal:next -->
 
 <footer><p>orange</p></footer>
 
@@ -178,5 +179,6 @@ flowchart TB
 </script>
 
 <script src="../../assets/share.js"></script>
+<script src="../../assets/portal.js"></script>
 </body>
 </html>

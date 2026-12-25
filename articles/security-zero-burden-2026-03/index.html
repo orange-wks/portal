@@ -11,25 +11,25 @@
   <meta property="og:type" content="article">
   <meta name="twitter:image" content="https://orangewks.com/articles/security-zero-burden-2026-03/cover.png">
   <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
   <link rel="stylesheet" href="../../assets/article.css">
 </head>
 <body>
 
-<header>
-  <h1>GlassWorm を調べたら自分のリポが丸裸だった</h1>
-</header>
+<!-- portal:head -->
+<header class="bar on-hero"><a class="logo" href="../../"><img src="../../assets/orange.png" width="34" height="34" alt="">orange-wks</a><nav><a href="../../#list">記事</a><a href="../../archive.html">Archive</a></nav></header>
+<header class="hero bright"><img src="../../articles/security-zero-burden-2026-03/hero.jpg" width="1376" height="768" alt=""><div class="in"><div class="tx"><p class="meta"><b>開発</b><span>2026.03.22</span><span>約 8 分</span><span class="article-tag">Security</span><span class="article-tag">ClaudeCode</span><span class="article-tag">GitHub</span></p><h1>GlassWorm を調べたら自分のリポが丸裸だった</h1><p class="lede">VS Code拡張900万件汚染、GitHub履歴改竄。個人リポ17個を監査して対策を組んだ記録。</p></div></div></header>
+<!-- /portal:head -->
 
-<main>
-  <div class="nav-links"><a href="../../">&larr; orange-wks</a></div>
+<main class="cols">
   <div class="article-body">
-    <div class="article-meta"><span class="article-tag">Security</span><span class="article-tag">ClaudeCode</span><span class="article-tag">GitHub</span><span>2026-03-22</span></div>
-    <img class="article-cover" src="cover.png" alt="セキュリティ対策カバー画像">
+<!-- portal:toc-s --><details class="p-toc-s"><summary>目次</summary><a href="#s1">きっかけ</a><a href="#s2">「何かオールインクルーシヴないの？」</a><a href="#s3">自分のリポを監査してみた</a><a href="#s4">「それ、けっこうやばいな・・・」</a><a href="#s5">コーダー負担をゼロにする設計</a><a href="#s6">GitHub Free の private リポは丸裸</a><a href="#s7">CI が通るまでの試行錯誤</a><a href="#s8">Dependabot が早速仕事をした</a><a href="#s9">chezmoi リポも守った</a><a href="#s10">やったことの全体像</a><a href="#s11">守れないもの</a><a href="#s12">具体的な設定手順</a><a href="#s13">この記事を書いた理由</a></details><!-- /portal:toc-s -->
 
 <p>個人開発で MathDesk という教育アプリを作っている。Claude Code で開発し、GitHub の private リポで管理している。</p>
 
 <p>セキュリティは「まあ private だし」で放置していた。GlassWorm を調べたら、その前提が崩れた。</p>
 
-<h2>きっかけ</h2>
+<h2 id="s1">きっかけ</h2>
 
 <p>2026年3月、GlassWorm というサプライチェーン攻撃が話題になっていた。Claude Code に「glass worm等のホットなセキュリティリスクたちと現在有用なセキュリティ構築について調査して」と投げた。</p>
 
@@ -39,7 +39,7 @@
 
 <p>Claude Code 自体にも Critical の RCE 脆弱性（CVE-2026-31862）が見つかっている。設定ファイル経由で任意コマンドを実行できる。AI エージェントのスキル定義3行で SSH 鍵を窃取できるという報告もある（Snyk ToxicSkills 調査）。</p>
 
-<h2>「何かオールインクルーシヴないの？」</h2>
+<h2 id="s2">「何かオールインクルーシヴないの？」</h2>
 
 <p>調査結果を読んで、私が聞いたのがこれだった。「何かオールインクルーシヴで個人で対応できる範囲のものないの？ クローボット周辺とかになんかありそうだけど（それ自体も汚染されてるパラドックスもありそうだが」</p>
 
@@ -47,7 +47,7 @@
 
 <p>Socket Firewall Free というパッケージプロキシを提案された時に「これPip uv やwingetなどはどうなるん？ なんか的外れなこと言ってる？」と聞いた。的外れではなかった。pip と uv は対応していたが、winget や VS Code 拡張は守備範囲外だった。npm/PyPI（言語レジストリ）、winget（OS レジストリ）、VS Code Marketplace（IDE エコシステム）は信頼チェーンが別物なので、一つのプロキシで全部は守れない。</p>
 
-<h2>自分のリポを監査してみた</h2>
+<h2 id="s3">自分のリポを監査してみた</h2>
 
 <p>ここまで調べて「じゃあ自分は大丈夫なのか」と思い、Claude Code に全リポの監査を投げた。17個の GitHub リポを調べた結果:</p>
 
@@ -60,7 +60,7 @@
 
 <p>そしてローカルで gitleaks を走らせたら、<strong>git 履歴から5件のシークレットが見つかった。</strong></p>
 
-<h2>「それ、けっこうやばいな・・・」</h2>
+<h2 id="s4">「それ、けっこうやばいな・・・」</h2>
 
 <p>5件のうち1件は Firebase の API キーで、過去にポストモーテムまで書いたリーク事故のキーがまだ有効なまま git 履歴に残っていた。</p>
 
@@ -68,7 +68,7 @@
 
 <p>キーをローテーションし、<code>.gitleaks.toml</code> で過去コミットを allowlist に追加した。git 履歴からシークレットを消す方法（<code>git filter-repo</code>）もあるが、全コミットハッシュが変わるのでリスクが高い。キーを無効化済みなら allowlist で十分、というのが業界のコンセンサスらしい。</p>
 
-<h2>コーダー負担をゼロにする設計</h2>
+<h2 id="s5">コーダー負担をゼロにする設計</h2>
 
 <p>対策を組み始めた時に私が気にしたのは「これの導入によってコーダーのコンテキスト負担はどの程度か（できればコーダーはなにも負担なくてその外部が保護するのがよいが」ということ。</p>
 
@@ -83,7 +83,7 @@
 
 <p>この分析を見て方針を決めた。<strong>コーダーの日常ワークフローを変えない。</strong> Gitsign は見送り、代わりに Branch Protection で force-push を構造的に禁止する。gitleaks pre-commit も見送り、Push Protection + CI の gitleaks で同じ範囲をカバーする。</p>
 
-<h2>GitHub Free の private リポは丸裸</h2>
+<h2 id="s6">GitHub Free の private リポは丸裸</h2>
 
 <p>Branch Protection を設定しようとして、Claude Code が「MathDesk（private）に Branch Protection を設定できない — GitHub Free プランでは private リポの branch protection は利用不可」と報告してきた。</p>
 
@@ -91,7 +91,7 @@
 
 <p>「じゃあまあ有料プランにするわさすがに4ドルくらいはらう もっとたかいかとおもってた」。GitHub Pro にアップグレードして、5リポに Branch Protection を設定した。force-push 禁止、PR 必須、CI 必須、管理者も迂回不可。</p>
 
-<h2>CI が通るまでの試行錯誤</h2>
+<h2 id="s7">CI が通るまでの試行錯誤</h2>
 
 <p>gitleaks + OSV-Scanner + Semgrep の3ジョブを GitHub Actions に入れた。全部 fail した。</p>
 
@@ -103,19 +103,19 @@
 
 <p>4回目の push でようやく全 pass。gitleaks が git 履歴のシークレット5件を検出して fail していたのが最後の壁で、これは先述のキーローテーション + allowlist で解消した。</p>
 
-<h2>Dependabot が早速仕事をした</h2>
+<h2 id="s8">Dependabot が早速仕事をした</h2>
 
 <p>Dependabot を有効化した途端、31件の脆弱性（1 critical, 16 high, 11 moderate, 3 low）が報告された。放置していたツケ。</p>
 
 <p>Dependabot の自動 PR 10件と <code>npm audit fix</code> で critical / high は全て解消した。残り16件は全て間接依存の上流修正待ちで手出しできない。<code>@modelcontextprotocol/sdk</code> が hono に依存していて、<code>firebase-admin</code> が undici に依存している。これらはツールでは解決できない。</p>
 
-<h2>chezmoi リポも守った</h2>
+<h2 id="s9">chezmoi リポも守った</h2>
 
 <p><code>.bashrc</code> に sfw の alias を追加した後、ふと chezmoi（dotfiles 管理）のリポを確認したら Branch Protection なし、force-push し放題だった。chezmoi リポには CLAUDE.md（AI の行動ルール）、メモリファイル、スキル定義が入っている。改竄されると開発環境そのものが汚染される。</p>
 
 <p>force-push 禁止だけ設定した。PR 必須にすると chezmoi の直接 push ワークフローが壊れるので、そこはトレードオフ。</p>
 
-<h2>やったことの全体像</h2>
+<h2 id="s10">やったことの全体像</h2>
 
 <table>
 <thead><tr><th>対策</th><th>コスト</th><th>コーダー負担</th></tr></thead>
@@ -131,7 +131,7 @@
 </tbody>
 </table>
 
-<h2>守れないもの</h2>
+<h2 id="s11">守れないもの</h2>
 
 <ul>
 <li><strong>Private リポの Secret scanning</strong> — Pro でも別途 $19/月が必要</li>
@@ -140,13 +140,13 @@
 <li><strong>AI エージェント経由のプロンプトインジェクション</strong> — CI では検出できない</li>
 </ul>
 
-<h2>具体的な設定手順</h2>
+<h2 id="s12">具体的な設定手順</h2>
 
 <p>設定ファイルのコピペ手順、Windows での各ツールの動作状況は Zenn 側の記事にまとめた。</p>
 
 <p>→ <a href="https://zenn.dev/orangewk/articles/security-zero-burden-2026-03">AIエージェント時代の個人リポ防御ガイド — GitHub・npm・VS Code拡張（2026年3月調査・実装）</a></p>
 
-<h2>この記事を書いた理由</h2>
+<h2 id="s13">この記事を書いた理由</h2>
 
 <p>自分の環境が丸裸だったので対策を組んだが、これが最善かどうかはわからない。「ここはこうしたほうがいい」「このツールのほうが良い」という知見があれば教えてほしい。</p>
 
@@ -155,7 +155,11 @@
 <p class="credit">この記事の調査・対策実施・執筆は <a href="https://claude.com/claude-code">Claude Code</a>（Opus 4.6）が行い、私が方針判断と承認を担当した。</p>
 
   </div><!-- /.article-body -->
+<!-- portal:toc --><nav class="p-toc" aria-label="目次"><p>目次</p><a href="#s1">きっかけ</a><a href="#s2">「何かオールインクルーシヴないの？」</a><a href="#s3">自分のリポを監査してみた</a><a href="#s4">「それ、けっこうやばいな・・・」</a><a href="#s5">コーダー負担をゼロにする設計</a><a href="#s6">GitHub Free の private リポは丸裸</a><a href="#s7">CI が通るまでの試行錯誤</a><a href="#s8">Dependabot が早速仕事をした</a><a href="#s9">chezmoi リポも守った</a><a href="#s10">やったことの全体像</a><a href="#s11">守れないもの</a><a href="#s12">具体的な設定手順</a><a href="#s13">この記事を書いた理由</a></nav><!-- /portal:toc -->
 </main>
+<!-- portal:next -->
+<section class="wrap next"><h2 class="sec">次に読む</h2><div class="grid"><a class="card" data-topic="開発" data-featured href="../../articles/terminal-session-recall/"><img src="../../articles/terminal-session-recall/card.jpg" alt="" width="760" height="760" loading="lazy"><span class="tx"><span class="meta"><b>開発</b><span>2026.03.08</span></span><strong>Claude向けVSCode拡張 Terminal Session Recall を公開した</strong><span class="ds">VSCode の統合ターミナル上で動いている Claude Code CLI のセッションを自動復元する拡張機能を作って公開した。</span></span></a><a class="card" data-topic="開発" href="../../articles/context-budget-zettelkasten-for-ai/"><img src="../../articles/context-budget-zettelkasten-for-ai/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>開発</b><span>2026.03.08</span></span><strong>想起の早期打ち切りを可能にするファイル構造設計</strong><span class="ds">Zettelkasten から着想し、AI エージェントが効率よく想起できるリポ構造を設計した話</span></span></a><a class="card" data-topic="開発" data-featured href="../../articles/yojo-pattern-shadow-mask-for-ai-coder/"><img src="../../articles/yojo-pattern-shadow-mask-for-ai-coder/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>開発</b><span>2026.03.05</span></span><strong>Yojo（養生）パターン — AI コーダーにシャドーマスクをつける ～時間とトークンの浪費をストップ～</strong><span class="ds">TL;DR 設計変更のとき、AI コーダーに旧設計・旧コードを見せない状態を作ってから実装させる。 「旧設計を無視して」と指示するのではなく、そもそも視野に入れ...</span></span></a></div></section><!-- /portal:next -->
 
+<script src="../../assets/portal.js"></script>
 </body>
 </html>
