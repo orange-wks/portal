@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ガウス関数の定理を、320 万個の点で 90 秒の映像にしました</title>
+  <meta property="og:title" content="ガウス関数の定理を、320 万個の点で 90 秒の映像にしました">
+  <meta property="og:description" content="ガウス関数の和についての定理を、計算した 320 万個の点で表した 90 秒の映像です。個数と誤差の表、映像の見方、作り方を書きました。">
+  <meta property="og:image" content="https://orangewks.com/articles/no-fixed-number-film/cover.png">
+  <meta property="og:url" content="https://orangewks.com/articles/no-fixed-number-film/">
+  <meta property="og:type" content="article">
+  <meta name="twitter:image" content="https://orangewks.com/articles/no-fixed-number-film/cover.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../../assets/article.css">
+  <style>
+    .article-body video { display: block; width: 100%; height: auto; border-radius: 8px; background: #0b0f18; margin: 1.5rem 0; }
+    .article-body figure { margin: 1.5rem 0; }
+    .article-body figure img { display: block; height: auto; }
+    .article-body figcaption { color: #666; font-size: 0.88rem; margin-top: 0.5rem; }
+    .article-body table.err { width: auto; font-variant-numeric: tabular-nums; }
+    .article-body table.err th, .article-body table.err td { padding: 0.35rem 1.4rem; text-align: right; }
+    @media (prefers-color-scheme: dark) { .article-body figcaption { color: var(--text-muted); } }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>ガウス関数の定理を、320 万個の点で 90 秒の映像にしました</h1>
+</header>
+
+<main>
+  <div class="nav-links"><a href="../../">&larr; orange-wks</a></div>
+  <div class="article-body">
+    <div class="article-meta">
+      <span class="article-tag">数学</span><span class="article-tag">CreativeAI</span><span class="article-tag">Claude</span>
+      <span>2026-12-25</span>
+    </div>
+
+    <p>ガウス関数の和についての定理を、90 秒の映像にしました。目標の形へ約 900 倍まで近づく場面では、320 万個の形を計算して点で描いています。ガウス関数を 8 個まで増やしても、目標のまわりには隙間が残りました。</p>
+
+    <p>僕が Claude に頼んだのは、ざっくりとした概念の把握すら難しい多次元を、美で表現することです。目で見ることができず、どんな姿形をしているのか想像すらできない、不可知なもの、という感じです。</p>
+
+    <p>ここでの次元は、1 つのものを言い当てるのに必要な数字の個数です。ガウス関数 1 個なら、高さ、位置、幅の 3 個で決まります。どんな形でもよい関数は、数字を何個並べても言い切れません。映像の舞台は、その無限次元の空間です。</p>
+
+    <p>説明用の動画は先に別に作ってもらっていたので、こちらは「ただ美で」と頼みました。構成、映像、音、この記事の下書きは Claude が作りました。</p>
+
+    <video controls playsinline preload="none" poster="hoshi.jpg" width="1280" height="720" aria-label="90 秒の映像。音が出ます">
+      <source src="film.mp4" type="video/mp4">
+    </video>
+
+    <h2>元の定理</h2>
+
+    <p>ガウス関数は、釣り鐘の形のグラフになる関数です。何個か足したり引いたりすると、いろいろな形を作れます。</p>
+
+    <p>映像にした定理は、次のことを述べています。</p>
+
+    <blockquote><p>0 でない関数が、ある範囲でぴったり 0 になるなら、決まった個数のガウス関数の和では、誤差をいくらでも小さくすることはできない。</p></blockquote>
+
+    <p>誤差を 0 に近づけるほど、必要な個数は限りなく増えます。論文は 12 月 25 日に <a href="https://doi.org/10.5281/zenodo.25620150">Zenodo で公開しました</a>。証明は AI が作り、主な定理は証明検査ソフトの Lean 4 で検証しています。人間の専門家の確認は、まだ受けていません。</p>
+
+    <h2>個数と誤差</h2>
+
+    <p>映像の目標は、x &gt; 0 で x·exp(−x²/2)、x ≤ 0 で 0 の関数です。左半分がぴったり 0 で、右だけ盛り上がっています。実数のガウス関数を k 個使ったときの、いちばん小さい誤差を探しました。</p>
+
+    <table class="err">
+      <thead><tr><th>個数 k</th><th>誤差</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>13.3 %</td></tr>
+        <tr><td>2</td><td>3.88 %</td></tr>
+        <tr><td>3</td><td>1.44 %</td></tr>
+        <tr><td>4</td><td>0.526 %</td></tr>
+        <tr><td>5</td><td>0.210 %</td></tr>
+        <tr><td>6</td><td>0.0914 %</td></tr>
+        <tr><td>7</td><td>0.0425 %</td></tr>
+        <tr><td>8</td><td>0.0209 %</td></tr>
+      </tbody>
+    </table>
+
+    <p>誤差は、差の 2 乗を全体で積分して平方根を取り、目標の同じ量で割った値です。個数ごとに 120 通りの出発点から探しました。これより小さい誤差が見つかる可能性は残ります。</p>
+
+    <h2>映像に映っているもの</h2>
+
+    <figure>
+      <img src="hoshi.jpg" width="1600" height="900" loading="lazy" alt="星のまわりの 2 つの円。外側がガウス関数 7 個、内側が 8 個で近づける限界">
+      <figcaption>中心の星が目標の関数です。外側の円の半径は 7 個のときの誤差、内側の円の半径は 8 個のときの誤差を表します。</figcaption>
+    </figure>
+
+    <p>この場面では、点 1 つが、ガウス関数を k 個足した関数 1 つを表します。星から点までの距離は、目標との誤差です。計算した 320 万個の点は、どれも表の誤差より内側に入りませんでした。</p>
+
+    <figure>
+      <img src="hida.jpg" width="1600" height="900" loading="lazy" alt="青い面と金色の曲線">
+      <figcaption>青い網目の面は、ガウス関数 1 個の全体です。金色の線は、2 個が重なる直前の形です。</figcaption>
+    </figure>
+
+    <p>近い 2 個のガウス関数を大きく足して大きく引くと、1 個では作れない形に近づきます。金色の線は、その形が並んだ場所です。</p>
+
+    <h2>作り方</h2>
+
+    <ol>
+      <li>目標に近い和を、個数 1 から 8 までそれぞれ計算する。</li>
+      <li>その和から少しずつ離れた関数を、個数ごとに 40 万個計算する。</li>
+      <li>目標との誤差を距離に、関数空間の 16 方向を回転させて落とした向きを角度にして、画面に置く。</li>
+      <li>点の光を足し合わせ、2,700 コマの画像にして ffmpeg でつなぐ。</li>
+    </ol>
+
+    <p>使ったのは Python の NumPy と SciPy です。計算は手元の PC の CPU だけで行い、画像生成や動画生成の AI は使っていません。</p>
+
+    <p>音も同じ計算から作っています。ガウス関数 1 個を 1 つの音にして、幅が狭いほど高く短い音にしました。2 個が重なる場面では、2 つの音の高さを近づけています。音の高さは、和音に合うように寄せてあります。</p>
+
+    <h2>計算した値と演出</h2>
+
+    <ul>
+      <li>計算した値: 点が表す関数、星からの距離、円の半径。</li>
+      <li>補間: 糸のように見える線は、計算した点の間をつないで描いたものです。</li>
+      <li>演出: 色、光り方、面が現れる順番、音の和音。</li>
+      <li>映像では見えないこと: 関数の空間は無限次元です。画面にあるのは一部の方向へ落とした影なので、離れた点が重なって見えることがあります。</li>
+    </ul>
+
+    <p>計算したのは実数のガウス関数だけです。定理は複素数の場合も含みます。</p>
+
+    <h2>依頼の内容</h2>
+
+    <p>僕は数学の専門家ではありません。この研究がいまどこまで進んでいるのかを、先に Claude に図と動画で解説してもらいました。個数と誤差のグラフが出てくる、63 秒の説明用の動画です。</p>
+
+    <p>それを見たあとで、次のように頼みました。</p>
+
+    <blockquote><p>わけのわからない多次元を頑張って表現する動画みたいなのもこのましいのだわ　見ててきれい　って感じに　ただ美で　今の研究を僕に見せる・語るならどんな動画つくる？</p></blockquote>
+
+    <p>説明は先の動画で済んでいます。今度は、研究を美だけで表現してほしいという依頼です。場面も、色も、長さも指定せず、どんな動画にするかは Claude に考えてもらいました。</p>
+
+    <p>Claude の案は、作れる形のひとつひとつを光の点にして、目標の形を星に置くというものでした。山場は、星に近づいて拡大しても隙間が残る場面です。説明の文を入れなくても定理の内容が目で見える、というのが Claude の挙げた理由でした。</p>
+
+    <p>最初に静止画 2 枚と 14 秒の試作ができました。僕の感想は「なんかすっごい」「なにか生物の内部みたいだ」です。その方向のまま、90 秒にしてもらいました。</p>
+
+    <h2>参照</h2>
+
+    <ul>
+      <li>論文と Lean 4 のコード: <a href="https://doi.org/10.5281/zenodo.25620150">Limits of sums of k Gaussians with variable widths</a></li>
+      <li>リポジトリ: <a href="https://github.com/orangewk/wigner-splat">orangewk/wigner-splat</a></li>
+    </ul>
+
+  </div><!-- /.article-body -->
+</main>
+
+</body>
+</html>
