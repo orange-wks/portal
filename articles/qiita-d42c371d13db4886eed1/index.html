@@ -11,24 +11,24 @@
   <meta property="og:type" content="article">
   <meta name="twitter:image" content="https://orangewks.com/assets/ogp.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
   <link rel="stylesheet" href="../../assets/article.css">
 </head>
 <body>
 
-<header>
-  <h1>グーグルプレイSavedGames（＝クラウドセーブ）の実装と落とし穴</h1>
-</header>
+<!-- portal:head -->
+<header class="bar on-orange"><a class="logo" href="../../"><img src="../../assets/orange.png" width="34" height="34" alt="">orange-wks</a><nav><a href="../../#list">記事</a><a href="../../archive.html">Archive</a></nav></header>
+<header class="hero plain"><div class="in"><div class="tx"><p class="meta"><span>2018.04.17</span><span class="article-tag">Android</span><span class="article-tag">C#</span><span class="article-tag">Unity</span><span class="article-tag">GooglePlayGameServices</span><span class="article-tag">SavedGames</span></p><h1>グーグルプレイSavedGames（＝クラウドセーブ）の実装と落とし穴</h1></div></div></header>
+<!-- /portal:head -->
 
-<main>
-  <div class="nav-links"><a href="../../">&larr; orange-wks</a></div>
+<main class="cols">
   <div class="article-body">
-    <div class="article-meta"><span class="article-tag">Android</span><span class="article-tag">C#</span><span class="article-tag">Unity</span><span class="article-tag">GooglePlayGameServices</span><span class="article-tag">SavedGames</span><span>2018-04-17</span></div>
-    <img class="article-cover" src="../../assets/ogp.jpg" alt="グーグルプレイSavedGames（＝クラウドセーブ）の実装と落とし穴">
-    <h1>はじめに</h1>
+<!-- portal:toc-s --><details class="p-toc-s"><summary>目次</summary><a href="#s1">はじめに</a><a href="#s2">Unityアプリ側</a><a href="#s3">FireBase側設定</a></details><!-- /portal:toc-s -->
+    <h1 id="s1">はじめに</h1>
 <p>GooglePlayには無料で利用できるSaved Gamesという名前のクラウドセーブ機能が準備されています。容量の上限は3MBです。(2018.4.16現在)
 日本語情報が少なく、Unityでの実装に苦労したので共有したいと思い記事を書きました。</p>
 <p><a href="https://developers.google.com/games/services/common/concepts/savedgames">developers.google.comのSaved Gamesのページ</a></p>
-<h1>Unityアプリ側</h1>
+<h1 id="s2">Unityアプリ側</h1>
 <h2>動作</h2>
 <ul>
 <li>バックアップボタンを押すだけの操作</li>
@@ -290,7 +290,7 @@ void Start(){
 <li>参照したサイト
 [GPG Tutorial – Saved Games (Code)]http://resocoder.com/2017/03/10/gpg-tutorial-saved-games-code/</li>
 </ul>
-<h1>FireBase側設定</h1>
+<h1 id="s3">FireBase側設定</h1>
 <ul>
 <li>FireBaseの導入に関してはここでは触れません</li>
 </ul>
@@ -317,12 +317,15 @@ void Start(){
 <h2><strong>「公開」が必須手順なら未公開の変更があるって警告表示出してほしい</strong></h2>
 <h2>このUIは罠すぎるので腹立ち紛れに記事を投稿することにしました</h2>
     <div class="source-link">初出: <a href="https://qiita.com/orangewk/items/d42c371d13db4886eed1" target="_blank" rel="noopener">Qiita</a></div>
-<div class="bottom-nav"><a href="../../">&larr; orange-wks</a></div>
   </div>
+<!-- portal:toc --><nav class="p-toc" aria-label="目次"><p>目次</p><a href="#s1">はじめに</a><a href="#s2">Unityアプリ側</a><a href="#s3">FireBase側設定</a></nav><!-- /portal:toc -->
 </main>
+<!-- portal:next -->
+<section class="wrap next"><h2 class="sec">次に読む</h2><div class="grid"><a class="card moji" href="../../articles/shinobi-001/"><span class="tx"><span class="meta"><span>2012.02.11</span></span><strong>【第8回MMD杯本選】Stratosphere -the Assault-</strong><span class="ds">【ニコニコ動画】【第8回MMD杯本選】Stratosphere -the Assault-久しぶりの更新。ストラトスフィアシリーズの新作をMMD杯向けに、という...</span></span></a><a class="card moji" href="../../articles/shinobi-002/"><span class="tx"><span class="meta"><span>2011.10.25</span></span><strong>鏡音リンapeend warm でオリジナル「雨降りマッチ売り少女</strong><span class="ds">【ニコニコ動画】鏡音リンapeend warm でオリジナル「雨降りマッチ売り少女」ちょむPさんに誘われて歌詞を書きましたいつ書いたかというと夏か夏の前かくらい...</span></span></a><a class="card moji" href="../../articles/shinobi-003/"><span class="tx"><span class="meta"><span>2011.10.16</span></span><strong>新曲動画【鏡音リン】❀ヰタ・セクスアリス【オリジナルギターロック】</strong><span class="ds">【ニコニコ動画】【鏡音リン】❀ヰタ・セクスアリス【オリジナルギターロック】この曲は製作開始から１１ヶ月くらいかかって動画が投稿されてます。最初タイスケさんと曲を...</span></span></a></div></section><!-- /portal:next -->
 
 <footer><p>orange</p></footer>
 
 <script src="../../assets/share.js"></script>
+<script src="../../assets/portal.js"></script>
 </body>
 </html>

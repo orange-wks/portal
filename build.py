@@ -1,307 +1,322 @@
 """
-orange-wks/portal build script v3
-- meta.json の section フィールドで3セクションに振り分け
-- section: "featured" / "recent" (default) / "archive"
-- featured: トップに大カードグリッド
-- recent: トップにコンパクトリスト
-- archive: 別ページ (archive.html)
-"""
-import json, glob, os, sys, io
+orange-wks/portal build script v4
+- index.html   : 最新の記事を先頭に大きく出し、残りを話題で絞れるカードで並べる
+- archive.html : 全記事の一覧
+- articles/*/index.html : assets/article.css を使う記事に、先頭・目次・「次に読む」を付ける
+  (記事は _template.html の形のまま書く。何度実行しても同じ結果になる)
+- articles/*/card.jpg, hero.jpg : cover.png から作る軽い画像 (カード用、先頭用)
 
-sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+meta.json の section: "featured" / "recent" (default) / "archive"
+meta.json の topic  : TOPICS のどれか (archive 以外の記事に付ける)
+meta.json の hero   : 題の文字が入った表紙は false にすると、先頭の大きな絵に使わない
+Pillow が必要: pip install pillow
+"""
+import glob
+import html
+import io
+import json
+import os
+import re
+import sys
+
+from PIL import Image
 
 BLOG_DIR = os.path.dirname(os.path.abspath(__file__))
 SITE_URL = "https://orangewks.com"
+TOPICS = ["AI", "開発", "作品", "考えごと"]
+HERO_MIN_WIDTH = 1000   # トップの先頭に出す表紙の最小の幅
+CHARS_PER_MIN = 500     # 読む時間の目安
+
+FONT_LINK = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">'
+
+
+# --- 読み込み ---
+
+def save_jpg(im, path, width):
+    im = im.copy()
+    im.thumbnail((width, width))
+    buf = io.BytesIO()
+    im.save(buf, 'JPEG', quality=84, optimize=True)
+    data = buf.getvalue()
+    if os.path.exists(path):
+        with open(path, 'rb') as f:
+            if f.read() == data:
+                return
+    with open(path, 'wb') as f:
+        f.write(data)
+
 
 def load_articles():
     articles = []
     for meta_path in glob.glob(os.path.join(BLOG_DIR, 'articles', '*', 'meta.json')):
         with open(meta_path, encoding='utf-8') as f:
-            meta = json.load(f)
-        dir_name = os.path.basename(os.path.dirname(meta_path))
-        meta['_dir'] = dir_name
-        articles.append(meta)
-    articles.sort(key=lambda a: a.get('date', '0000-00-00'), reverse=True)
+            a = json.load(f)
+        folder = os.path.dirname(meta_path)
+        a['_dir'] = os.path.basename(folder)
+        a['_section'] = a.get('section', 'recent')
+        a['_archive'] = a['_section'] == 'archive'
+        if not a['_archive'] and a.get('topic') not in TOPICS:
+            sys.exit(f"{a['_dir']}/meta.json: topic を {' / '.join(TOPICS)} のどれかにしてください")
+        a['_cover_width'] = 0
+        a['_hero'] = False
+        if a['cover'] == 'cover.png':
+            im = Image.open(os.path.join(folder, 'cover.png')).convert('RGB')
+            save_jpg(im, os.path.join(folder, 'card.jpg'), 760)
+            a['_cover_width'] = im.width
+            a['_card_size'] = Image.open(os.path.join(folder, 'card.jpg')).size
+            a['_hero'] = a.get('hero', True) and not a['_archive']
+            if a['_hero']:
+                save_jpg(im, os.path.join(folder, 'hero.jpg'), 1600)
+                a['_hero_size'] = Image.open(os.path.join(folder, 'hero.jpg')).size
+            r, g, b = im.resize((1, 1), Image.Resampling.BOX).getpixel((0, 0))
+            a['_bright'] = (r * 299 + g * 587 + b * 114) / 1000 > 110
+        articles.append(a)
+    articles.sort(key=lambda a: (a.get('date', '0000-00-00'), a['_dir']), reverse=True)
     return articles
 
-def is_external(url):
-    """url が別サイトを指すときだけ新しいタブで開く。サイト内のページ（例: mathdesk/）は同じタブ。"""
-    return bool(url) and url.startswith(('http://', 'https://'))
 
-def render_card(article):
-    tags_html = ''.join(f'<span class="card-tag">{t}</span>' for t in article.get('tags', []))
-    href = article.get('url') or f"articles/{article['_dir']}/"
-    target = ' target="_blank" rel="noopener"' if is_external(article.get('url')) else ''
-    platform = article.get('platform', '')
-    badge = f'<span class="card-badge card-badge--{platform.lower()}">{platform}</span>' if platform else ''
-    cover_src = article['cover'] if article['cover'].startswith('assets/') else f"articles/{article['_dir']}/{article['cover']}"
-    return f'''    <a class="card" href="{href}"{target}>
-      <img class="card-image" src="{cover_src}" alt="{article['title']}">
-      <div class="card-body">
-        <div class="card-meta">
-          {tags_html}
-          {badge}
-          <span>{article['date']}</span>
-        </div>
-        <div class="card-title">{article['title']}</div>
-        <div class="card-desc">{article['description']}</div>
-      </div>
-    </a>'''
+# --- 部品 ---
 
-def render_compact_item(article):
-    tags_html = ''.join(f'<span class="card-tag">{t}</span>' for t in article.get('tags', []))
-    href = article.get('url') or f"articles/{article['_dir']}/"
-    target = ' target="_blank" rel="noopener"' if is_external(article.get('url')) else ''
-    platform = article.get('platform', '')
-    badge = f'<span class="card-badge card-badge--{platform.lower()}">{platform}</span>' if platform else ''
-    return f'''    <a class="compact-item" href="{href}"{target}>
-      <span class="compact-date">{article['date']}</span>
-      <span class="compact-title">{article['title']}</span>
-      <span class="compact-meta">
-        {tags_html}
-        {badge}
-      </span>
-    </a>'''
+def esc(text):
+    """HTML に入れる文字。「320 万個」のような数字と単位の間では改行させない。"""
+    return re.sub(r'(\d) (?=[万個秒分])', '\\1\u00a0', html.escape(text))
 
-PORTAL_CSS = """
-    :root {
-      --bg: #f9f9f7;
-      --surface: #fff;
-      --text: #1a1a1a;
-      --muted: #888;
-      --border: #e5e5e5;
-      --accent: #e8622a;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-    }
-    header {
-      padding: 3rem 2rem 2rem;
-      max-width: 960px;
-      margin: 0 auto;
-      border-bottom: 1px solid var(--border);
-    }
-    header h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
-    header p { margin-top: 0.4rem; color: var(--muted); font-size: 0.9rem; }
-    main { max-width: 960px; margin: 0 auto; padding: 2.5rem 2rem 4rem; }
-    .section-title {
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 3rem 0 1rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .section-title:first-child { margin-top: 0; }
 
-    /* Featured: card grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.5rem;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      transition: box-shadow 0.2s, transform 0.2s;
-    }
-    .card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.08); transform: translateY(-2px); }
-    .card-image { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: #f0ede8; }
-    .card-body { padding: 1.2rem 1.3rem 1.4rem; flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
-    .card-meta { font-size: 0.78rem; color: var(--muted); display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
-    .card-tag { color: var(--accent); font-weight: 600; }
-    .card-badge { font-size: 0.7rem; font-weight: 700; padding: 0.1em 0.5em; border-radius: 3px; letter-spacing: 0.03em; }
-    .card-badge--zenn { background: #3ea8ff22; color: #3ea8ff; }
-    .card-badge--qiita { background: #55c500aa; color: #2d6a00; }
-    .card-title { font-size: 1rem; font-weight: 700; line-height: 1.5; }
-    .card-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin-top: auto; padding-top: 0.4rem; }
+def link(a, root):
+    url = a.get('url')
+    if url and url.startswith(('http://', 'https://')):
+        return f'href="{url}" target="_blank" rel="noopener"'
+    return f'href="{root}{url or "articles/" + a["_dir"] + "/"}"'
 
-    /* Recent: compact list */
-    .compact-list {
-      display: flex;
-      flex-direction: column;
-    }
-    .compact-item {
-      display: flex;
-      align-items: baseline;
-      gap: 1rem;
-      padding: 0.7rem 0;
-      border-bottom: 1px solid var(--border);
-      text-decoration: none;
-      color: inherit;
-      transition: background 0.15s;
-    }
-    .compact-item:hover { background: rgba(0,0,0,0.02); }
-    .compact-date { font-size: 0.8rem; color: var(--muted); flex-shrink: 0; min-width: 6rem; }
-    .compact-title { font-size: 0.95rem; font-weight: 600; flex: 1; min-width: 0; }
-    .compact-meta { font-size: 0.75rem; display: flex; gap: 0.4rem; align-items: center; flex-shrink: 0; }
 
-    /* Archive link */
-    .archive-link {
-      display: inline-block;
-      margin-top: 1.5rem;
-      color: var(--accent);
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-    }
-    .archive-link:hover { text-decoration: underline; }
+def picture(a, root):
+    if not a['_cover_width']:
+        return ''
+    w, h = a['_card_size']
+    return f'<img src="{root}articles/{a["_dir"]}/card.jpg" alt="" width="{w}" height="{h}" loading="lazy">'
 
-    /* Nav */
-    .nav-back {
-      display: inline-block;
-      margin-bottom: 1.5rem;
-      color: var(--accent);
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-    }
-    .nav-back:hover { text-decoration: underline; }
 
-    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 2rem; }
-    .header-inner { display: flex; align-items: center; gap: 1rem; }
-    .header-logo { width: 48px; height: 48px; border-radius: 6px; flex-shrink: 0; }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #1a1a1a; --surface: #222; --text: #d4d4d8; --muted: #666; --border: #333; }
-      .compact-item:hover { background: rgba(255,255,255,0.03); }
-    }
-"""
+def meta_line(a, extra=''):
+    topic = '' if a['_archive'] else f'<b>{a["topic"]}</b>'
+    return f'{topic}<span>{a["date"].replace("-", ".")}</span>{extra}'
 
-HEADER_HTML = """<header>
-  <div class="header-inner">
-    <img class="header-logo" src="assets/orange.png" alt="orange">
-    <div>
-      <h1>orange-wks</h1>
-      <p>apps, music, words, and whatever catches my eye</p>
-    </div>
-    <p style="margin-left:auto; font-size:0.75rem; color:var(--muted); text-align:right; line-height:1.4;">this blog is mostly<br>written by coding agents</p>
-  </div>
-</header>"""
+
+def card(a, root='', cls='card'):
+    pic = picture(a, root)
+    featured = ' data-featured' if a['_section'] == 'featured' else ''
+    topic = '' if a['_archive'] else f' data-topic="{a["topic"]}"'
+    return (f'<a class="{cls}{"" if pic else " moji"}"{topic}{featured} {link(a, root)}>{pic}'
+            f'<span class="tx"><span class="meta">{meta_line(a)}</span><strong>{esc(a["title"])}</strong>'
+            f'<span class="ds">{esc(a["description"])}</span></span></a>')
+
+
+def bar(root, cls=''):
+    return (f'<header class="bar{cls}"><a class="logo" href="{root or "./"}"><img src="{root}assets/orange.png" width="34" height="34" alt="">orange-wks</a>'
+            f'<nav><a href="{root or "./"}#list">記事</a><a href="{root}archive.html">Archive</a></nav></header>')
+
+
+def hero_image(a, root):
+    w, h = a['_hero_size']
+    return f'<img src="{root}articles/{a["_dir"]}/hero.jpg" width="{w}" height="{h}" alt="">'
+
 
 FOOTER_HTML = """<footer>
-  <p>orange</p>
-  <p style="margin-top:0.5rem;font-size:0.75rem;opacity:0.45;">まあちらかってるじぶんをまとめるのもいいかなって　きみがいるなら</p>
+  <p>this blog is mostly written by coding agents</p>
+  <p>まあちらかってるじぶんをまとめるのもいいかなって　きみがいるなら</p>
 </footer>"""
+
+
+def page(title, path, body):
+    return f'''<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title}</title>
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="orange-wks">
+  <meta property="og:description" content="apps, music, words, and whatever catches my eye">
+  <meta property="og:image" content="{SITE_URL}/assets/ogp.jpg">
+  <meta property="og:url" content="{SITE_URL}/{path}">
+  <meta property="og:type" content="website">
+  <meta name="twitter:image" content="{SITE_URL}/assets/ogp.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  {FONT_LINK}
+  <link rel="stylesheet" href="assets/portal.css">
+</head>
+<body>
+{body}
+
+{FOOTER_HTML}
+<script src="assets/portal.js"></script>
+</body>
+</html>
+'''
+
+
+def write(path, text):
+    with open(os.path.join(BLOG_DIR, path), 'w', encoding='utf-8') as f:
+        f.write(text)
+
+
+# --- トップと Archive ---
+
+def build_index(articles):
+    shown = [a for a in articles if not a['_archive']]
+    lead = next(a for a in shown if a['_hero'] and a['_cover_width'] >= HERO_MIN_WIDTH)
+    rest = [a for a in shown if a is not lead]
+    chips = ''.join(f'<button type="button" aria-pressed="{"true" if t == "すべて" else "false"}">{t}</button>'
+                    for t in ['すべて', 'おすすめ', *TOPICS])
+    sides = '\n'.join(card(a, cls='card side') for a in rest[:3])
+    cards = '\n'.join(card(a) for a in rest[3:])
+    write('index.html', page('orange-wks', '', f'''{bar('', ' on-hero')}
+<main>
+<h1 class="vh">orange-wks</h1>
+<a class="hero{' bright' if lead['_bright'] else ''}" {link(lead, '')}>{hero_image(lead, '')}<span class="in"><span class="tx"><span class="meta">{meta_line(lead)}</span><strong>{esc(lead['title'])}</strong><span class="ds">{esc(lead['description'])}</span></span></span></a>
+<section class="wrap sides" aria-label="新しい記事">
+{sides}
+</section>
+<section class="wrap" id="list">
+<h2 class="sec">記事</h2>
+<div class="chips" role="group" aria-label="話題で絞る">{chips}</div>
+<div class="grid">
+{cards}
+</div>
+<button type="button" class="more" hidden>もっと見る</button>
+<p class="to-archive"><a href="archive.html">Archive（全 {len(articles)} 本）</a></p>
+</section>
+</main>'''))
+
+
+def build_archive(articles):
+    rows = '\n'.join(
+        f'<li><a {link(a, "")}><span class="meta"><span>{a["date"].replace("-", ".")}</span>'
+        f'{"".join(f"<i>{esc(t)}</i>" for t in a.get("tags", []))}</span><strong>{esc(a["title"])}</strong></a></li>'
+        for a in articles)
+    write('archive.html', page('Archive - orange-wks', 'archive.html', f'''{bar('')}
+<main class="wrap archive">
+<h1 class="sec">Archive</h1>
+<ol>
+{rows}
+</ol>
+</main>'''))
+
+
+# --- 記事 ---
+
+def block(name, body):
+    return f'<!-- portal:{name} -->{body}<!-- /portal:{name} -->'
+
+
+def cut_block(name, text):
+    return re.sub(rf'\n?<!-- portal:{name} -->.*?<!-- /portal:{name} -->', '', text, flags=re.S)
+
+
+def next_reads(a, articles):
+    """次に読む 3 本。古いほうへ、同じ話題を先に選ぶ(記事が増えても前の記事の中身が変わらない)。"""
+    pool = [b for b in articles if b['_archive'] == a['_archive']]
+    i = pool.index(a)
+    older = sorted(pool[i + 1:], key=lambda b: b.get('topic') != a.get('topic'))
+    return (older + pool[:i][::-1])[:3]
+
+
+def text_of(fragment):
+    return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', fragment)).strip()
+
+
+def build_article(a, articles):
+    path = os.path.join(BLOG_DIR, 'articles', a['_dir'], 'index.html')
+    if not os.path.exists(path):
+        return False
+    with open(path, encoding='utf-8') as f:
+        src = f.read()
+    if 'assets/article.css' not in src:
+        return False    # 専用の見た目を持つ記事
+    root = '../../'
+
+    # 題とタグは記事の中の物を使う
+    old = re.search(r'<!-- portal:head -->.*?<!-- /portal:head -->', src, re.S) or re.search(r'<header>.*?</header>', src, re.S)
+    title = re.search(r'<h1[^>]*>(.*?)</h1>', old[0], re.S)[1].strip()
+    src = src.replace(old[0], '@@HEAD@@', 1)
+    top = re.search(r'\s*<div class="article-meta">(.*?)</div>', src, re.S)
+    tags = re.findall(r'<span class="article-tag">(.*?)</span>', top[1] if top else old[0])
+    if top:
+        src = src.replace(top[0], '', 1)
+    src = re.sub(r'\s*<img class="article-cover"[^>]*>', '', src)
+    src = re.sub(r'\s*<div class="nav-links"><a href="\.\./\.\./">&larr; orange-wks</a></div>', '', src)
+    src = re.sub(r'\s*<div class="bottom-nav"><a href="\.\./\.\./">&larr; orange-wks</a></div>', '', src)
+    for name in ('toc-s', 'toc', 'next'):
+        src = cut_block(name, src)
+    if FONT_LINK not in src:
+        src = re.sub(r'( *)(<link rel="stylesheet" href="\.\./\.\./assets/article\.css">)', rf'\1{FONT_LINK}\n\1\2', src, count=1)
+    src = re.sub(r'<main(?: class="cols")?>', '<main class="cols">', src, count=1)
+
+    # 見出しに id を付けて目次を作る
+    start = src.index('<main class="cols">')
+    end = src.index('</main>', start)
+    body = src[start:end]
+    level = 'h1' if len(re.findall(r'<h1\b', body)) >= 3 else 'h2'
+    used = set(re.findall(r'\bid="([^"]*)"', body))
+    toc = []
+
+    def heading(m):
+        attrs, inner = m[1], m[2]
+        found = re.search(r'\bid="([^"]*)"', attrs)
+        if found:
+            hid = found[1]
+        else:
+            n = 1
+            while f's{n}' in used:
+                n += 1
+            hid = f's{n}'
+            used.add(hid)
+            attrs += f' id="{hid}"'
+        toc.append((hid, text_of(inner)))
+        return f'<{level}{attrs}>{inner}</{level}>'
+
+    body = re.sub(rf'<{level}\b([^>]*)>(.*?)</{level}>', heading, body, flags=re.S)
+    if len(toc) >= 3:
+        links = ''.join(f'<a href="#{h}">{t}</a>' for h, t in toc)
+        if 'class="toc"' not in body:    # 本文に目次がある記事では、畳んだ目次を重ねない
+            body = re.sub(r'(<div class="article-body">)', lambda m: m[1] + '\n' + block('toc-s', f'<details class="p-toc-s"><summary>目次</summary>{links}</details>'), body, count=1)
+        body = body.rstrip() + '\n' + block('toc', f'<nav class="p-toc" aria-label="目次"><p>目次</p>{links}</nav>') + '\n'
+        if 'assets/portal.js' not in src:
+            end_tag = src.rindex('</body>')
+            src = src[:end_tag] + f'<script src="{root}assets/portal.js"></script>\n' + src[end_tag:]
+
+    chars = len(re.sub(r'\s', '', text_of(cut_block('toc', cut_block('toc-s', body)))))
+    minutes = '' if a['_archive'] else f'<span>約 {max(1, round(chars / CHARS_PER_MIN))} 分</span>'
+    tag_html = ''.join(f'<span class="article-tag">{t}</span>' for t in tags)
+    cut_off = a['description'].rstrip().endswith(('...', '…'))    # 本文の頭を途中で切っただけの説明は出さない
+    lede = '' if a['_archive'] or cut_off else f'<p class="lede">{esc(a["description"])}</p>'
+    cover = a['_hero']
+    cls = 'hero' + (' bright' if cover and a['_bright'] else '') if cover else 'hero plain'
+    if len(text_of(title)) > 44:
+        cls += ' long'
+    head = (f'{bar(root, " on-hero" if cover else " on-orange")}\n'
+            f'<header class="{cls}">{hero_image(a, root) if cover else ""}<div class="in"><div class="tx">'
+            f'<p class="meta">{meta_line(a, minutes + tag_html)}</p><h1>{title}</h1>{lede}</div></div></header>')
+    more = (f'\n<section class="wrap next"><h2 class="sec">次に読む</h2><div class="grid">'
+            f'{"".join(card(b, root) for b in next_reads(a, articles))}</div></section>')
+
+    out = src[:start] + body + '</main>\n' + block('next', more) + src[end + len('</main>'):]
+    out = out.replace('@@HEAD@@', block('head', '\n' + head + '\n'), 1)
+    if out != open(path, encoding='utf-8').read():
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write(out)
+    return True
+
 
 def build():
     articles = load_articles()
-    featured = [a for a in articles if a.get('section') == 'featured']
-    recent = [a for a in articles if a.get('section', 'recent') == 'recent']
-    archive = [a for a in articles if a.get('section') == 'archive']
+    build_index(articles)
+    build_archive(articles)
+    n = sum(build_article(a, articles) for a in articles)
+    count = {s: sum(a['_section'] == s for a in articles) for s in ('featured', 'recent', 'archive')}
+    print(f"Built {count['featured']} featured + {count['recent']} recent + {count['archive']} archive")
+    print(f'  -> index.html, archive.html, articles x {n}')
 
-    # --- index.html ---
-    sections_html = ''
-
-    if featured:
-        cards = '\n\n'.join(render_card(a) for a in featured)
-        sections_html += f'''  <h2 class="section-title">Featured</h2>
-  <div class="grid">
-
-{cards}
-
-  </div>'''
-
-    if recent:
-        items = '\n'.join(render_compact_item(a) for a in recent)
-        sections_html += f'''
-  <h2 class="section-title">Recent</h2>
-  <div class="compact-list">
-{items}
-  </div>'''
-
-    if archive:
-        sections_html += '\n  <a class="archive-link" href="archive.html">Archive &rarr;</a>'
-
-    index_html = f'''<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>orange-wks</title>
-  <meta property="og:title" content="orange-wks">
-  <meta property="og:description" content="apps, music, words, and whatever catches my eye">
-  <meta property="og:image" content="{SITE_URL}/assets/ogp.jpg">
-  <meta property="og:url" content="{SITE_URL}/">
-  <meta property="og:type" content="website">
-  <meta name="twitter:image" content="{SITE_URL}/assets/ogp.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <style>{PORTAL_CSS}  </style>
-</head>
-<body>
-
-{HEADER_HTML}
-
-<main>
-{sections_html}
-</main>
-
-{FOOTER_HTML}
-
-</body>
-</html>'''
-
-    out = os.path.join(BLOG_DIR, 'index.html')
-    with open(out, 'w', encoding='utf-8') as f:
-        f.write(index_html)
-
-    # --- archive.html ---
-    all_articles = sorted(
-        featured + recent + archive,
-        key=lambda a: a.get('date', '0000-00-00'),
-        reverse=True
-    )
-    archive_items = '\n'.join(render_compact_item(a) for a in all_articles)
-
-    archive_html = f'''<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Archive - orange-wks</title>
-  <meta property="og:title" content="orange-wks">
-  <meta property="og:description" content="apps, music, words, and whatever catches my eye">
-  <meta property="og:image" content="{SITE_URL}/assets/ogp.jpg">
-  <meta property="og:url" content="{SITE_URL}/archive.html">
-  <meta property="og:type" content="website">
-  <meta name="twitter:image" content="{SITE_URL}/assets/ogp.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <style>{PORTAL_CSS}  </style>
-</head>
-<body>
-
-{HEADER_HTML}
-
-<main>
-  <a class="nav-back" href="./">&larr; Back</a>
-  <h2 class="section-title">Archive</h2>
-  <div class="compact-list">
-{archive_items}
-  </div>
-</main>
-
-{FOOTER_HTML}
-
-</body>
-</html>'''
-
-    archive_out = os.path.join(BLOG_DIR, 'archive.html')
-    with open(archive_out, 'w', encoding='utf-8') as f:
-        f.write(archive_html)
-
-    print(f'Built {len(featured)} featured + {len(recent)} recent + {len(archive)} archive')
-    print(f'  -> index.html, archive.html')
 
 if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8')
     build()

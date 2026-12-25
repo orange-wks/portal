@@ -8,6 +8,7 @@ orange-wks/portal - 記事インポートスクリプト
 
 オプション:
   --section recent|archive    セクション指定（デフォルト: recent）
+  --topic AI|開発|作品|考えごと  話題（デフォルト: 開発）
   --date YYYY-MM-DD           日付を上書き
 """
 import sys, os, json, re, html as html_lib, urllib.request, argparse, io
@@ -124,7 +125,7 @@ def fetch_qiita(item_id):
     with urllib.request.urlopen(req) as r:
         return json.loads(r.read().decode("utf-8"))
 
-def save_article(slug, title, date, tags, body_html, section, source_url, source_name, cover):
+def save_article(slug, title, date, tags, body_html, section, topic, source_url, source_name, cover):
     out_dir = os.path.join(BLOG_DIR, "articles", slug)
     os.makedirs(out_dir, exist_ok=True)
     desc = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", body_html)).strip()[:150] + "..."
@@ -134,13 +135,13 @@ def save_article(slug, title, date, tags, body_html, section, source_url, source
     meta = {
         "title": title, "description": desc, "date": date,
         "tags": tags[:2], "cover": cover, "platform": source_name,
-        "source_url": source_url, "section": section
+        "source_url": source_url, "topic": topic, "section": section
     }
     with open(os.path.join(out_dir, "meta.json"), "w", encoding="utf-8") as f:
         json.dump(meta, f, ensure_ascii=False, indent=2)
     print(f"Saved: articles/{slug}/  [{date}] {title[:50]}")
 
-def cmd_zenn(slug, section, date_override):
+def cmd_zenn(slug, section, topic, date_override):
     local_path = os.path.join(ZENN_DIR, f"{slug}.md")
     if os.path.exists(local_path):
         with open(local_path, encoding="utf-8") as f:
@@ -160,17 +161,17 @@ def cmd_zenn(slug, section, date_override):
 
     data_api = fetch_zenn_api(slug)
     date = date_override or data_api["published_at"][:10]
-    save_article(slug, title, date, topics, body_html, section,
+    save_article(slug, title, date, topics, body_html, section, topic,
                  f"https://zenn.dev/{ZENN_USERNAME}/articles/{slug}",
                  "Zenn", "assets/ogp.jpg")
 
-def cmd_qiita(item_id, section, date_override):
+def cmd_qiita(item_id, section, topic, date_override):
     data = fetch_qiita(item_id)
     title = data["title"]
     tags = [t["name"] for t in data.get("tags", [])]
     body_html = md2html(data["body"])
     date = date_override or data["created_at"][:10]
-    save_article(f"qiita-{item_id}", title, date, tags, body_html, section,
+    save_article(f"qiita-{item_id}", title, date, tags, body_html, section, topic,
                  data["url"], "Qiita", "assets/ogp.jpg")
 
 def main():
@@ -178,12 +179,13 @@ def main():
     parser.add_argument("platform", choices=["zenn", "qiita"])
     parser.add_argument("slug_or_id", help="Zenn slug or Qiita item ID")
     parser.add_argument("--section", default="recent", choices=["featured", "recent", "archive"])
+    parser.add_argument("--topic", default="開発", choices=["AI", "開発", "作品", "考えごと"])
     parser.add_argument("--date", help="Override date (YYYY-MM-DD)")
     args = parser.parse_args()
     if args.platform == "zenn":
-        cmd_zenn(args.slug_or_id, args.section, args.date)
+        cmd_zenn(args.slug_or_id, args.section, args.topic, args.date)
     elif args.platform == "qiita":
-        cmd_qiita(args.slug_or_id, args.section, args.date)
+        cmd_qiita(args.slug_or_id, args.section, args.topic, args.date)
     print("Done. Run 'python build.py' to rebuild index.html")
 
 if __name__ == "__main__":

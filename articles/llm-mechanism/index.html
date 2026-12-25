@@ -13,19 +13,21 @@
   <meta property="og:type" content="article">
   <meta name="twitter:image" content="https://orangewks.com/articles/llm-mechanism/cover.png">
   <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
   <link rel="stylesheet" href="../../assets/article.css">
 </head>
 <body>
 
-<header>
-  <h1>LLMの仕組み解説</h1>
-  <p>対話形式で学ぶ大規模言語モデルの基礎</p>
-</header>
+<!-- portal:head -->
+<header class="bar on-hero"><a class="logo" href="../../"><img src="../../assets/orange.png" width="34" height="34" alt="">orange-wks</a><nav><a href="../../#list">記事</a><a href="../../archive.html">Archive</a></nav></header>
+<header class="hero bright"><img src="../../articles/llm-mechanism/hero.jpg" width="1376" height="768" alt=""><div class="in"><div class="tx"><p class="meta"><b>AI</b><span>2026.02</span><span>約 31 分</span></p><h1>LLMの仕組み解説</h1><p class="lede">ワードベクトルからRLHFまで、Geminiに根掘り葉掘り聞いた対話記録。</p></div></div></header>
+<!-- /portal:head -->
 
-<img class="article-cover" src="cover.png" alt="LLMの仕組み解説">
+<main class="cols">
+<div class="article-body">
 
 <section class="intro">
-  <h2>はじめに</h2>
+  <h2 id="s1">はじめに</h2>
   <p>この記事は、<strong>orange</strong>が<strong>Gemini（Google AI）</strong>に「LLMって結局どう動いてるの？」と質問していった対話をまとめたものです。</p>
   <p>専門用語を噛み砕きながら、ワードベクトルからRLHFまで一気に駆け抜けます。エンジニアでなくても読める内容を目指しつつ、詳しく知りたい人向けの補足も随所に入れています。</p>
 
@@ -48,7 +50,7 @@
 
 <!-- ======================================== -->
 <section class="chapter" id="ch1">
-  <h2>ワードベクトル — 言葉を数字に変える</h2>
+  <h2 id="s2">ワードベクトル — 言葉を数字に変える</h2>
 
   <div class="dialogue">
     <div class="user">
@@ -148,7 +150,7 @@
 
 <!-- ======================================== -->
 <section class="chapter" id="ch2">
-  <h2>ワードベクトルの具体的なデータ構造</h2>
+  <h2 id="s3">ワードベクトルの具体的なデータ構造</h2>
 
   <div class="dialogue">
     <div class="user">
@@ -302,7 +304,7 @@
 
 <!-- ======================================== -->
 <section class="chapter" id="ch3">
-  <h2>未知の単語への対処 — サブワード分割</h2>
+  <h2 id="s4">未知の単語への対処 — サブワード分割</h2>
 
   <div class="dialogue">
     <div class="user">
@@ -378,7 +380,7 @@
 
 <!-- ======================================== -->
 <section class="chapter" id="ch4">
-  <h2>Attention機構 — 文脈を理解する仕組み</h2>
+  <h2 id="s5">Attention機構 — 文脈を理解する仕組み</h2>
 
   <div class="dialogue">
     <div class="user">
@@ -506,7 +508,7 @@
 
 <!-- ======================================== -->
 <section class="chapter" id="ch5">
-  <h2>Transformer — AIの全体構造</h2>
+  <h2 id="s6">Transformer — AIの全体構造</h2>
 
   <div class="dialogue">
     <div class="user">
@@ -630,7 +632,7 @@
 
 <!-- ======================================== -->
 <section class="chapter" id="ch6">
-  <h2>事前学習 — AIに知識を叩き込む</h2>
+  <h2 id="s7">事前学習 — AIに知識を叩き込む</h2>
 
   <div class="dialogue">
     <div class="user">
@@ -732,7 +734,7 @@
 
 <!-- ======================================== -->
 <section class="chapter" id="ch7">
-  <h2>確率の計算方法 — 記憶ではなく計算</h2>
+  <h2 id="s8">確率の計算方法 — 記憶ではなく計算</h2>
 
   <div class="dialogue">
     <div class="user">
@@ -836,7 +838,7 @@
 
 <!-- ======================================== -->
 <section class="chapter" id="ch8">
-  <h2>パラメータと行列演算</h2>
+  <h2 id="s9">パラメータと行列演算</h2>
 
   <div class="dialogue">
     <div class="user">
@@ -910,7 +912,7 @@
 
 <!-- ======================================== -->
 <section class="chapter" id="ch9">
-  <h2>誤差逆伝播 — 「罰」の仕組み</h2>
+  <h2 id="s10">誤差逆伝播 — 「罰」の仕組み</h2>
 
   <div class="dialogue">
     <div class="user">
@@ -995,7 +997,7 @@
 
 <!-- ======================================== -->
 <section class="chapter" id="ch10">
-  <h2>総まとめとファインチューニング</h2>
+  <h2 id="s11">総まとめとファインチューニング</h2>
 
   <div class="dialogue">
     <div class="user">
@@ -1084,7 +1086,11 @@
     </div>
   </div>
 </section>
-<div class="bottom-nav"><a href="../../">&larr; orange-wks</a></div>
+</div><!-- /.article-body -->
+<!-- portal:toc --><nav class="p-toc" aria-label="目次"><p>目次</p><a href="#s1">はじめに</a><a href="#s2">ワードベクトル — 言葉を数字に変える</a><a href="#s3">ワードベクトルの具体的なデータ構造</a><a href="#s4">未知の単語への対処 — サブワード分割</a><a href="#s5">Attention機構 — 文脈を理解する仕組み</a><a href="#s6">Transformer — AIの全体構造</a><a href="#s7">事前学習 — AIに知識を叩き込む</a><a href="#s8">確率の計算方法 — 記憶ではなく計算</a><a href="#s9">パラメータと行列演算</a><a href="#s10">誤差逆伝播 — 「罰」の仕組み</a><a href="#s11">総まとめとファインチューニング</a></nav><!-- /portal:toc -->
+</main>
+<!-- portal:next -->
+<section class="wrap next"><h2 class="sec">次に読む</h2><div class="grid"><a class="card" data-topic="AI" data-featured href="../../articles/llm-mechanism-2/"><img src="../../articles/llm-mechanism-2/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>AI</b><span>2026.02</span></span><strong>AIに「お前どうやって喋ってるの？」— Part 2: 画像生成から意味空間まで</strong><span class="ds">画像生成のロジック、長文生成、ロングコンテキスト、RAGまで。</span></span></a><a class="card" data-topic="AI" data-featured href="../../articles/llm-mechanism-3/"><img src="../../articles/llm-mechanism-3/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>AI</b><span>2026.02</span></span><strong>AIに「お前どうやって喋ってるの？」— Part 3: モデルの違いから制御システムまで</strong><span class="ds">GPT・Claude・Geminiの違い、RLHFの比喩、オープンモデルの実態まで。</span></span></a><a class="card moji" data-topic="作品" href="../../articles/031a5776986417/"><span class="tx"><span class="meta"><b>作品</b><span>2026.02.15</span></span><strong>「どこが分からないか分からない」娘のために、数学AIチューターを作ってみた</strong><span class="ds">第4回 Agentic AI Hackathon with Google Cloud 審査向け記事。「どこが分からないか分からない」状態の中学生向けに、AIが対話で理解度を探りながら教える数学チューターを開発中。</span></span></a></div></section><!-- /portal:next -->
 
 <footer>
   <p>執筆: orange / 対話相手: Gemini（Google AI）</p>
@@ -1092,4 +1098,5 @@
 </footer>
 
 <script src="../../assets/share.js"></script>
+<script src="../../assets/portal.js"></script>
 </body></html>

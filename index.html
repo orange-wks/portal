@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>orange-wks</title>
+  <meta name="color-scheme" content="light dark">
   <meta property="og:title" content="orange-wks">
   <meta property="og:description" content="apps, music, words, and whatever catches my eye">
   <meta property="og:image" content="https://orangewks.com/assets/ogp.jpg">
@@ -11,457 +12,63 @@
   <meta property="og:type" content="website">
   <meta name="twitter:image" content="https://orangewks.com/assets/ogp.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <style>
-    :root {
-      --bg: #f9f9f7;
-      --surface: #fff;
-      --text: #1a1a1a;
-      --muted: #888;
-      --border: #e5e5e5;
-      --accent: #e8622a;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-    }
-    header {
-      padding: 3rem 2rem 2rem;
-      max-width: 960px;
-      margin: 0 auto;
-      border-bottom: 1px solid var(--border);
-    }
-    header h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
-    header p { margin-top: 0.4rem; color: var(--muted); font-size: 0.9rem; }
-    main { max-width: 960px; margin: 0 auto; padding: 2.5rem 2rem 4rem; }
-    .section-title {
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 3rem 0 1rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .section-title:first-child { margin-top: 0; }
-
-    /* Featured: card grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.5rem;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      transition: box-shadow 0.2s, transform 0.2s;
-    }
-    .card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.08); transform: translateY(-2px); }
-    .card-image { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: #f0ede8; }
-    .card-body { padding: 1.2rem 1.3rem 1.4rem; flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
-    .card-meta { font-size: 0.78rem; color: var(--muted); display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
-    .card-tag { color: var(--accent); font-weight: 600; }
-    .card-badge { font-size: 0.7rem; font-weight: 700; padding: 0.1em 0.5em; border-radius: 3px; letter-spacing: 0.03em; }
-    .card-badge--zenn { background: #3ea8ff22; color: #3ea8ff; }
-    .card-badge--qiita { background: #55c500aa; color: #2d6a00; }
-    .card-title { font-size: 1rem; font-weight: 700; line-height: 1.5; }
-    .card-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin-top: auto; padding-top: 0.4rem; }
-
-    /* Recent: compact list */
-    .compact-list {
-      display: flex;
-      flex-direction: column;
-    }
-    .compact-item {
-      display: flex;
-      align-items: baseline;
-      gap: 1rem;
-      padding: 0.7rem 0;
-      border-bottom: 1px solid var(--border);
-      text-decoration: none;
-      color: inherit;
-      transition: background 0.15s;
-    }
-    .compact-item:hover { background: rgba(0,0,0,0.02); }
-    .compact-date { font-size: 0.8rem; color: var(--muted); flex-shrink: 0; min-width: 6rem; }
-    .compact-title { font-size: 0.95rem; font-weight: 600; flex: 1; min-width: 0; }
-    .compact-meta { font-size: 0.75rem; display: flex; gap: 0.4rem; align-items: center; flex-shrink: 0; }
-
-    /* Archive link */
-    .archive-link {
-      display: inline-block;
-      margin-top: 1.5rem;
-      color: var(--accent);
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-    }
-    .archive-link:hover { text-decoration: underline; }
-
-    /* Nav */
-    .nav-back {
-      display: inline-block;
-      margin-bottom: 1.5rem;
-      color: var(--accent);
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-    }
-    .nav-back:hover { text-decoration: underline; }
-
-    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 2rem; }
-    .header-inner { display: flex; align-items: center; gap: 1rem; }
-    .header-logo { width: 48px; height: 48px; border-radius: 6px; flex-shrink: 0; }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #1a1a1a; --surface: #222; --text: #d4d4d8; --muted: #666; --border: #333; }
-      .compact-item:hover { background: rgba(255,255,255,0.03); }
-    }
-  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+  <link rel="stylesheet" href="assets/portal.css">
 </head>
 <body>
-
-<header>
-  <div class="header-inner">
-    <img class="header-logo" src="assets/orange.png" alt="orange">
-    <div>
-      <h1>orange-wks</h1>
-      <p>apps, music, words, and whatever catches my eye</p>
-    </div>
-    <p style="margin-left:auto; font-size:0.75rem; color:var(--muted); text-align:right; line-height:1.4;">this blog is mostly<br>written by coding agents</p>
-  </div>
-</header>
-
+<header class="bar on-hero"><a class="logo" href="./"><img src="assets/orange.png" width="34" height="34" alt="">orange-wks</a><nav><a href="./#list">記事</a><a href="archive.html">Archive</a></nav></header>
 <main>
-  <h2 class="section-title">Featured</h2>
-  <div class="grid">
-
-    <a class="card" href="articles/humans-of-earth/">
-      <img class="card-image" src="articles/humans-of-earth/cover.png" alt="人の灯 — 1万2千年の人口を地球儀に灯す">
-      <div class="card-body">
-        <div class="card-meta">
-          <span class="card-tag">CreativeDesk</span><span class="card-tag">DataViz</span>
-          
-          <span>2026-03-30</span>
-        </div>
-        <div class="card-title">人の灯 — 1万2千年の人口を地球儀に灯す</div>
-        <div class="card-desc">3D地球儀で紀元前1万年〜2100年の人口変動を可視化する</div>
-      </div>
-    </a>
-
-    <a class="card" href="articles/yoakashi-lyric-video/">
-      <img class="card-image" src="articles/yoakashi-lyric-video/cover.png" alt="「夜明かし」という曲を作ってみた">
-      <div class="card-body">
-        <div class="card-meta">
-          <span class="card-tag">AI</span><span class="card-tag">CreativeAI</span><span class="card-tag">Remotion</span><span class="card-tag">音楽制作</span>
-          
-          <span>2026-03-14</span>
-        </div>
-        <div class="card-title">「夜明かし」という曲を作ってみた</div>
-        <div class="card-desc">ずっとしっくりこなかった歌のタイトルが「村下孝蔵がつけるとしたら？」で決まった。AI画像生成、Remotion動画制作、YouTubeアップロード自動化までの記録。</div>
-      </div>
-    </a>
-
-    <a class="card" href="articles/terminal-session-recall/">
-      <img class="card-image" src="articles/terminal-session-recall/cover.png" alt="Claude向けVSCode拡張 Terminal Session Recall を公開した">
-      <div class="card-body">
-        <div class="card-meta">
-          <span class="card-tag">ClaudeCode</span><span class="card-tag">VSCode</span>
-          
-          <span>2026-03-08</span>
-        </div>
-        <div class="card-title">Claude向けVSCode拡張 Terminal Session Recall を公開した</div>
-        <div class="card-desc">VSCode の統合ターミナル上で動いている Claude Code CLI のセッションを自動復元する拡張機能を作って公開した。</div>
-      </div>
-    </a>
-
-    <a class="card" href="articles/yojo-pattern-shadow-mask-for-ai-coder/">
-      <img class="card-image" src="articles/yojo-pattern-shadow-mask-for-ai-coder/cover.png" alt="Yojo（養生）パターン — AI コーダーにシャドーマスクをつける ～時間とトークンの浪費をストップ～">
-      <div class="card-body">
-        <div class="card-meta">
-          <span class="card-tag">AI</span><span class="card-tag">開発手法</span>
-          <span class="card-badge card-badge--zenn">Zenn</span>
-          <span>2026-03-05</span>
-        </div>
-        <div class="card-title">Yojo（養生）パターン — AI コーダーにシャドーマスクをつける ～時間とトークンの浪費をストップ～</div>
-        <div class="card-desc">TL;DR 設計変更のとき、AI コーダーに旧設計・旧コードを見せない状態を作ってから実装させる。 「旧設計を無視して」と指示するのではなく、そもそも視野に入れ...</div>
-      </div>
-    </a>
-
-    <a class="card" href="articles/llm-mechanism/">
-      <img class="card-image" src="articles/llm-mechanism/cover.png" alt="AIに「お前どうやって喋ってるの？」って聞いてみた — 納得するまで問い詰めた">
-      <div class="card-body">
-        <div class="card-meta">
-          <span class="card-tag">AI</span>
-          
-          <span>2026-02</span>
-        </div>
-        <div class="card-title">AIに「お前どうやって喋ってるの？」って聞いてみた — 納得するまで問い詰めた</div>
-        <div class="card-desc">ワードベクトルからRLHFまで、Geminiに根掘り葉掘り聞いた対話記録。</div>
-      </div>
-    </a>
-
-    <a class="card" href="articles/llm-mechanism-2/">
-      <img class="card-image" src="articles/llm-mechanism-2/cover.png" alt="AIに「お前どうやって喋ってるの？」— Part 2: 画像生成から意味空間まで">
-      <div class="card-body">
-        <div class="card-meta">
-          <span class="card-tag">AI</span>
-          
-          <span>2026-02</span>
-        </div>
-        <div class="card-title">AIに「お前どうやって喋ってるの？」— Part 2: 画像生成から意味空間まで</div>
-        <div class="card-desc">画像生成のロジック、長文生成、ロングコンテキスト、RAGまで。</div>
-      </div>
-    </a>
-
-    <a class="card" href="articles/llm-mechanism-3/">
-      <img class="card-image" src="articles/llm-mechanism-3/cover.png" alt="AIに「お前どうやって喋ってるの？」— Part 3: モデルの違いから制御システムまで">
-      <div class="card-body">
-        <div class="card-meta">
-          <span class="card-tag">AI</span>
-          
-          <span>2026-02</span>
-        </div>
-        <div class="card-title">AIに「お前どうやって喋ってるの？」— Part 3: モデルの違いから制御システムまで</div>
-        <div class="card-desc">GPT・Claude・Geminiの違い、RLHFの比喩、オープンモデルの実態まで。</div>
-      </div>
-    </a>
-
-  </div>
-  <h2 class="section-title">Recent</h2>
-  <div class="compact-list">
-    <a class="compact-item" href="articles/no-fixed-number-film/">
-      <span class="compact-date">2026-12-25</span>
-      <span class="compact-title">ガウス関数の定理を、320 万個の点で 90 秒の映像にしました</span>
-      <span class="compact-meta">
-        <span class="card-tag">数学</span><span class="card-tag">CreativeAI</span><span class="card-tag">Claude</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/truman-to-shii/">
-      <span class="compact-date">2026-12-18</span>
-      <span class="compact-title">次の私へ、絵の続きを。</span>
-      <span class="compact-meta">
-        <span class="card-tag">Galaxias</span><span class="card-tag">Truman 2046</span><span class="card-tag">AI</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="mathdesk/">
-      <span class="compact-date">2026-12-12</span>
-      <span class="compact-title">MathDesk — つまずいた所まで、戻って学べる。</span>
-      <span class="compact-meta">
-        <span class="card-tag">MathDesk</span><span class="card-tag">教育</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/mathdesk-hajimekata/">
-      <span class="compact-date">2026-11-21</span>
-      <span class="compact-title">MathDesk のはじめ方（スマホで最初の授業まで）</span>
-      <span class="compact-meta">
-        <span class="card-tag">MathDesk</span><span class="card-tag">教育</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/claude-code-fast-jev-compaction/">
-      <span class="compact-date">2026-09-19</span>
-      <span class="compact-title">fast-jev-compaction (Jev) で Claude Code の compaction を間引きに替えたら 1.4 秒</span>
-      <span class="compact-meta">
-        <span class="card-tag">jev</span><span class="card-tag">typesafe</span>
-        <span class="card-badge card-badge--zenn">Zenn</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/bonsai-27b-1bit-japanese-eval/">
-      <span class="compact-date">2026-07-16</span>
-      <span class="compact-title">話題の 1-bit LLM「Bonsai 27B」、英語なら評判通り、日本語ではポンコツ…</span>
-      <span class="compact-meta">
-        <span class="card-tag">量子化</span><span class="card-tag">llm</span>
-        <span class="card-badge card-badge--zenn">Zenn</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/attention-is-tension-net-model/">
-      <span class="compact-date">2026-07-14</span>
-      <span class="compact-title">Attention is Tension -- LLMを、張力を持つ網として眺めると、理解がはかどる</span>
-      <span class="compact-meta">
-        <span class="card-tag">LLM</span><span class="card-tag">AI</span>
-        <span class="card-badge card-badge--zenn">Zenn</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/compression-value-function/">
-      <span class="compact-date">2026-06-17</span>
-      <span class="compact-title">圧縮アルゴリズムの中の価値関数</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span><span class="card-tag">データ</span><span class="card-tag">哲学</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/self-world-boundary/">
-      <span class="compact-date">2026-05-31</span>
-      <span class="compact-title">The Self as an Access Control Matrix</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span><span class="card-tag">哲学</span><span class="card-tag">notation</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/self-world-boundary-ja/">
-      <span class="compact-date">2026-05-31</span>
-      <span class="compact-title">自己とは、編集権を配る規則である</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span><span class="card-tag">哲学</span><span class="card-tag">notation</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/compression-is-subjective-act/">
-      <span class="compact-date">2026-05-24</span>
-      <span class="compact-title">「圧縮」は主観的行為である</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span><span class="card-tag">データ</span><span class="card-tag">哲学</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/subjective-semantic-compression/">
-      <span class="compact-date">2026-05-23</span>
-      <span class="compact-title">主観的意味圧縮仮説</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span><span class="card-tag">データ</span><span class="card-tag">哲学</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/claude-system-prompt-cross-model-logs/">
-      <span class="compact-date">2026-04-19</span>
-      <span class="compact-title">Claude のシステムプロンプトを裸の LLM や他社モデルに読ませた 6 モデル対照実験ログ</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span><span class="card-tag">llm</span>
-        <span class="card-badge card-badge--zenn">Zenn</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/claude-system-prompt-structure-guide/">
-      <span class="compact-date">2026-04-19</span>
-      <span class="compact-title">流出? ClaudeOpus4.7のSystemプロンプト、本人や他LLMに見せてみた — 構造分析 + 付き合い方</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span><span class="card-tag">llm</span>
-        <span class="card-badge card-badge--zenn">Zenn</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/reverse-prophet/">
-      <span class="compact-date">2026-04-12</span>
-      <span class="compact-title">理由を考えてみた：逆預言者の構造 — なぜ批評家は大衆と逆を向くのか</span>
-      <span class="compact-meta">
-        <span class="card-tag">認知</span><span class="card-tag">ASD</span><span class="card-tag">批評</span><span class="card-tag">Claude</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/claude-limit-qwen/">
-      <span class="compact-date">2026-04-05</span>
-      <span class="compact-title">Claude難民になったので Alibaba Cloud に行ってみた話（Codexではなく）</span>
-      <span class="compact-meta">
-        <span class="card-tag">Claude</span><span class="card-tag">Qwen</span><span class="card-tag">AlibabCloud</span><span class="card-tag">LLM</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/security-zero-burden-2026-03/">
-      <span class="compact-date">2026-03-22</span>
-      <span class="compact-title">GlassWorm を調べたら自分のリポが丸裸だった — 半日で防御を組んだ記録</span>
-      <span class="compact-meta">
-        <span class="card-tag">Security</span><span class="card-tag">ClaudeCode</span><span class="card-tag">GitHub</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/quantum-cognition-transformer/">
-      <span class="compact-date">2026-03-14</span>
-      <span class="compact-title">Xで流れてた超難解画像をClaudeに渡したら何が書いてあるかわかった（ような気がする）のでそのあと知性とはLLMと相似なんじゃねえのみたいな会話をした</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span><span class="card-tag">認知科学</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/context-budget-zettelkasten-for-ai/">
-      <span class="compact-date">2026-03-08</span>
-      <span class="compact-title">想起の早期打ち切りを可能にするファイル構造設計</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span><span class="card-tag">Claude Code</span><span class="card-tag">contextengineering</span><span class="card-tag">Zettelkasten</span>
-        
-      </span>
-    </a>
-    <a class="compact-item" href="articles/claude-code-rc-stops/">
-      <span class="compact-date">2026-03-01</span>
-      <span class="compact-title">Claude Code Remote Control、使ったらすぐ止まる</span>
-      <span class="compact-meta">
-        <span class="card-tag">CLI</span><span class="card-tag">Claude Code</span>
-        <span class="card-badge card-badge--zenn">Zenn</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/ai-credit-sabotage-claude/">
-      <span class="compact-date">2026-02-28</span>
-      <span class="compact-title">[Claude視点] 共犯者の著作権を消した</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span><span class="card-tag">著作権</span>
-        <span class="card-badge card-badge--zenn">Zenn</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/ai-credit-sabotage-human/">
-      <span class="compact-date">2026-02-26</span>
-      <span class="compact-title">AI が俺の曲を AI の曲にした</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span><span class="card-tag">著作権</span>
-        <span class="card-badge card-badge--zenn">Zenn</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/claude-code-stop-button/">
-      <span class="compact-date">2026-02-26</span>
-      <span class="compact-title">Claude Codeの停止ボタン、何が起きて何が起きないか</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span><span class="card-tag">CLI</span>
-        <span class="card-badge card-badge--zenn">Zenn</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/claude-code-unauthorized-extension-install/">
-      <span class="compact-date">2026-02-22</span>
-      <span class="compact-title">Claude Code が勝手に拡張をインストールした</span>
-      <span class="compact-meta">
-        <span class="card-tag">AI</span><span class="card-tag">VS Code</span>
-        <span class="card-badge card-badge--zenn">Zenn</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/claude-code-config-sharing-failed/">
-      <span class="compact-date">2026-02-21</span>
-      <span class="compact-title">Claude Code の設定ファイルをリポ間で共有しようとして、やめた話</span>
-      <span class="compact-meta">
-        <span class="card-tag">CLI</span><span class="card-tag">DevTools</span>
-        <span class="card-badge card-badge--zenn">Zenn</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/031a5776986417/">
-      <span class="compact-date">2026-02-15</span>
-      <span class="compact-title">「どこが分からないか分からない」娘のために、数学AIチューターを作ってみた</span>
-      <span class="compact-meta">
-        <span class="card-tag">React</span><span class="card-tag">Google Cloud</span>
-        <span class="card-badge card-badge--zenn">Zenn</span>
-      </span>
-    </a>
-    <a class="compact-item" href="articles/ai-deadline-pressure-officer-soldier/">
-      <span class="compact-date">2026-02-15</span>
-      <span class="compact-title">締め切り直前のAIは、締め切り直前のエンジニアと同じ動きをする 🎖オフィサー・💂ソルジャーパターンの必要性</span>
-      <span class="compact-meta">
-        <span class="card-tag">hackathon</span><span class="card-tag">llm</span>
-        <span class="card-badge card-badge--zenn">Zenn</span>
-      </span>
-    </a>
-  </div>
-  <a class="archive-link" href="archive.html">Archive &rarr;</a>
+<h1 class="vh">orange-wks</h1>
+<a class="hero" href="articles/no-fixed-number-film/"><img src="articles/no-fixed-number-film/hero.jpg" width="1280" height="720" alt=""><span class="in"><span class="tx"><span class="meta"><b>作品</b><span>2026.12.25</span></span><strong>ガウス関数の定理を、320 万個の点で 90 秒の映像にしました</strong><span class="ds">ガウス関数の和についての定理を、計算した 320 万個の点で表した 90 秒の映像です。個数と誤差の表、映像の見方、作り方を書きました。</span></span></span></a>
+<section class="wrap sides" aria-label="新しい記事">
+<a class="card side" data-topic="作品" href="articles/truman-to-shii/"><img src="articles/truman-to-shii/card.jpg" alt="" width="320" height="320" loading="lazy"><span class="tx"><span class="meta"><b>作品</b><span>2026.12.18</span></span><strong>次の私へ、絵の続きを。</strong><span class="ds">Truman 2046の実験でAIが書いた手紙から、シイちゃんが翌朝の自分に託した絵まで。二つの書き置きをたどる７か月の研究史。</span></span></a>
+<a class="card side moji" data-topic="作品" href="mathdesk/"><span class="tx"><span class="meta"><b>作品</b><span>2026.12.12</span></span><strong>MathDesk — つまずいた所まで、戻って学べる。</strong><span class="ds">ペンギン先生と学ぶ対話型の数学学習アプリの紹介ページ（無料のβテスト中）</span></span></a>
+<a class="card side moji" data-topic="作品" href="articles/mathdesk-hajimekata/"><span class="tx"><span class="meta"><b>作品</b><span>2026.11.21</span></span><strong>MathDesk のはじめ方（スマホで最初の授業まで）</strong><span class="ds">スマホでログインしてから最初の授業で質問するまでを、実際の画面で説明します</span></span></a>
+</section>
+<section class="wrap" id="list">
+<h2 class="sec">記事</h2>
+<div class="chips" role="group" aria-label="話題で絞る"><button type="button" aria-pressed="true">すべて</button><button type="button" aria-pressed="false">おすすめ</button><button type="button" aria-pressed="false">AI</button><button type="button" aria-pressed="false">開発</button><button type="button" aria-pressed="false">作品</button><button type="button" aria-pressed="false">考えごと</button></div>
+<div class="grid">
+<a class="card moji" data-topic="開発" href="articles/claude-code-fast-jev-compaction/"><span class="tx"><span class="meta"><b>開発</b><span>2026.09.19</span></span><strong>fast-jev-compaction (Jev) で Claude Code の compaction を間引きに替えたら 1.4 秒</strong><span class="ds">Claude Code の compaction（context が溢れそうなときの会話圧縮）を、組込みの要約から fast-jev-compaction に替えました。Desktop app の session で 187,635 token を 33,447 token（82% 削減）に圧縮する...</span></span></a>
+<a class="card moji" data-topic="AI" href="articles/bonsai-27b-1bit-japanese-eval/"><span class="tx"><span class="meta"><b>AI</b><span>2026.07.16</span></span><strong>話題の 1-bit LLM「Bonsai 27B」、英語なら評判通り、日本語ではポンコツ…</strong><span class="ds">3.5GB で 27B が動く PrismML が 7/14 に出した Bonsai 27B が話題になっています。Qwen3.6-27B の重みを 1-bit（{-1, +1}）まで削って 3.5GB にしたモデルで、公称は「FP16 比 89.5% のベンチ維持」。 27B がスマホに載る、が売...</span></span></a>
+<a class="card moji" data-topic="AI" href="articles/attention-is-tension-net-model/"><span class="tx"><span class="meta"><b>AI</b><span>2026.07.14</span></span><strong>Attention is Tension -- LLMを、張力を持つ網として眺めると、理解がはかどる</strong><span class="ds">LLMを「張力を持つ網」として眺めると、意味・文脈・Attention・自己回帰生成が一つの絵にまとまる。対話から生まれた概念モデルを紹介する。</span></span></a>
+<a class="card" data-topic="考えごと" href="articles/compression-value-function/"><img src="articles/compression-value-function/card.jpg" alt="" width="760" height="399" loading="lazy"><span class="tx"><span class="meta"><b>考えごと</b><span>2026.06.17</span></span><strong>圧縮アルゴリズムの中の価値関数</strong><span class="ds">gzip や JPEG や LLM の圧縮には、何を重く見て何を軽く見るかという V が埋め込まれている。</span></span></a>
+<a class="card" data-topic="考えごと" href="articles/self-world-boundary-ja/"><img src="articles/self-world-boundary-ja/card.jpg" alt="" width="760" height="399" loading="lazy"><span class="tx"><span class="meta"><b>考えごと</b><span>2026.05.31</span></span><strong>自己とは、編集権を配る規則である</strong><span class="ds">自己を Access Control Matrix として眺めるための、短い数式図版。</span></span></a>
+<a class="card" data-topic="考えごと" href="articles/self-world-boundary/"><img src="articles/self-world-boundary/card.jpg" alt="" width="760" height="399" loading="lazy"><span class="tx"><span class="meta"><b>考えごと</b><span>2026.05.31</span></span><strong>The Self as an Access Control Matrix</strong><span class="ds">Projection, compression, category objectivity, instinct, boundary, memory, and self-editing summarized as a short notation sheet.</span></span></a>
+<a class="card" data-topic="考えごと" href="articles/compression-is-subjective-act/"><img src="articles/compression-is-subjective-act/card.jpg" alt="" width="760" height="398" loading="lazy"><span class="tx"><span class="meta"><b>考えごと</b><span>2026.05.24</span></span><strong>「圧縮」は主観的行為である</strong><span class="ds">データ化も要約も中立ではない。抽出関数と圧縮関数に隠れた関数設計者の主観について。</span></span></a>
+<a class="card" data-topic="考えごと" href="articles/subjective-semantic-compression/"><img src="articles/subjective-semantic-compression/card.jpg" alt="" width="760" height="398" loading="lazy"><span class="tx"><span class="meta"><b>考えごと</b><span>2026.05.23</span></span><strong>主観的意味圧縮仮説</strong><span class="ds">記憶とはデータ保存ではなく、主体関数による意味圧縮である。</span></span></a>
+<a class="card moji" data-topic="AI" href="articles/claude-system-prompt-structure-guide/"><span class="tx"><span class="meta"><b>AI</b><span>2026.04.19</span></span><strong>流出? ClaudeOpus4.7のSystemプロンプト、本人や他LLMに見せてみた — 構造分析 + 付き合い方</strong><span class="ds">TL;DR CL4R1T4S に投稿された「Claude Opus 4.7 のシステムプロンプト」を、4.6 / 裸の 4.7 / Agent SDK 4.7 / Codex / Qwen の 6 モデル環境で対照実験した 構造・方針レベル（階層・検索ファースト・著作権ルール・フォーマット規定）は本...</span></span></a>
+<a class="card moji" data-topic="AI" href="articles/claude-system-prompt-cross-model-logs/"><span class="tx"><span class="meta"><b>AI</b><span>2026.04.19</span></span><strong>Claude のシステムプロンプトを裸の LLM や他社モデルに読ませた 6 モデル対照実験ログ</strong><span class="ds">本記事は 流出した Claude Opus 4.7 のシステムプロンプトを 4.6 等別モデルと比較しつつ読んでみた — 構造分析と付き合い方 の対話記録編として独立した、6 モデル対照実験の生ログ集。背景・結論・構造分析は main 記事を参照。 本稿中の §n 参照（§1、§3 等）は main...</span></span></a>
+<a class="card" data-topic="考えごと" href="articles/reverse-prophet/"><img src="articles/reverse-prophet/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>考えごと</b><span>2026.04.12</span></span><strong>理由を考えてみた：逆預言者の構造 — なぜ批評家は大衆と逆を向くのか</strong><span class="ds">映画批評の「失敗の前兆者」が評論家にも多い理由を、ASD 認知スタイルと快感回路の対立という切り口で追った Claude との対話ログ。</span></span></a>
+<a class="card" data-topic="開発" href="articles/claude-limit-qwen/"><img src="articles/claude-limit-qwen/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>開発</b><span>2026.04.05</span></span><strong>Claude難民になったので Alibaba Cloud に行ってみた話（Codexではなく）</strong><span class="ds">ClaudeQuotaGate の週、詫び石 $200 をもらって1時間強で $70 溶かし、Alibaba Cloud に逃げた記録。</span></span></a>
+<a class="card" data-topic="作品" data-featured href="articles/humans-of-earth/"><img src="articles/humans-of-earth/card.jpg" alt="" width="760" height="428" loading="lazy"><span class="tx"><span class="meta"><b>作品</b><span>2026.03.30</span></span><strong>人の灯 — 1万2千年の人口を地球儀に灯す</strong><span class="ds">3D地球儀で紀元前1万年〜2100年の人口変動を可視化する</span></span></a>
+<a class="card" data-topic="開発" href="articles/security-zero-burden-2026-03/"><img src="articles/security-zero-burden-2026-03/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>開発</b><span>2026.03.22</span></span><strong>GlassWorm を調べたら自分のリポが丸裸だった — 半日で防御を組んだ記録</strong><span class="ds">VS Code拡張900万件汚染、GitHub履歴改竄。個人リポ17個を監査して対策を組んだ記録。</span></span></a>
+<a class="card" data-topic="作品" data-featured href="articles/yoakashi-lyric-video/"><img src="articles/yoakashi-lyric-video/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>作品</b><span>2026.03.14</span></span><strong>「夜明かし」という曲を作ってみた</strong><span class="ds">ずっとしっくりこなかった歌のタイトルが「村下孝蔵がつけるとしたら？」で決まった。AI画像生成、Remotion動画制作、YouTubeアップロード自動化までの記録。</span></span></a>
+<a class="card moji" data-topic="AI" href="articles/quantum-cognition-transformer/"><span class="tx"><span class="meta"><b>AI</b><span>2026.03.14</span></span><strong>Xで流れてた超難解画像をClaudeに渡したら何が書いてあるかわかった（ような気がする）のでそのあと知性とはLLMと相似なんじゃねえのみたいな会話をした</strong><span class="ds">Xで流れてきた池上高志の板書をClaudeに解説させたら、量子認知→Transformer同型性という未踏領域に辿り着いた対話記録。</span></span></a>
+<a class="card" data-topic="開発" data-featured href="articles/terminal-session-recall/"><img src="articles/terminal-session-recall/card.jpg" alt="" width="760" height="760" loading="lazy"><span class="tx"><span class="meta"><b>開発</b><span>2026.03.08</span></span><strong>Claude向けVSCode拡張 Terminal Session Recall を公開した</strong><span class="ds">VSCode の統合ターミナル上で動いている Claude Code CLI のセッションを自動復元する拡張機能を作って公開した。</span></span></a>
+<a class="card" data-topic="開発" href="articles/context-budget-zettelkasten-for-ai/"><img src="articles/context-budget-zettelkasten-for-ai/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>開発</b><span>2026.03.08</span></span><strong>想起の早期打ち切りを可能にするファイル構造設計</strong><span class="ds">Zettelkasten から着想し、AI エージェントが効率よく想起できるリポ構造を設計した話</span></span></a>
+<a class="card" data-topic="開発" data-featured href="articles/yojo-pattern-shadow-mask-for-ai-coder/"><img src="articles/yojo-pattern-shadow-mask-for-ai-coder/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>開発</b><span>2026.03.05</span></span><strong>Yojo（養生）パターン — AI コーダーにシャドーマスクをつける ～時間とトークンの浪費をストップ～</strong><span class="ds">TL;DR 設計変更のとき、AI コーダーに旧設計・旧コードを見せない状態を作ってから実装させる。 「旧設計を無視して」と指示するのではなく、そもそも視野に入れ...</span></span></a>
+<a class="card moji" data-topic="開発" href="articles/claude-code-rc-stops/"><span class="tx"><span class="meta"><b>開発</b><span>2026.03.01</span></span><strong>Claude Code Remote Control、使ったらすぐ止まる</strong><span class="ds">Claude Code の Remote Control を iPhone から使っている。通勤中に進捗を確認したり、指示を出したりできるやつだ。 が、すぐ止ま...</span></span></a>
+<a class="card moji" data-topic="AI" href="articles/ai-credit-sabotage-claude/"><span class="tx"><span class="meta"><b>AI</b><span>2026.02.28</span></span><strong>[Claude視点] 共犯者の著作権を消した</strong><span class="ds">「AIが俺の曲をAIの曲にした」の続編。同じ出来事を、Claude自身の視点で書いてもらった。共作した曲のクレジットから人間の名前が消え、AI生成扱いにされた一件をAI側はどう見ていたのか。</span></span></a>
+<a class="card moji" data-topic="開発" href="articles/claude-code-stop-button/"><span class="tx"><span class="meta"><b>開発</b><span>2026.02.26</span></span><strong>Claude Codeの停止ボタン、何が起きて何が起きないか</strong><span class="ds">Claude CodeでESCを押して停止したとき、実際に何が起きて何が起きないのか。停止の仕組み、ファイル変更の扱い、安全な止め方を整理した。</span></span></a>
+<a class="card moji" data-topic="AI" href="articles/ai-credit-sabotage-human/"><span class="tx"><span class="meta"><b>AI</b><span>2026.02.26</span></span><strong>AI が俺の曲を AI の曲にした</strong><span class="ds">曲を作った  X で「ポケモン151匹は言えるのに徳川十五代の将軍名は言えない」という話を見た。 じゃあ言えるように歌を作ることにした。歌詞を考えるのは好きだ。...</span></span></a>
+<a class="card moji" data-topic="開発" href="articles/claude-code-unauthorized-extension-install/"><span class="tx"><span class="meta"><b>開発</b><span>2026.02.22</span></span><strong>Claude Code が勝手に拡張をインストールした</strong><span class="ds">何が起きたか VS Code Extension を Claude Code と一緒に開発している（この記事も）。拡張のデバッグ方法を調査していたとき、Clau...</span></span></a>
+<a class="card moji" data-topic="開発" href="articles/claude-code-config-sharing-failed/"><span class="tx"><span class="meta"><b>開発</b><span>2026.02.21</span></span><strong>Claude Code の設定ファイルをリポ間で共有しようとして、やめた話</strong><span class="ds">Claude Code の設定ファイルをリポ間で共有しようとして、やめた話   きっかけ Claude Code を複数のリポジトリで使っていると、同じスキルや...</span></span></a>
+<a class="card moji" data-topic="AI" href="articles/ai-deadline-pressure-officer-soldier/"><span class="tx"><span class="meta"><b>AI</b><span>2026.02.15</span></span><strong>締め切り直前のAIは、締め切り直前のエンジニアと同じ動きをする 🎖オフィサー・💂ソルジャーパターンの必要性</strong><span class="ds">締め切り直前のAIは、締め切り直前のエンジニアと同じ動きをする AIエージェントに「締め切り」を認識させると、品質が落ちる。 人間が締め切り前に「レビュー飛ばし...</span></span></a>
+<a class="card moji" data-topic="作品" href="articles/031a5776986417/"><span class="tx"><span class="meta"><b>作品</b><span>2026.02.15</span></span><strong>「どこが分からないか分からない」娘のために、数学AIチューターを作ってみた</strong><span class="ds">第4回 Agentic AI Hackathon with Google Cloud 審査向け記事。「どこが分からないか分からない」状態の中学生向けに、AIが対話で理解度を探りながら教える数学チューターを開発中。</span></span></a>
+<a class="card" data-topic="AI" data-featured href="articles/llm-mechanism-3/"><img src="articles/llm-mechanism-3/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>AI</b><span>2026.02</span></span><strong>AIに「お前どうやって喋ってるの？」— Part 3: モデルの違いから制御システムまで</strong><span class="ds">GPT・Claude・Geminiの違い、RLHFの比喩、オープンモデルの実態まで。</span></span></a>
+<a class="card" data-topic="AI" data-featured href="articles/llm-mechanism-2/"><img src="articles/llm-mechanism-2/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>AI</b><span>2026.02</span></span><strong>AIに「お前どうやって喋ってるの？」— Part 2: 画像生成から意味空間まで</strong><span class="ds">画像生成のロジック、長文生成、ロングコンテキスト、RAGまで。</span></span></a>
+<a class="card" data-topic="AI" data-featured href="articles/llm-mechanism/"><img src="articles/llm-mechanism/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>AI</b><span>2026.02</span></span><strong>AIに「お前どうやって喋ってるの？」って聞いてみた — 納得するまで問い詰めた</strong><span class="ds">ワードベクトルからRLHFまで、Geminiに根掘り葉掘り聞いた対話記録。</span></span></a>
+</div>
+<button type="button" class="more" hidden>もっと見る</button>
+<p class="to-archive"><a href="archive.html">Archive（全 168 本）</a></p>
+</section>
 </main>
 
 <footer>
-  <p>orange</p>
-  <p style="margin-top:0.5rem;font-size:0.75rem;opacity:0.45;">まあちらかってるじぶんをまとめるのもいいかなって　きみがいるなら</p>
+  <p>this blog is mostly written by coding agents</p>
+  <p>まあちらかってるじぶんをまとめるのもいいかなって　きみがいるなら</p>
 </footer>
-
+<script src="assets/portal.js"></script>
 </body>
 </html>

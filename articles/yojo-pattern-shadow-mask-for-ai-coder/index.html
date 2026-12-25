@@ -11,19 +11,19 @@
   <meta property="og:type" content="article">
   <meta name="twitter:image" content="https://orangewks.com/articles/yojo-pattern-shadow-mask-for-ai-coder/cover.png">
   <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
   <link rel="stylesheet" href="../../assets/article.css">
 </head>
 <body>
 
-<header>
-  <h1>Yojo（養生）パターン — AI コーダーにシャドーマスクをつける ～時間とトークンの浪費をストップ～</h1>
-</header>
+<!-- portal:head -->
+<header class="bar on-hero"><a class="logo" href="../../"><img src="../../assets/orange.png" width="34" height="34" alt="">orange-wks</a><nav><a href="../../#list">記事</a><a href="../../archive.html">Archive</a></nav></header>
+<header class="hero bright long"><img src="../../articles/yojo-pattern-shadow-mask-for-ai-coder/hero.jpg" width="1376" height="768" alt=""><div class="in"><div class="tx"><p class="meta"><b>開発</b><span>2026.03.05</span><span>約 12 分</span><span class="article-tag">AI</span><span class="article-tag">開発手法</span><span class="article-tag">Claude Code</span><span class="article-tag">contextengineering</span></p><h1>Yojo（養生）パターン — AI コーダーにシャドーマスクをつける ～時間とトークンの浪費をストップ～</h1></div></div></header>
+<!-- /portal:head -->
 
-<main>
-  <div class="nav-links"><a href="../../">&larr; orange-wks</a></div>
+<main class="cols">
   <div class="article-body">
-    <div class="article-meta"><span class="article-tag">AI</span><span class="article-tag">開発手法</span><span class="article-tag">Claude Code</span><span class="article-tag">contextengineering</span><span>2026-03-05</span></div>
-    <img class="article-cover" src="cover.png" alt="Yojo（養生）パターン — AI コーダーにシャドーマスクをつける ～時間とトークンの浪費をストップ～">
+<!-- portal:toc-s --><details class="p-toc-s"><summary>目次</summary><a href="#tl%3Bdr">TL;DR</a><a href="#1.-%E5%95%8F%E9%A1%8C%3A-ai-%E3%82%B3%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E7%89%B9%E6%9C%89%E3%81%AE%E3%82%A2%E3%83%B3%E3%83%81%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3">1. 問題: AI コーディング特有のアンチパターン</a><a href="#2.-%E8%A7%A3%E6%B1%BA%E7%AD%96%3A-yojo-%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3">2. 解決策: Yojo パターン</a><a href="#3.-%E5%AE%9F%E8%B7%B5%3A-claude-code-%E3%81%A7%E3%81%AE-yojo-%E3%82%B9%E3%82%AD%E3%83%AB">3. 実践: Claude Code での Yojo スキル</a><a href="#4.-%E3%83%88%E3%83%BC%E3%82%AF%E3%83%B3%E5%89%8A%E6%B8%9B%E3%81%AE%E3%83%9D%E3%83%86%E3%83%B3%E3%82%B7%E3%83%A3%E3%83%AB">4. トークン削減のポテンシャル</a><a href="#5.-%E6%97%A2%E5%AD%98%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3%E3%81%A8%E3%81%AE%E4%BD%8D%E7%BD%AE%E3%81%A5%E3%81%91">5. 既存パターンとの位置づけ</a><a href="#%E4%BD%99%E8%AB%87%3A-%E5%BB%BA%E7%AF%89%E7%8F%BE%E5%A0%B4%E3%81%8B%E3%82%89%E3%82%82%E3%81%A3%E3%81%A8%E5%AD%A6%E3%81%B9%E3%82%8B">余談: 建築現場からもっと学べる</a></details><!-- /portal:toc-s -->
     <h2 id="tl%3Bdr" data-line="0" class="code-line">
 <a class="header-anchor-link" href="#tl%3Bdr" aria-hidden="true"></a> TL;DR</h2>
 <p data-line="2" class="code-line">設計変更のとき、AI コーダーに旧設計・旧コードを<strong>見せない状態を作ってから</strong>実装させる。<br>
@@ -384,12 +384,15 @@
 </ul>
 
     <div class="source-link">初出: <a href="https://zenn.dev/orangewk/articles/yojo-pattern-shadow-mask-for-ai-coder" target="_blank" rel="noopener">Zenn</a></div>
-<div class="bottom-nav"><a href="../../">&larr; orange-wks</a></div>
   </div>
+<!-- portal:toc --><nav class="p-toc" aria-label="目次"><p>目次</p><a href="#tl%3Bdr">TL;DR</a><a href="#1.-%E5%95%8F%E9%A1%8C%3A-ai-%E3%82%B3%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E7%89%B9%E6%9C%89%E3%81%AE%E3%82%A2%E3%83%B3%E3%83%81%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3">1. 問題: AI コーディング特有のアンチパターン</a><a href="#2.-%E8%A7%A3%E6%B1%BA%E7%AD%96%3A-yojo-%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3">2. 解決策: Yojo パターン</a><a href="#3.-%E5%AE%9F%E8%B7%B5%3A-claude-code-%E3%81%A7%E3%81%AE-yojo-%E3%82%B9%E3%82%AD%E3%83%AB">3. 実践: Claude Code での Yojo スキル</a><a href="#4.-%E3%83%88%E3%83%BC%E3%82%AF%E3%83%B3%E5%89%8A%E6%B8%9B%E3%81%AE%E3%83%9D%E3%83%86%E3%83%B3%E3%82%B7%E3%83%A3%E3%83%AB">4. トークン削減のポテンシャル</a><a href="#5.-%E6%97%A2%E5%AD%98%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3%E3%81%A8%E3%81%AE%E4%BD%8D%E7%BD%AE%E3%81%A5%E3%81%91">5. 既存パターンとの位置づけ</a><a href="#%E4%BD%99%E8%AB%87%3A-%E5%BB%BA%E7%AF%89%E7%8F%BE%E5%A0%B4%E3%81%8B%E3%82%89%E3%82%82%E3%81%A3%E3%81%A8%E5%AD%A6%E3%81%B9%E3%82%8B">余談: 建築現場からもっと学べる</a></nav><!-- /portal:toc -->
 </main>
+<!-- portal:next -->
+<section class="wrap next"><h2 class="sec">次に読む</h2><div class="grid"><a class="card moji" data-topic="開発" href="../../articles/claude-code-rc-stops/"><span class="tx"><span class="meta"><b>開発</b><span>2026.03.01</span></span><strong>Claude Code Remote Control、使ったらすぐ止まる</strong><span class="ds">Claude Code の Remote Control を iPhone から使っている。通勤中に進捗を確認したり、指示を出したりできるやつだ。 が、すぐ止ま...</span></span></a><a class="card moji" data-topic="開発" href="../../articles/claude-code-stop-button/"><span class="tx"><span class="meta"><b>開発</b><span>2026.02.26</span></span><strong>Claude Codeの停止ボタン、何が起きて何が起きないか</strong><span class="ds">Claude CodeでESCを押して停止したとき、実際に何が起きて何が起きないのか。停止の仕組み、ファイル変更の扱い、安全な止め方を整理した。</span></span></a><a class="card moji" data-topic="開発" href="../../articles/claude-code-unauthorized-extension-install/"><span class="tx"><span class="meta"><b>開発</b><span>2026.02.22</span></span><strong>Claude Code が勝手に拡張をインストールした</strong><span class="ds">何が起きたか VS Code Extension を Claude Code と一緒に開発している（この記事も）。拡張のデバッグ方法を調査していたとき、Clau...</span></span></a></div></section><!-- /portal:next -->
 
 <footer><p>orange</p></footer>
 
 <script src="../../assets/share.js"></script>
+<script src="../../assets/portal.js"></script>
 </body>
 </html>

@@ -11,22 +11,19 @@
   <meta property="og:type" content="article">
   <meta name="twitter:image" content="https://orangewks.com/articles/humans-of-earth/cover.png">
   <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
   <link rel="stylesheet" href="../../assets/article.css">
 </head>
 <body>
 
-<header>
-  <h1>人の灯 — 1万2千年の人口を地球儀に灯す</h1>
-</header>
+<!-- portal:head -->
+<header class="bar on-hero"><a class="logo" href="../../"><img src="../../assets/orange.png" width="34" height="34" alt="">orange-wks</a><nav><a href="../../#list">記事</a><a href="../../archive.html">Archive</a></nav></header>
+<header class="hero"><img src="../../articles/humans-of-earth/hero.jpg" width="1280" height="720" alt=""><div class="in"><div class="tx"><p class="meta"><b>作品</b><span>2026.03.30</span><span>約 4 分</span><span class="article-tag">CreativeDesk</span><span class="article-tag">DataViz</span></p><h1>人の灯 — 1万2千年の人口を地球儀に灯す</h1><p class="lede">3D地球儀で紀元前1万年〜2100年の人口変動を可視化する</p></div></div></header>
+<!-- /portal:head -->
 
-<main>
-  <div class="nav-links"><a href="../../">&larr; orange-wks</a></div>
+<main class="cols">
   <div class="article-body">
-    <div class="article-meta">
-      <span class="article-tag">CreativeDesk</span><span class="article-tag">DataViz</span>
-      <span>2026-03-30</span>
-    </div>
-    <img class="article-cover" src="cover.png" alt="人の灯 — 1万2千年の人口を地球儀に灯す">
+<!-- portal:toc-s --><details class="p-toc-s"><summary>目次</summary><a href="#s1">暗い地球の上に、ドットを灯す</a><a href="#s2">古代の火、近代の電気</a><a href="#s3">出生率の崩壊</a><a href="#s4">アフリカも下がっている</a><a href="#s5">先コロンブス期のアメリカ</a><a href="#s6">日本は最初から青白い</a><a href="#s7">技術</a><a href="#s8">これから</a></details><!-- /portal:toc-s -->
 
     <p>日本や韓国の出生率が極端に低くなっているというニュースをよく目にする。低いと実際どうなるのだろう。どんな未来が待ってるのだろう、と。</p>
 
@@ -40,13 +37,13 @@
 
     <p>3D地球儀の上に、人がいる場所だけ光る。スライダーを動かすと紀元前1万年から2100年まで、光が変化する。</p>
 
-    <h2>暗い地球の上に、ドットを灯す</h2>
+    <h2 id="s1">暗い地球の上に、ドットを灯す</h2>
 
     <p>NASAの夜景画像から都市の光ピクセルを抽出して、それぞれを「人口ドット」として扱う。1ドットが約5万人。明るい都市ほど重いドットになる。</p>
 
     <p>ベースは光を全部消した暗い地球。Blue Marbleの昼画像を夜景化して、NASAの夜景の色調に合わせたティール色の大陸シルエットだけが浮かぶ。その上にドットを加算合成する。光の色や明るさを自由にいじれる。</p>
 
-    <h2>古代の火、近代の電気</h2>
+    <h2 id="s2">古代の火、近代の電気</h2>
 
     <p>スライダーを紀元前1万年に戻すと、地球はほぼ真っ暗になる。そこからゆっくり進めると、メソポタミア、ナイル、黄河のあたりに赤い火が灯る。文明の中心が光る。</p>
 
@@ -54,7 +51,7 @@
 
     <p>古代都市のデータはReba et al. (2016) の歴史都市データベースを使った。テーベ、バビロン、メンフィスが紀元前から光る。1,577都市分の緯度経度と人口が、紀元前3700年から揃っている。</p>
 
-    <h2>出生率の崩壊</h2>
+    <h2 id="s3">出生率の崩壊</h2>
 
     <p>3つのシナリオを切り替えられる。</p>
 
@@ -70,13 +67,13 @@
 
     <p>中国のTFR（合計特殊出生率）の下降速度は年-0.128。日本は-0.028。4.5倍速い。Linearシナリオで2100年を見ると、中国は日本より暗くなる。直感に反するが、データがそう言っている。</p>
 
-    <h2>アフリカも下がっている</h2>
+    <h2 id="s4">アフリカも下がっている</h2>
 
     <p>Stableシナリオに切り替えると、アフリカ大陸が明るく輝く。ナイジェリアのTFRは4.48で、出生率が固定されれば人口は爆発する。</p>
 
     <p>ところがLinearに戻すと、アフリカも暗くなる。ナイジェリアのTFR下降速度は年-0.125。高い位置からの下降だが、確実に下がっている。これは意外だった。</p>
 
-    <h2>先コロンブス期のアメリカ</h2>
+    <h2 id="s5">先コロンブス期のアメリカ</h2>
 
     <p>西暦1000年あたりにスライダーを合わせると、メキシコが明るく光る。紀元前1000年のメキシコに600万人。オルメカ文明の時代だ。ブラジルは紀元1000年に1,134万人。都市を作らなかっただけで、アマゾン流域に大量の人が住んでいた。</p>
 
@@ -84,13 +81,13 @@
 
     <p>ただし、この数字はHYDE 3.2モデルの推計値で、学界で最も議論の多いトピックの一つ。低め推計（Kroeber 1939）は全アメリカ大陸で800〜1500万人としている。<a href="https://github.com/orangewk/HumansOfEarth/tree/main/docs/methodology">方法論ドキュメント</a>に詳しく書いた。</p>
 
-    <h2>日本は最初から青白い</h2>
+    <h2 id="s6">日本は最初から青白い</h2>
 
     <p>年齢構成による色変え機能がある。若い国はオレンジ（暖色）、高齢化した国は青白く光る。</p>
 
     <p>日本は2025年の時点で既に青白い。65歳以上人口が29.4%。世界で最も高齢化した国の光は、最初から冷たい色をしている。</p>
 
-    <h2>技術</h2>
+    <h2 id="s7">技術</h2>
 
     <ul>
       <li><strong>描画</strong>: Globe.GL + THREE.Points（約4万ドット、additive blending + glow shader）</li>
@@ -101,7 +98,7 @@
       <li><strong>方法論</strong>: <a href="https://github.com/orangewk/HumansOfEarth/tree/main/docs/methodology">日本語</a> / <a href="https://github.com/orangewk/HumansOfEarth/tree/main/docs/methodology/en">English</a></li>
     </ul>
 
-    <h2>これから</h2>
+    <h2 id="s8">これから</h2>
 
     <p>移民フローの可視化を制作中。人口が減る国から増える国へ、ドットが光の弧を描いて移動するアニメーション。重力モデル（GDP・距離・言語）で行き先を割り振る。</p>
 
@@ -110,7 +107,11 @@
     <p>スライダーを動かして、自分の国の光がどう変わるか見てみてほしい。</p>
 
   </div><!-- /.article-body -->
+<!-- portal:toc --><nav class="p-toc" aria-label="目次"><p>目次</p><a href="#s1">暗い地球の上に、ドットを灯す</a><a href="#s2">古代の火、近代の電気</a><a href="#s3">出生率の崩壊</a><a href="#s4">アフリカも下がっている</a><a href="#s5">先コロンブス期のアメリカ</a><a href="#s6">日本は最初から青白い</a><a href="#s7">技術</a><a href="#s8">これから</a></nav><!-- /portal:toc -->
 </main>
+<!-- portal:next -->
+<section class="wrap next"><h2 class="sec">次に読む</h2><div class="grid"><a class="card" data-topic="作品" data-featured href="../../articles/yoakashi-lyric-video/"><img src="../../articles/yoakashi-lyric-video/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>作品</b><span>2026.03.14</span></span><strong>「夜明かし」という曲を作ってみた</strong><span class="ds">ずっとしっくりこなかった歌のタイトルが「村下孝蔵がつけるとしたら？」で決まった。AI画像生成、Remotion動画制作、YouTubeアップロード自動化までの記録。</span></span></a><a class="card moji" data-topic="作品" href="../../articles/031a5776986417/"><span class="tx"><span class="meta"><b>作品</b><span>2026.02.15</span></span><strong>「どこが分からないか分からない」娘のために、数学AIチューターを作ってみた</strong><span class="ds">第4回 Agentic AI Hackathon with Google Cloud 審査向け記事。「どこが分からないか分からない」状態の中学生向けに、AIが対話で理解度を探りながら教える数学チューターを開発中。</span></span></a><a class="card" data-topic="開発" href="../../articles/security-zero-burden-2026-03/"><img src="../../articles/security-zero-burden-2026-03/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>開発</b><span>2026.03.22</span></span><strong>GlassWorm を調べたら自分のリポが丸裸だった — 半日で防御を組んだ記録</strong><span class="ds">VS Code拡張900万件汚染、GitHub履歴改竄。個人リポ17個を監査して対策を組んだ記録。</span></span></a></div></section><!-- /portal:next -->
 
+<script src="../../assets/portal.js"></script>
 </body>
 </html>

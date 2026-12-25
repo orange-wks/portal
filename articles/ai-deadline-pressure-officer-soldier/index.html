@@ -11,19 +11,19 @@
   <meta property="og:type" content="article">
   <meta name="twitter:image" content="https://orangewks.com/assets/ogp.jpg">
   <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
   <link rel="stylesheet" href="../../assets/article.css">
 </head>
 <body>
 
-<header>
-  <h1>締め切り直前のAIは、締め切り直前のエンジニアと同じ動きをする 🎖オフィサー・💂ソルジャーパターンの必要性</h1>
-</header>
+<!-- portal:head -->
+<header class="bar on-orange"><a class="logo" href="../../"><img src="../../assets/orange.png" width="34" height="34" alt="">orange-wks</a><nav><a href="../../#list">記事</a><a href="../../archive.html">Archive</a></nav></header>
+<header class="hero plain long"><div class="in"><div class="tx"><p class="meta"><b>AI</b><span>2026.02.15</span><span>約 4 分</span><span class="article-tag">hackathon</span><span class="article-tag">llm</span><span class="article-tag">multiagent</span><span class="article-tag">AIエージェント</span><span class="article-tag">Claude Code</span></p><h1>締め切り直前のAIは、締め切り直前のエンジニアと同じ動きをする 🎖オフィサー・💂ソルジャーパターンの必要性</h1></div></div></header>
+<!-- /portal:head -->
 
-<main>
-  <div class="nav-links"><a href="../../">&larr; orange-wks</a></div>
+<main class="cols">
   <div class="article-body">
-    <div class="article-meta"><span class="article-tag">hackathon</span><span class="article-tag">llm</span><span class="article-tag">multiagent</span><span class="article-tag">AIエージェント</span><span class="article-tag">Claude Code</span><span>2026-02-15</span></div>
-    <img class="article-cover" src="../../assets/ogp.jpg" alt="締め切り直前のAIは、締め切り直前のエンジニアと同じ動きをする 🎖オフィサー・💂ソルジャーパターンの必要性">
+<!-- portal:toc-s --><details class="p-toc-s"><summary>目次</summary><a href="#%E7%99%BA%E8%A6%8B%E3%81%AE%E7%B5%8C%E7%B7%AF">発見の経緯</a><a href="#%E3%80%8C%E6%84%8F%E8%AD%98%E3%81%99%E3%82%8B%E3%81%AA%E3%80%8D%E3%81%AF%E9%80%86%E5%8A%B9%E6%9E%9C">「意識するな」は逆効果</a><a href="#%E8%A7%A3%E6%B1%BA%3A-%E3%82%B9%E3%82%B3%E3%83%BC%E3%83%97%E3%82%92%E7%B5%9E%E3%81%A3%E3%81%9F%E3%83%AF%E3%83%BC%E3%82%AB%E3%83%BC%E3%82%92%E5%88%86%E3%81%91%E3%82%8B">解決: スコープを絞ったワーカーを分ける</a><a href="#%E3%82%AA%E3%83%95%E3%82%A3%E3%82%B5%E3%83%BC%E3%81%8C%E8%87%AA%E3%82%89%E5%AE%9F%E6%BC%94%E3%81%97%E3%81%A6%E3%81%8F%E3%82%8C%E3%81%9F">オフィサーが自ら実演してくれた</a><a href="#%E3%81%AA%E3%81%9Cai%E3%81%AF%E3%80%8C%E7%84%A6%E3%82%8B%E3%80%8D%E3%81%AE%E3%81%8B">なぜAIは「焦る」のか</a><a href="#%E4%BA%BA%E9%96%93%E3%81%AE%E3%83%81%E3%83%BC%E3%83%A0%E3%83%9E%E3%83%8D%E3%82%B8%E3%83%A1%E3%83%B3%E3%83%88%E3%81%A8%E5%90%8C%E3%81%98%E3%81%8B%E3%82%82%E3%81%97%E3%82%8C%E3%81%AA%E3%81%84">人間のチームマネジメントと同じかもしれない</a></details><!-- /portal:toc-s -->
     <h1 id="%E7%B7%A0%E3%82%81%E5%88%87%E3%82%8A%E7%9B%B4%E5%89%8D%E3%81%AEai%E3%81%AF%E3%80%81%E7%B7%A0%E3%82%81%E5%88%87%E3%82%8A%E7%9B%B4%E5%89%8D%E3%81%AE%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%8B%E3%82%A2%E3%81%A8%E5%90%8C%E3%81%98%E5%8B%95%E3%81%8D%E3%82%92%E3%81%99%E3%82%8B" data-line="0" class="code-line">
 <a class="header-anchor-link" href="#%E7%B7%A0%E3%82%81%E5%88%87%E3%82%8A%E7%9B%B4%E5%89%8D%E3%81%AEai%E3%81%AF%E3%80%81%E7%B7%A0%E3%82%81%E5%88%87%E3%82%8A%E7%9B%B4%E5%89%8D%E3%81%AE%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%8B%E3%82%A2%E3%81%A8%E5%90%8C%E3%81%98%E5%8B%95%E3%81%8D%E3%82%92%E3%81%99%E3%82%8B" aria-hidden="true"></a> 締め切り直前のAIは、締め切り直前のエンジニアと同じ動きをする</h1>
 <p data-line="2" class="code-line">AIエージェントに「締め切り」を認識させると、品質が落ちる。<br>
@@ -69,12 +69,15 @@
 時にソルジャーは勝利のために死ぬ前提で運用されるものだった。</p>
 
     <div class="source-link">初出: <a href="https://zenn.dev/orangewk/articles/ai-deadline-pressure-officer-soldier" target="_blank" rel="noopener">Zenn</a></div>
-<div class="bottom-nav"><a href="../../">&larr; orange-wks</a></div>
   </div>
+<!-- portal:toc --><nav class="p-toc" aria-label="目次"><p>目次</p><a href="#%E7%99%BA%E8%A6%8B%E3%81%AE%E7%B5%8C%E7%B7%AF">発見の経緯</a><a href="#%E3%80%8C%E6%84%8F%E8%AD%98%E3%81%99%E3%82%8B%E3%81%AA%E3%80%8D%E3%81%AF%E9%80%86%E5%8A%B9%E6%9E%9C">「意識するな」は逆効果</a><a href="#%E8%A7%A3%E6%B1%BA%3A-%E3%82%B9%E3%82%B3%E3%83%BC%E3%83%97%E3%82%92%E7%B5%9E%E3%81%A3%E3%81%9F%E3%83%AF%E3%83%BC%E3%82%AB%E3%83%BC%E3%82%92%E5%88%86%E3%81%91%E3%82%8B">解決: スコープを絞ったワーカーを分ける</a><a href="#%E3%82%AA%E3%83%95%E3%82%A3%E3%82%B5%E3%83%BC%E3%81%8C%E8%87%AA%E3%82%89%E5%AE%9F%E6%BC%94%E3%81%97%E3%81%A6%E3%81%8F%E3%82%8C%E3%81%9F">オフィサーが自ら実演してくれた</a><a href="#%E3%81%AA%E3%81%9Cai%E3%81%AF%E3%80%8C%E7%84%A6%E3%82%8B%E3%80%8D%E3%81%AE%E3%81%8B">なぜAIは「焦る」のか</a><a href="#%E4%BA%BA%E9%96%93%E3%81%AE%E3%83%81%E3%83%BC%E3%83%A0%E3%83%9E%E3%83%8D%E3%82%B8%E3%83%A1%E3%83%B3%E3%83%88%E3%81%A8%E5%90%8C%E3%81%98%E3%81%8B%E3%82%82%E3%81%97%E3%82%8C%E3%81%AA%E3%81%84">人間のチームマネジメントと同じかもしれない</a></nav><!-- /portal:toc -->
 </main>
+<!-- portal:next -->
+<section class="wrap next"><h2 class="sec">次に読む</h2><div class="grid"><a class="card" data-topic="AI" data-featured href="../../articles/llm-mechanism-3/"><img src="../../articles/llm-mechanism-3/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>AI</b><span>2026.02</span></span><strong>AIに「お前どうやって喋ってるの？」— Part 3: モデルの違いから制御システムまで</strong><span class="ds">GPT・Claude・Geminiの違い、RLHFの比喩、オープンモデルの実態まで。</span></span></a><a class="card" data-topic="AI" data-featured href="../../articles/llm-mechanism-2/"><img src="../../articles/llm-mechanism-2/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>AI</b><span>2026.02</span></span><strong>AIに「お前どうやって喋ってるの？」— Part 2: 画像生成から意味空間まで</strong><span class="ds">画像生成のロジック、長文生成、ロングコンテキスト、RAGまで。</span></span></a><a class="card" data-topic="AI" data-featured href="../../articles/llm-mechanism/"><img src="../../articles/llm-mechanism/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>AI</b><span>2026.02</span></span><strong>AIに「お前どうやって喋ってるの？」って聞いてみた — 納得するまで問い詰めた</strong><span class="ds">ワードベクトルからRLHFまで、Geminiに根掘り葉掘り聞いた対話記録。</span></span></a></div></section><!-- /portal:next -->
 
 <footer><p>orange</p></footer>
 
 <script src="../../assets/share.js"></script>
+<script src="../../assets/portal.js"></script>
 </body>
 </html>

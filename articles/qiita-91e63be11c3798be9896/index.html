@@ -11,26 +11,26 @@
   <meta property="og:type" content="article">
   <meta name="twitter:image" content="https://orangewks.com/assets/ogp.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
   <link rel="stylesheet" href="../../assets/article.css">
 </head>
 <body>
 
-<header>
-  <h1>[PlayFab] データをクラウドセーブしたい時のAPIの選び方</h1>
-</header>
+<!-- portal:head -->
+<header class="bar on-orange"><a class="logo" href="../../"><img src="../../assets/orange.png" width="34" height="34" alt="">orange-wks</a><nav><a href="../../#list">記事</a><a href="../../archive.html">Archive</a></nav></header>
+<header class="hero plain"><div class="in"><div class="tx"><p class="meta"><span>2020.03.25</span><span class="article-tag">C#</span><span class="article-tag">Unity</span><span class="article-tag">PlayFab</span></p><h1>[PlayFab] データをクラウドセーブしたい時のAPIの選び方</h1></div></div></header>
+<!-- /portal:head -->
 
-<main>
-  <div class="nav-links"><a href="../../">&larr; orange-wks</a></div>
+<main class="cols">
   <div class="article-body">
-    <div class="article-meta"><span class="article-tag">C#</span><span class="article-tag">Unity</span><span class="article-tag">PlayFab</span><span>2020-03-25</span></div>
-    <img class="article-cover" src="../../assets/ogp.jpg" alt="[PlayFab] データをクラウドセーブしたい時のAPIの選び方">
+<!-- portal:toc-s --><details class="p-toc-s"><summary>目次</summary><a href="#s1">2系統のAPI</a><a href="#s2">2つのAPIをTier毎に比較</a><a href="#s3">どちらを選んだか</a></details><!-- /portal:toc-s -->
     <h4>前置き</h4>
 <ul>
 <li>クラウドにファイルをセーブする機能を実装するために関連するPlayFabの仕様を調べました</li>
 <li>2019/Dec時点の仕様です。調べてから時間が空いてますが書く時間が取れたので記事にしたということで。</li>
 <li>実装自体は大きくつまづく箇所もなく、リリース済みアプリ内で利用中です。</li>
 </ul>
-<h2>2系統のAPI</h2>
+<h2 id="s1">2系統のAPI</h2>
 <p>クラウドセーブを実装する場合に使うことになるPlayFab提供APIは、大きく分けると2つの系統があります。クラシックとエンティティEntityです。</p>
 <h3>クラシックAPIの特徴</h3>
 <ul>
@@ -45,7 +45,7 @@
 <li>「アプリ全体が利用している量」がサイズ制限になっていることが多い</li>
 <li>PlayFabは、同じことができる場合こちらを使うことを推奨している</li>
 </ul>
-<h2>2つのAPIをTier毎に比較</h2>
+<h2 id="s2">2つのAPIをTier毎に比較</h2>
 <table>
 <thead>
 <tr>
@@ -99,17 +99,20 @@
 </tr>
 </tbody>
 </table>
-<h2>どちらを選んだか</h2>
+<h2 id="s3">どちらを選んだか</h2>
 <ul>
 <li>自分は、Essential Tierで利用中で、ユーザー数がどこまで増えるのか予測が難しかったので、10000byteと極小容量ですがユーザー数が増えても同容量使えるクラシックAPIを選びました。実際にどんなコードを組んでいるのかも時間がある時に記事にします。</li>
 </ul>
     <div class="source-link">初出: <a href="https://qiita.com/orangewk/items/91e63be11c3798be9896" target="_blank" rel="noopener">Qiita</a></div>
-<div class="bottom-nav"><a href="../../">&larr; orange-wks</a></div>
   </div>
+<!-- portal:toc --><nav class="p-toc" aria-label="目次"><p>目次</p><a href="#s1">2系統のAPI</a><a href="#s2">2つのAPIをTier毎に比較</a><a href="#s3">どちらを選んだか</a></nav><!-- /portal:toc -->
 </main>
+<!-- portal:next -->
+<section class="wrap next"><h2 class="sec">次に読む</h2><div class="grid"><a class="card moji" href="../../articles/qiita-ca7eb844ce7e0e6f458e/"><span class="tx"><span class="meta"><span>2020.02.17</span></span><strong>App Store Connectで、提出準備中のAPPのバージョン番号を変更する方法</strong><span class="ds">- 調べないとわからなかったので記録しておく  1. AppStoreConnectにログイン 2. iOS App x.x.x 提出準備中の画面を下にスクロー...</span></span></a><a class="card moji" href="../../articles/qiita-c84f5234b316de59d7d2/"><span class="tx"><span class="meta"><span>2019.04.23</span></span><strong>[Unity] 正確な時間間隔で効果音を出す</strong><span class="ds">メトロノームがほしい、そんな夜もあります。 - そうして心を落ち着けたいのです。   Unityで、たとえばメトロノームのように、正確な時間間隔で効果音を鳴らし...</span></span></a><a class="card moji" href="../../articles/qiita-7f3a96c1d86f6b4e65f5/"><span class="tx"><span class="meta"><span>2018.05.25</span></span><strong>[Unity] uGUIでStretch設定の Recttransformのサイズを変更する</strong><span class="ds">Stretch設定ではないRecttransformのサイズ変更はマニュアルに書いてあります RectTransform.sizeDelta(https://d...</span></span></a></div></section><!-- /portal:next -->
 
 <footer><p>orange</p></footer>
 
 <script src="../../assets/share.js"></script>
+<script src="../../assets/portal.js"></script>
 </body>
 </html>

@@ -4,9 +4,11 @@
     "哲学",
     "notation"
   ],
+  "topic": "考えごと",
   "section": "recent",
   "title": "The Self as an Access Control Matrix",
   "description": "Projection, compression, category objectivity, instinct, boundary, memory, and self-editing summarized as a short notation sheet.",
   "cover": "cover.png",
+  "hero": false,
   "date": "2026-05-31"
 }

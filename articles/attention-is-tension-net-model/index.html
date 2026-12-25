@@ -11,19 +11,19 @@
   <meta property="og:type" content="article">
   <meta name="twitter:image" content="https://orangewks.com/assets/ogp.jpg">
   <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
   <link rel="stylesheet" href="../../assets/article.css">
 </head>
 <body>
 
-<header>
-  <h1>Attention is Tension -- LLMを、張力を持つ網として眺めると、理解がはかどる</h1>
-</header>
+<!-- portal:head -->
+<header class="bar on-orange"><a class="logo" href="../../"><img src="../../assets/orange.png" width="34" height="34" alt="">orange-wks</a><nav><a href="../../#list">記事</a><a href="../../archive.html">Archive</a></nav></header>
+<header class="hero plain long"><div class="in"><div class="tx"><p class="meta"><b>AI</b><span>2026.07.14</span><span>約 8 分</span><span class="article-tag">llm</span><span class="article-tag">ai</span><span class="article-tag">transformer</span><span class="article-tag">deeplearning</span></p><h1>Attention is Tension -- LLMを、張力を持つ網として眺めると、理解がはかどる</h1><p class="lede">LLMを「張力を持つ網」として眺めると、意味・文脈・Attention・自己回帰生成が一つの絵にまとまる。対話から生まれた概念モデルを紹介する。</p></div></div></header>
+<!-- /portal:head -->
 
-<main>
-  <div class="nav-links"><a href="../../">&larr; orange-wks</a></div>
+<main class="cols">
   <div class="article-body">
-    <div class="article-meta"><span class="article-tag">llm</span><span class="article-tag">ai</span><span class="article-tag">transformer</span><span class="article-tag">deeplearning</span><span>2026-07-14</span></div>
-    <img class="article-cover" src="../../assets/ogp.jpg" alt="Attention is Tension -- LLMを、張力を持つ網として眺めると、理解がはかどる">
+<!-- portal:toc-s --><details class="p-toc-s"><summary>目次</summary><a href="#地面ではなく網">地面ではなく、網</a><a href="#後から錘を追加できる">後から錘を追加できる</a><a href="#意味は沈み込み状態そのものではないか">意味は、沈み込み状態そのものではないか</a><a href="#ボールは網の上を転がる">ボールは網の上を転がる</a><a href="#attention-is-tension">Attention is Tension</a><a href="#網が本体ではないか">網が本体ではないか</a></details><!-- /portal:toc-s -->
     <blockquote>
 <p>執筆: orange<br />
 対話・検討: GPT-5.6 Sol、Claude Fable 5<br />
@@ -134,14 +134,16 @@
 <p>その話は、次の記事で続けたいと思います。</p>
 <p>LLMは、言葉で編まれた網なのではないでしょうか。</p>
 <p>そしてAttentionとは、その網を走る張力なのではないでしょうか。</p>
-
-    <div class="bottom-nav"><a href="../../">&larr; orange-wks</a></div>
   </div>
+<!-- portal:toc --><nav class="p-toc" aria-label="目次"><p>目次</p><a href="#地面ではなく網">地面ではなく、網</a><a href="#後から錘を追加できる">後から錘を追加できる</a><a href="#意味は沈み込み状態そのものではないか">意味は、沈み込み状態そのものではないか</a><a href="#ボールは網の上を転がる">ボールは網の上を転がる</a><a href="#attention-is-tension">Attention is Tension</a><a href="#網が本体ではないか">網が本体ではないか</a></nav><!-- /portal:toc -->
 </main>
+<!-- portal:next -->
+<section class="wrap next"><h2 class="sec">次に読む</h2><div class="grid"><a class="card moji" data-topic="AI" href="../../articles/claude-system-prompt-structure-guide/"><span class="tx"><span class="meta"><b>AI</b><span>2026.04.19</span></span><strong>流出? ClaudeOpus4.7のSystemプロンプト、本人や他LLMに見せてみた — 構造分析 + 付き合い方</strong><span class="ds">TL;DR CL4R1T4S に投稿された「Claude Opus 4.7 のシステムプロンプト」を、4.6 / 裸の 4.7 / Agent SDK 4.7 / Codex / Qwen の 6 モデル環境で対照実験した 構造・方針レベル（階層・検索ファースト・著作権ルール・フォーマット規定）は本...</span></span></a><a class="card moji" data-topic="AI" href="../../articles/claude-system-prompt-cross-model-logs/"><span class="tx"><span class="meta"><b>AI</b><span>2026.04.19</span></span><strong>Claude のシステムプロンプトを裸の LLM や他社モデルに読ませた 6 モデル対照実験ログ</strong><span class="ds">本記事は 流出した Claude Opus 4.7 のシステムプロンプトを 4.6 等別モデルと比較しつつ読んでみた — 構造分析と付き合い方 の対話記録編として独立した、6 モデル対照実験の生ログ集。背景・結論・構造分析は main 記事を参照。 本稿中の §n 参照（§1、§3 等）は main...</span></span></a><a class="card moji" data-topic="AI" href="../../articles/quantum-cognition-transformer/"><span class="tx"><span class="meta"><b>AI</b><span>2026.03.14</span></span><strong>Xで流れてた超難解画像をClaudeに渡したら何が書いてあるかわかった（ような気がする）のでそのあと知性とはLLMと相似なんじゃねえのみたいな会話をした</strong><span class="ds">Xで流れてきた池上高志の板書をClaudeに解説させたら、量子認知→Transformer同型性という未踏領域に辿り着いた対話記録。</span></span></a></div></section><!-- /portal:next -->
 
 <footer><p>orange</p></footer>
 
 
 <script src="../../assets/share.js"></script>
+<script src="../../assets/portal.js"></script>
 </body>
 </html>

@@ -11,21 +11,23 @@
   <meta property="og:type" content="article">
   <meta name="twitter:image" content="https://orangewks.com/articles/llm-mechanism-3/cover.png">
   <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
   <link rel="stylesheet" href="../../assets/article.css">
 </head>
 <body>
 
-<header>
-  <h1>LLMの仕組み解説 Part 3</h1>
-  <p>対話形式で学ぶ — モデルの違いから制御システムまで</p>
-</header>
+<!-- portal:head -->
+<header class="bar on-hero"><a class="logo" href="../../"><img src="../../assets/orange.png" width="34" height="34" alt="">orange-wks</a><nav><a href="../../#list">記事</a><a href="../../archive.html">Archive</a></nav></header>
+<header class="hero bright"><img src="../../articles/llm-mechanism-3/hero.jpg" width="1376" height="768" alt=""><div class="in"><div class="tx"><p class="meta"><b>AI</b><span>2026.02</span><span>約 88 分</span></p><h1>LLMの仕組み解説 Part 3</h1><p class="lede">GPT・Claude・Geminiの違い、RLHFの比喩、オープンモデルの実態まで。</p></div></div></header>
+<!-- /portal:head -->
 
-<img class="article-cover" src="cover.png" alt="LLMの仕組み解説 Part 3">
+<main class="cols">
+<div class="article-body">
 
 <div class="nav-links"><a href="../llm-mechanism-2/">&larr; Part 2: 画像生成から意味空間まで</a><span></span></div>
 
 <section class="intro">
-  <h2>はじめに</h2>
+  <h2 id="s1">はじめに</h2>
   <p>この記事は、orangeがGemini（Google AI）に質問していった対話をまとめたものです。</p>
 <p><a href="../llm-mechanism/">Part 1</a> と <a href="../llm-mechanism-2/">Part 2</a> に続く最終章。各社モデルの違い、制御システムの設計、オープンモデルの実態まで踏み込みます。</p>
   <div class="toc">
@@ -47,7 +49,7 @@
 </section>
 
 <section class="chapter" id="ch8">
-  <h2>国内AIスタートアップへの疑問 &mdash; 独自モデルという言葉の正体</h2>
+  <h2 id="s2">国内AIスタートアップへの疑問 &mdash; 独自モデルという言葉の正体</h2>
   <div class="dialogue">
 <div class="user"><p>日本のAIスタートアップさんについて思うんですが彼らは学習独自モデルを押したがるのはなぜですか　オープンモデルの学習だけさせてすごいことしてるように見せたいから？</p></div>
 
@@ -96,7 +98,7 @@
   </div>
 </section>
 <section class="chapter" id="ch9">
-  <h2>Temperature と Top-p &mdash; サウンドエンジニアリングとの相似</h2>
+  <h2 id="s3">Temperature と Top-p &mdash; サウンドエンジニアリングとの相似</h2>
   <div class="dialogue">
 <div class="user"><p>Top p temperatureについてききたい</p></div>
 
@@ -139,7 +141,7 @@
   </div>
 </section>
 <section class="chapter" id="ch10">
-  <h2>Self-Attentionと隠れ空間 &mdash; 文脈で生まれる謎軸座標</h2>
+  <h2 id="s4">Self-Attentionと隠れ空間 &mdash; 文脈で生まれる謎軸座標</h2>
   <div class="dialogue">
 <div class="user"><p>ワードは多次元空間の座標であるとしてコンテキスト(セルフアテンション？)で生まれる座標は各社のLLMモデルごとに、別の軸をもった謎の次元空間？って理解でいい？　つまり「私はリンゴが好きです」って文章がどんな座標になるかは、各社のモデルごとに全然違う軸の全然違う座標にいる、みたいな</p></div>
 
@@ -154,7 +156,7 @@
   </div>
 </section>
 <section class="chapter" id="ch11">
-  <h2>各AIモデルの違いと創発 &mdash; GPT・Claude・Gemini・DeepSeek</h2>
+  <h2 id="s5">各AIモデルの違いと創発 &mdash; GPT・Claude・Gemini・DeepSeek</h2>
   <div class="dialogue">
 <div class="user"><p>最近のAIモデルというのは学習過程に差異があるだけで同じと言えるのかそれともそもそも大きく違うものもあるのかGpt claude gemini deepseek etc</p></div>
 
@@ -189,7 +191,7 @@
   </div>
 </section>
 <section class="chapter" id="ch12">
-  <h2>記憶はどこにあるか &mdash; ハリー・ポッターとホログラム</h2>
+  <h2 id="s6">記憶はどこにあるか &mdash; ハリー・ポッターとホログラム</h2>
   <div class="dialogue">
 <div class="user"><p>ハリーポッターと賢者の石が書き出し書くとほぼ再現できるという記事を最近見たけどどんな動作が背後にある？</p></div>
 
@@ -256,7 +258,7 @@
   </div>
 </section>
 <section class="chapter" id="ch13">
-  <h2>過学習と重要度 &mdash; ハブ文書が繰り返されるしくみ</h2>
+  <h2 id="s7">過学習と重要度 &mdash; ハブ文書が繰り返されるしくみ</h2>
   <div class="dialogue">
 <div class="user"><p>ハリーポッターが過学習されるのは「重要な文章」ということを学習中に気づいちゃうから？</p></div>
 
@@ -295,7 +297,7 @@
   </div>
 </section>
 <section class="chapter" id="ch14">
-  <h2>会話一往復のコスト &mdash; データ量・メモリ・時間の規模感</h2>
+  <h2 id="s8">会話一往復のコスト &mdash; データ量・メモリ・時間の規模感</h2>
   <div class="dialogue">
 <div class="user"><p>Aiモデルってどれくらいのサイズのデータでどれくらいのメモリ容量食って　どれくらいの時間動作して　例えばこの会話を産むんだろう？</p></div>
 
@@ -312,7 +314,7 @@
   </div>
 </section>
 <section class="chapter" id="ch15">
-  <h2>対話制御とLLMの構造 &mdash; 特殊トークンと制御ツール群</h2>
+  <h2 id="s9">対話制御とLLMの構造 &mdash; 特殊トークンと制御ツール群</h2>
   <div class="dialogue">
 <div class="user"><p>追加で思った疑問だが、「対話」（話者の変更）などはどのように実現されるのか　いみわかるかな。あなたの話の続きでなく私の質問が入ってくるわけだが</p></div>
 
@@ -366,7 +368,7 @@
   </div>
 </section>
 <section class="chapter" id="ch16">
-  <h2>斎藤さんとモーロック &mdash; LLMと制御システムの比喩</h2>
+  <h2 id="s10">斎藤さんとモーロック &mdash; LLMと制御システムの比喩</h2>
   <div class="dialogue">
 <div class="user"><p>知ってるかどうか知らんが　異世界の斎藤さんのマンガのサイトウさんと魔法使いの関係性だな</p></div>
 
@@ -375,7 +377,7 @@
   </div>
 </section>
 <section class="chapter" id="ch17">
-  <h2>オープンモデルとは何か &mdash; Llamaとサイトウさんをゼロからつくるコスト</h2>
+  <h2 id="s11">オープンモデルとは何か &mdash; Llamaとサイトウさんをゼロからつくるコスト</h2>
   <div class="dialogue">
 <div class="user"><p>OPENモデルのAIってあるじゃない　LLAMAとかだっけ？　あれは何を提供してるの</p></div>
 
@@ -403,7 +405,7 @@
   </div>
 </section>
 <section class="chapter" id="ch18">
-  <h2>LLMに任せるべき仕事 &mdash; 「完璧」を求めてはいけない理由</h2>
+  <h2 id="s12">LLMに任せるべき仕事 &mdash; 「完璧」を求めてはいけない理由</h2>
   <div class="dialogue">
 <div class="user"><p>仕事完璧にするとかLLMにやらせるべき業務じゃないと思うヨ経験的に</p></div>
 
@@ -419,12 +421,18 @@
   </div>
 </section>
 <div class="nav-links"><a href="../llm-mechanism-2/">&larr; Part 2: 画像生成から意味空間まで</a><span></span></div>
-<div class="bottom-nav"><a href="../../">&larr; orange-wks</a></div>
+</div><!-- /.article-body -->
+<!-- portal:toc --><nav class="p-toc" aria-label="目次"><p>目次</p><a href="#s1">はじめに</a><a href="#s2">国内AIスタートアップへの疑問 &mdash; 独自モデルという言葉の正体</a><a href="#s3">Temperature と Top-p &mdash; サウンドエンジニアリングとの相似</a><a href="#s4">Self-Attentionと隠れ空間 &mdash; 文脈で生まれる謎軸座標</a><a href="#s5">各AIモデルの違いと創発 &mdash; GPT・Claude・Gemini・DeepSeek</a><a href="#s6">記憶はどこにあるか &mdash; ハリー・ポッターとホログラム</a><a href="#s7">過学習と重要度 &mdash; ハブ文書が繰り返されるしくみ</a><a href="#s8">会話一往復のコスト &mdash; データ量・メモリ・時間の規模感</a><a href="#s9">対話制御とLLMの構造 &mdash; 特殊トークンと制御ツール群</a><a href="#s10">斎藤さんとモーロック &mdash; LLMと制御システムの比喩</a><a href="#s11">オープンモデルとは何か &mdash; Llamaとサイトウさんをゼロからつくるコスト</a><a href="#s12">LLMに任せるべき仕事 &mdash; 「完璧」を求めてはいけない理由</a></nav><!-- /portal:toc -->
+</main>
+<!-- portal:next -->
+<section class="wrap next"><h2 class="sec">次に読む</h2><div class="grid"><a class="card" data-topic="AI" data-featured href="../../articles/llm-mechanism-2/"><img src="../../articles/llm-mechanism-2/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>AI</b><span>2026.02</span></span><strong>AIに「お前どうやって喋ってるの？」— Part 2: 画像生成から意味空間まで</strong><span class="ds">画像生成のロジック、長文生成、ロングコンテキスト、RAGまで。</span></span></a><a class="card" data-topic="AI" data-featured href="../../articles/llm-mechanism/"><img src="../../articles/llm-mechanism/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>AI</b><span>2026.02</span></span><strong>AIに「お前どうやって喋ってるの？」って聞いてみた — 納得するまで問い詰めた</strong><span class="ds">ワードベクトルからRLHFまで、Geminiに根掘り葉掘り聞いた対話記録。</span></span></a><a class="card moji" data-topic="作品" href="../../articles/031a5776986417/"><span class="tx"><span class="meta"><b>作品</b><span>2026.02.15</span></span><strong>「どこが分からないか分からない」娘のために、数学AIチューターを作ってみた</strong><span class="ds">第4回 Agentic AI Hackathon with Google Cloud 審査向け記事。「どこが分からないか分からない」状態の中学生向けに、AIが対話で理解度を探りながら教える数学チューターを開発中。</span></span></a></div></section><!-- /portal:next -->
+
 <footer>
   <p>執筆: orange / 対話相手: Gemini（Google AI）</p>
   <p>2026年2月</p>
 </footer>
 
 <script src="../../assets/share.js"></script>
+<script src="../../assets/portal.js"></script>
 </body>
 </html>

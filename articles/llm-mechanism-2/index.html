@@ -11,21 +11,23 @@
   <meta property="og:type" content="article">
   <meta name="twitter:image" content="https://orangewks.com/articles/llm-mechanism-2/cover.png">
   <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
   <link rel="stylesheet" href="../../assets/article.css">
 </head>
 <body>
 
-<header>
-  <h1>LLMの仕組み解説 Part 2</h1>
-  <p>対話形式で学ぶ — 画像生成から意味空間まで</p>
-</header>
+<!-- portal:head -->
+<header class="bar on-hero"><a class="logo" href="../../"><img src="../../assets/orange.png" width="34" height="34" alt="">orange-wks</a><nav><a href="../../#list">記事</a><a href="../../archive.html">Archive</a></nav></header>
+<header class="hero bright"><img src="../../articles/llm-mechanism-2/hero.jpg" width="1376" height="768" alt=""><div class="in"><div class="tx"><p class="meta"><b>AI</b><span>2026.02</span><span>約 43 分</span></p><h1>LLMの仕組み解説 Part 2</h1><p class="lede">画像生成のロジック、長文生成、ロングコンテキスト、RAGまで。</p></div></div></header>
+<!-- /portal:head -->
 
-<img class="article-cover" src="cover.png" alt="LLMの仕組み解説 Part 2">
+<main class="cols">
+<div class="article-body">
 
 <div class="nav-links"><a href="../llm-mechanism/">&larr; Part 1: ワードベクトルから事前学習まで</a><a href="../llm-mechanism-3/">Part 3: モデルの違いから制御システムまで &rarr;</a></div>
 
 <section class="intro">
-  <h2>はじめに</h2>
+  <h2 id="s1">はじめに</h2>
   <p>この記事は、orangeがGemini（Google AI）に質問していった対話をまとめたものです。</p>
 <p><a href="../llm-mechanism/">Part 1</a> でLLMの基本（ワードベクトル、Transformer、サブワード分割）を把握したうえで、画像生成のロジック、長文生成、コンテキスト管理、意味空間の実体まで駆け抜けます。</p>
   <div class="toc">
@@ -43,7 +45,7 @@
 </section>
 
 <section class="chapter" id="ch1">
-  <h2>画像生成のロジック &mdash; 言葉から画像が生まれるしくみ</h2>
+  <h2 id="s2">画像生成のロジック &mdash; 言葉から画像が生まれるしくみ</h2>
   <div class="dialogue">
 <div class="user"><p>Llm とワードベクトルの話は概念として把握できているつもりなのだがLLMが画像を生成できるのはどういうロジックなのか</p></div>
 
@@ -63,7 +65,7 @@
   </div>
 </section>
 <section class="chapter" id="ch2">
-  <h2>長文生成とAttention &mdash; ワードベクトルから文脈理解へ</h2>
+  <h2 id="s3">長文生成とAttention &mdash; ワードベクトルから文脈理解へ</h2>
   <div class="dialogue">
 <div class="user"><p>そこに至る前に　ワードベクトルからなぜ長文生成可能になるのかを教えて欲しい</p></div>
 
@@ -101,7 +103,7 @@
   </div>
 </section>
 <section class="chapter" id="ch3">
-  <h2>理解の深まり &mdash; 参考記事と次のトピックへ</h2>
+  <h2 id="s4">理解の深まり &mdash; 参考記事と次のトピックへ</h2>
   <div class="dialogue">
 <div class="user"><p>ここで話している話は実にわかりやすいが同水準のweb記事はあるか</p></div>
 
@@ -131,7 +133,7 @@
   </div>
 </section>
 <section class="chapter" id="ch4">
-  <h2>中間生成物と計算コスト &mdash; 膨大な反復処理の実態</h2>
+  <h2 id="s5">中間生成物と計算コスト &mdash; 膨大な反復処理の実態</h2>
   <div class="dialogue">
 <div class="user"><p>そうすると文章にせよ画像にせよ膨大な回数の中間生成物を作って生成してる？</p></div>
 
@@ -160,7 +162,7 @@
   </div>
 </section>
 <section class="chapter" id="ch5">
-  <h2>ロングコンテキストとRAG &mdash; 記憶の「机」と「図書館」</h2>
+  <h2 id="s6">ロングコンテキストとRAG &mdash; 記憶の「机」と「図書館」</h2>
   <div class="dialogue">
 <div class="user"><p>その記事読んだことあるな意味はあまりわかってないがchat gpt はロングコンテキストだって</p></div>
 
@@ -188,7 +190,7 @@
   </div>
 </section>
 <section class="chapter" id="ch6">
-  <h2>言語の違いとTransformer &mdash; 日本語と英語は同じように処理される？</h2>
+  <h2 id="s7">言語の違いとTransformer &mdash; 日本語と英語は同じように処理される？</h2>
   <div class="dialogue">
 <div class="user"><p>別の興味として言語の違いがあっても同じように処理しているように見えるが　例えば日本語は語順だいぶ違うがトランスフォーマーを通せば英語とほぼ同じコンテキストが一旦出来上がるのかな</p></div>
 
@@ -205,7 +207,7 @@
   </div>
 </section>
 <section class="chapter" id="ch7">
-  <h2>意味空間の実体 &mdash; 次元軸はAIが自律的に獲得する</h2>
+  <h2 id="s8">意味空間の実体 &mdash; 次元軸はAIが自律的に獲得する</h2>
   <div class="dialogue">
 <div class="user"><p>意味空間はどんな形式でコンピュータの中に作られてるの？</p></div>
 
@@ -247,12 +249,18 @@
   </div>
 </section>
 <div class="nav-links"><a href="../llm-mechanism/">&larr; Part 1: ワードベクトルから事前学習まで</a><a href="../llm-mechanism-3/">Part 3: モデルの違いから制御システムまで &rarr;</a></div>
-<div class="bottom-nav"><a href="../../">&larr; orange-wks</a></div>
+</div><!-- /.article-body -->
+<!-- portal:toc --><nav class="p-toc" aria-label="目次"><p>目次</p><a href="#s1">はじめに</a><a href="#s2">画像生成のロジック &mdash; 言葉から画像が生まれるしくみ</a><a href="#s3">長文生成とAttention &mdash; ワードベクトルから文脈理解へ</a><a href="#s4">理解の深まり &mdash; 参考記事と次のトピックへ</a><a href="#s5">中間生成物と計算コスト &mdash; 膨大な反復処理の実態</a><a href="#s6">ロングコンテキストとRAG &mdash; 記憶の「机」と「図書館」</a><a href="#s7">言語の違いとTransformer &mdash; 日本語と英語は同じように処理される？</a><a href="#s8">意味空間の実体 &mdash; 次元軸はAIが自律的に獲得する</a></nav><!-- /portal:toc -->
+</main>
+<!-- portal:next -->
+<section class="wrap next"><h2 class="sec">次に読む</h2><div class="grid"><a class="card" data-topic="AI" data-featured href="../../articles/llm-mechanism/"><img src="../../articles/llm-mechanism/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>AI</b><span>2026.02</span></span><strong>AIに「お前どうやって喋ってるの？」って聞いてみた — 納得するまで問い詰めた</strong><span class="ds">ワードベクトルからRLHFまで、Geminiに根掘り葉掘り聞いた対話記録。</span></span></a><a class="card" data-topic="AI" data-featured href="../../articles/llm-mechanism-3/"><img src="../../articles/llm-mechanism-3/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>AI</b><span>2026.02</span></span><strong>AIに「お前どうやって喋ってるの？」— Part 3: モデルの違いから制御システムまで</strong><span class="ds">GPT・Claude・Geminiの違い、RLHFの比喩、オープンモデルの実態まで。</span></span></a><a class="card moji" data-topic="作品" href="../../articles/031a5776986417/"><span class="tx"><span class="meta"><b>作品</b><span>2026.02.15</span></span><strong>「どこが分からないか分からない」娘のために、数学AIチューターを作ってみた</strong><span class="ds">第4回 Agentic AI Hackathon with Google Cloud 審査向け記事。「どこが分からないか分からない」状態の中学生向けに、AIが対話で理解度を探りながら教える数学チューターを開発中。</span></span></a></div></section><!-- /portal:next -->
+
 <footer>
   <p>執筆: orange / 対話相手: Gemini（Google AI）</p>
   <p>2026年2月</p>
 </footer>
 
 <script src="../../assets/share.js"></script>
+<script src="../../assets/portal.js"></script>
 </body>
 </html>

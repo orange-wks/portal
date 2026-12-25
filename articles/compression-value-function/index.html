@@ -11,6 +11,7 @@
   <meta property="og:type" content="article">
   <meta name="twitter:image" content="https://orangewks.com/articles/compression-value-function/cover.png">
   <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
   <link rel="stylesheet" href="../../assets/article.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -28,16 +29,15 @@
 </head>
 <body>
 
-<header>
-  <h1>圧縮アルゴリズムの中の価値関数</h1>
-</header>
+<!-- portal:head -->
+<header class="bar on-orange"><a class="logo" href="../../"><img src="../../assets/orange.png" width="34" height="34" alt="">orange-wks</a><nav><a href="../../#list">記事</a><a href="../../archive.html">Archive</a></nav></header>
+<header class="hero plain"><div class="in"><div class="tx"><p class="meta"><b>考えごと</b><span>2026.06.17</span><span>約 12 分</span><span class="article-tag">AI</span><span class="article-tag">データ</span><span class="article-tag">哲学</span></p><h1>圧縮アルゴリズムの中の価値関数</h1><p class="lede">gzip や JPEG や LLM の圧縮には、何を重く見て何を軽く見るかという V が埋め込まれている。</p></div></div></header>
+<!-- /portal:head -->
 
-<main>
-  <div class="nav-links"><a href="../../">&larr; orange-wks</a></div>
+<main class="cols">
   <div class="article-body">
-    <div class="article-meta"><span class="article-tag">AI</span><span class="article-tag">データ</span><span class="article-tag">哲学</span><span>2026-06-17</span></div>
-    <img class="article-cover" src="cover.png" alt="圧縮アルゴリズムの中の価値関数">
-<h2>0. 前稿からの進展</h2>
+<!-- portal:toc-s --><details class="p-toc-s"><summary>目次</summary><a href="#s1">0. 前稿からの進展</a><a href="#s2">1. V は「価値観」ではなく「差異の扱い方」である</a><a href="#s3">2. gzip の V</a><a href="#s4">3. 「犬が走った」と「ワンちゃんが駆けた」</a><a href="#s5">4. 客観的に実行できることと、価値中立であることは違う</a><a href="#s6">5. 圧縮は予測である</a><a href="#s7">6. 圧縮器の世界</a><a href="#s8">7. 意味とは、主体にとって保存すべき差異である</a><a href="#s9">8. 客観とは V の不在ではなく、V の共有である</a><a href="#s10">9. 最も危険なのは、V が隠れることである</a><a href="#s11">10. LLM の V</a><a href="#s12">11. 記憶層の設計問題</a><a href="#s13">12. 圧縮器にも主観はあるのか</a><a href="#s14">13. まとめ</a></details><!-- /portal:toc-s -->
+<h2 id="s1">0. 前稿からの進展</h2>
 <p>前稿「主観的意味圧縮仮説」では、次のように書いた。</p>
 <pre><code>
 Compress(Data)
@@ -58,7 +58,7 @@ Compress(Data, V)
 <p>圧縮アルゴリズムの中には、すでに <code>V</code> が埋まっている。</p>
 <p>ただし、ここでいう <code>V</code> は、単純に「何を捨てるか」だけではない。</p>
 <p>より正確には、<code>V</code> とは、世界から取り出された差異をどう重みづけし、どう並べるかの基準である。</p>
-<h2>1. V は「価値観」ではなく「差異の扱い方」である</h2>
+<h2 id="s2">1. V は「価値観」ではなく「差異の扱い方」である</h2>
 <p><code>V</code> という語を使うと、人間的な価値観を想像しやすい。</p>
 <p>好き嫌い。 美意識。 目的。 欲望。 信念。</p>
 <p>もちろん、人間の記憶や判断における <code>V</code> には、それらが含まれる。</p>
@@ -80,7 +80,7 @@ V = どの差異を短く表せるものとして扱い、どの差異を長く�
 <p>可逆圧縮では、差異そのものは潰さない。 しかし、どの規則性を短く表し、どの差異に長い表現を払わせるかという形で <code>V</code> が現れる。</p>
 <p>つまり圧縮とは、単にデータを小さくすることではない。</p>
 <p>圧縮とは、差異の重みづけを、符号長や保存形式に変換することである。</p>
-<h2>2. gzip の V</h2>
+<h2 id="s3">2. gzip の V</h2>
 <p>たとえば gzip を考える。</p>
 <p>gzip は人間の意味を理解しない。 文法も理解しない。 情緒も理解しない。 美も理解しない。</p>
 <p>そして重要なことに、gzip は可逆圧縮である。</p>
@@ -108,7 +108,7 @@ V_gzip:
 <p>gzip は、すべての差異を同じ重さで扱っていない。</p>
 <p>同じ byte 列の反復は重い。 意味の近さは軽い。 近い過去は重い。 遠い過去は軽い。</p>
 <p>この差異の重みづけが、gzip の中に埋め込まれた <code>V</code> である。</p>
-<h2>3. 「犬が走った」と「ワンちゃんが駆けた」</h2>
+<h2 id="s4">3. 「犬が走った」と「ワンちゃんが駆けた」</h2>
 <p>人間にとって、次の二つはかなり近い。</p>
 <pre><code>
 犬が走った
@@ -128,7 +128,7 @@ V_gzip:
 <p>gzip は「意味の近さ」ではなく、「byte 列としての反復」を重く見る。</p>
 <p>つまり gzip は、世界を意味ではなく表層一致として見る。</p>
 <p>ここに、すでに <code>V</code> がある。</p>
-<h2>4. 客観的に実行できることと、価値中立であることは違う</h2>
+<h2 id="s5">4. 客観的に実行できることと、価値中立であることは違う</h2>
 <p>gzip は誰が実行しても同じ結果を返す。 その意味では客観的である。</p>
 <p>だが、それは <code>V</code> が存在しないという意味ではない。</p>
 <p>そうではなく、</p>
@@ -148,7 +148,7 @@ V がアルゴリズム内部に固定されている
 <p>物差しは客観的だが、無前提ではない。 測定対象を長さへ射影するという <code>V</code> を持っている。</p>
 <p>gzip も同じである。</p>
 <p>gzip は客観的に実行できる。 だが、世界を byte 列反復として見るという <code>V</code> を持っている。</p>
-<h2>5. 圧縮は予測である</h2>
+<h2 id="s6">5. 圧縮は予測である</h2>
 <p>圧縮と予測は深くつながっている。</p>
 <p>高い確率を割り当てられるものは、短く符号化できる。 低い確率を割り当てられるものは、長く符号化される。</p>
 <p>つまり圧縮器は、明示的であれ暗黙的であれ、「何が来そうか」というモデルを持っている。</p>
@@ -159,7 +159,7 @@ V がアルゴリズム内部に固定されている
 <p>この事実は、むしろ重要である。</p>
 <p>意味を持たない圧縮器でさえ、暗黙の予測モデルを持つ。</p>
 <p>ならば、圧縮器ごとに「世界の見え方」があると言ってよい。</p>
-<h2>6. 圧縮器の世界</h2>
+<h2 id="s7">6. 圧縮器の世界</h2>
 <p>圧縮器とは、世界の座標系である。</p>
 <p>gzip の世界は、byte 列と反復でできている。 JPEG の世界は、画像の周波数成分と人間の視覚特性でできている。 MP3 の世界は、音の成分と人間の聴覚特性でできている。 LLM の世界は、訓練分布、文脈、トークン、確率的連接でできている。 人間の世界は、身体、記憶、欲望、危険、美、他者関係でできている。</p>
 <p>それぞれの圧縮器は、異なるものを「近い」とみなす。</p>
@@ -167,7 +167,7 @@ V がアルゴリズム内部に固定されている
 <p>圧縮器の違いとは、差異の重みづけの違いである。</p>
 <p>何を近いとみなすか。 何を遠いとみなすか。 何を短く表せるものとみなすか。 何を捨ててもよいものとみなすか。</p>
 <p>その違いが、圧縮器ごとの世界の違いである。</p>
-<h2>7. 意味とは、主体にとって保存すべき差異である</h2>
+<h2 id="s8">7. 意味とは、主体にとって保存すべき差異である</h2>
 <p>前稿では、意味を次のように置いた。</p>
 <pre><code>
 Meaning(x) = Value(x | Subject)
@@ -209,7 +209,7 @@ Level 5: 社会的・客観的意味圧縮
 <p>人間の記憶は Level 4 である。</p>
 <p>科学的客観性は Level 5 である。</p>
 <p>これらは断絶していない。 すべて「差異をどう重みづけし、どう並べるか」の異なる実装である。</p>
-<h2>8. 客観とは V の不在ではなく、V の共有である</h2>
+<h2 id="s9">8. 客観とは V の不在ではなく、V の共有である</h2>
 <p>ここから、客観についても定義を少し更新できる。</p>
 <p>前稿では、客観とは「複数主体の安定した重なり」である、と書いた。</p>
 <p>これは今でも正しい。</p>
@@ -230,7 +230,7 @@ Objective = Stabilized V
 Objective = Shared Compression Criterion
 </code></pre>
 <p>である。</p>
-<h2>9. 最も危険なのは、V が隠れることである</h2>
+<h2 id="s10">9. 最も危険なのは、V が隠れることである</h2>
 <p>ここで重要なのは、V があること自体は問題ではない、という点である。</p>
 <p>圧縮には必ず V が必要である。 観測にも必ず V が必要である。 記憶にも必ず V が必要である。 要約にも必ず V が必要である。</p>
 <p>問題は、V が存在することではない。</p>
@@ -255,7 +255,7 @@ Judgment = Evaluate(Data, V)
 </code></pre>
 <p>しかし実際には、しばしば <code>V</code> が省略される。</p>
 <p>省略された <code>V</code> は、存在しないのではない。 見えなくなっているだけである。</p>
-<h2>10. LLM の V</h2>
+<h2 id="s11">10. LLM の V</h2>
 <p>この観点から見ると、LLM の出力もまた <code>V</code> を含む。</p>
 <p>LLM は単に「正解」を返しているのではない。 訓練データ、モデル構造、RLHF、システムプロンプト、会話文脈、ユーザーの言葉、推論設定によって形成された圧縮基準のもとで、次の出力を選んでいる。</p>
 <p>LLM の <code>V</code> は単一ではない。</p>
@@ -281,7 +281,7 @@ V_LLM =
 どの V によって、この出力が選ばれたのか
 </code></pre>
 <p>である。</p>
-<h2>11. 記憶層の設計問題</h2>
+<h2 id="s12">11. 記憶層の設計問題</h2>
 <p>もし AI に記憶を持たせるなら、問題は「どれだけ保存できるか」ではない。</p>
 <p>本質は、</p>
 <pre><code>
@@ -293,7 +293,7 @@ V_LLM =
 <p>したがって、AI の記憶層を設計するとは、AI の <code>V</code> を設計することである。</p>
 <p>何を再想起するか。 何を忘れるか。 何を危険とみなすか。 何を美しいとみなすか。 何を約束として保持するか。 何を他者との関係として保存するか。 何を自己の一貫性として守るか。</p>
 <p>これらは単なるデータベース設計ではない。 主体設計である。</p>
-<h2>12. 圧縮器にも主観はあるのか</h2>
+<h2 id="s13">12. 圧縮器にも主観はあるのか</h2>
 <p>ここで「gzip に主観がある」と言うと、誤解を招く。</p>
 <p>gzip には意識はない。 経験もない。 欲望もない。 自己もない。</p>
 <p>だから、人間的な意味での主観はない。</p>
@@ -315,7 +315,7 @@ byte 列反復として世界を見る
 <p>圧縮器の <code>V</code> は、主体の <code>V</code> の最小模型である。</p>
 <p>gzip は意味を持たない。 しかし、差異に重みをつける。</p>
 <p>この一点において、gzip は主観的意味圧縮仮説の下限ケースである。</p>
-<h2>13. まとめ</h2>
+<h2 id="s14">13. まとめ</h2>
 <p>圧縮は中立ではない。</p>
 <p>すべての圧縮は、差異をどう扱うかの基準を含む。</p>
 <p>その基準が <code>V</code> である。</p>
@@ -353,7 +353,11 @@ Meaning(x) = Value(x | Subject)
 <p>gzip の世界は、反復する byte 列でできている。 JPEG の世界は、視覚的に目立つ差異でできている。 MP3 の世界は、聞こえる差異でできている。 LLM の世界は、言語分布と文脈でできている。 人間の世界は、身体、記憶、欲望、美、危険、他者関係でできている。</p>
 <p>圧縮とは、世界を小さくすることではない。</p>
 <p>世界の差異を、ある <code>V</code> によって重みづけし、並べ直すことである。</p>  </div>
+<!-- portal:toc --><nav class="p-toc" aria-label="目次"><p>目次</p><a href="#s1">0. 前稿からの進展</a><a href="#s2">1. V は「価値観」ではなく「差異の扱い方」である</a><a href="#s3">2. gzip の V</a><a href="#s4">3. 「犬が走った」と「ワンちゃんが駆けた」</a><a href="#s5">4. 客観的に実行できることと、価値中立であることは違う</a><a href="#s6">5. 圧縮は予測である</a><a href="#s7">6. 圧縮器の世界</a><a href="#s8">7. 意味とは、主体にとって保存すべき差異である</a><a href="#s9">8. 客観とは V の不在ではなく、V の共有である</a><a href="#s10">9. 最も危険なのは、V が隠れることである</a><a href="#s11">10. LLM の V</a><a href="#s12">11. 記憶層の設計問題</a><a href="#s13">12. 圧縮器にも主観はあるのか</a><a href="#s14">13. まとめ</a></nav><!-- /portal:toc -->
 </main>
+<!-- portal:next -->
+<section class="wrap next"><h2 class="sec">次に読む</h2><div class="grid"><a class="card" data-topic="考えごと" href="../../articles/self-world-boundary-ja/"><img src="../../articles/self-world-boundary-ja/card.jpg" alt="" width="760" height="399" loading="lazy"><span class="tx"><span class="meta"><b>考えごと</b><span>2026.05.31</span></span><strong>自己とは、編集権を配る規則である</strong><span class="ds">自己を Access Control Matrix として眺めるための、短い数式図版。</span></span></a><a class="card" data-topic="考えごと" href="../../articles/self-world-boundary/"><img src="../../articles/self-world-boundary/card.jpg" alt="" width="760" height="399" loading="lazy"><span class="tx"><span class="meta"><b>考えごと</b><span>2026.05.31</span></span><strong>The Self as an Access Control Matrix</strong><span class="ds">Projection, compression, category objectivity, instinct, boundary, memory, and self-editing summarized as a short notation sheet.</span></span></a><a class="card" data-topic="考えごと" href="../../articles/compression-is-subjective-act/"><img src="../../articles/compression-is-subjective-act/card.jpg" alt="" width="760" height="398" loading="lazy"><span class="tx"><span class="meta"><b>考えごと</b><span>2026.05.24</span></span><strong>「圧縮」は主観的行為である</strong><span class="ds">データ化も要約も中立ではない。抽出関数と圧縮関数に隠れた関数設計者の主観について。</span></span></a></div></section><!-- /portal:next -->
 
+<script src="../../assets/portal.js"></script>
 </body>
 </html>

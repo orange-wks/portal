@@ -11,6 +11,7 @@
   <meta property="og:type" content="article">
   <meta name="twitter:image" content="https://orangewks.com/articles/no-fixed-number-film/cover.png">
   <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
   <link rel="stylesheet" href="../../assets/article.css">
   <style>
     .article-body video { display: block; width: 100%; height: auto; border-radius: 8px; background: #0b0f18; margin: 1.5rem 0; }
@@ -24,17 +25,14 @@
 </head>
 <body>
 
-<header>
-  <h1>ガウス関数の定理を、320 万個の点で 90 秒の映像にしました</h1>
-</header>
+<!-- portal:head -->
+<header class="bar on-hero"><a class="logo" href="../../"><img src="../../assets/orange.png" width="34" height="34" alt="">orange-wks</a><nav><a href="../../#list">記事</a><a href="../../archive.html">Archive</a></nav></header>
+<header class="hero"><img src="../../articles/no-fixed-number-film/hero.jpg" width="1280" height="720" alt=""><div class="in"><div class="tx"><p class="meta"><b>作品</b><span>2026.12.25</span><span>約 4 分</span><span class="article-tag">数学</span><span class="article-tag">CreativeAI</span><span class="article-tag">Claude</span></p><h1>ガウス関数の定理を、320 万個の点で 90 秒の映像にしました</h1><p class="lede">ガウス関数の和についての定理を、計算した 320 万個の点で表した 90 秒の映像です。個数と誤差の表、映像の見方、作り方を書きました。</p></div></div></header>
+<!-- /portal:head -->
 
-<main>
-  <div class="nav-links"><a href="../../">&larr; orange-wks</a></div>
+<main class="cols">
   <div class="article-body">
-    <div class="article-meta">
-      <span class="article-tag">数学</span><span class="article-tag">CreativeAI</span><span class="article-tag">Claude</span>
-      <span>2026-12-25</span>
-    </div>
+<!-- portal:toc-s --><details class="p-toc-s"><summary>目次</summary><a href="#s1">元の定理</a><a href="#s2">個数と誤差</a><a href="#s3">映像に映っているもの</a><a href="#s4">作り方</a><a href="#s5">計算した値と演出</a><a href="#s6">依頼の内容</a><a href="#s7">参照</a></details><!-- /portal:toc-s -->
 
     <p>ガウス関数の和についての定理を、90 秒の映像にしました。目標の形へ約 900 倍まで近づく場面では、320 万個の形を計算して点で描いています。ガウス関数を 8 個まで増やしても、目標のまわりには隙間が残りました。</p>
 
@@ -48,7 +46,7 @@
       <source src="film.mp4" type="video/mp4">
     </video>
 
-    <h2>元の定理</h2>
+    <h2 id="s1">元の定理</h2>
 
     <p>ガウス関数は、釣り鐘の形のグラフになる関数です。何個か足したり引いたりすると、いろいろな形を作れます。</p>
 
@@ -58,7 +56,7 @@
 
     <p>誤差を 0 に近づけるほど、必要な個数は限りなく増えます。論文は 12 月 25 日に <a href="https://doi.org/10.5281/zenodo.25620150">Zenodo で公開しました</a>。証明は AI が作り、主な定理は証明検査ソフトの Lean 4 で検証しています。人間の専門家の確認は、まだ受けていません。</p>
 
-    <h2>個数と誤差</h2>
+    <h2 id="s2">個数と誤差</h2>
 
     <p>映像の目標は、x &gt; 0 で x·exp(−x²/2)、x ≤ 0 で 0 の関数です。左半分がぴったり 0 で、右だけ盛り上がっています。実数のガウス関数を k 個使ったときの、いちばん小さい誤差を探しました。</p>
 
@@ -78,7 +76,7 @@
 
     <p>誤差は、差の 2 乗を全体で積分して平方根を取り、目標の同じ量で割った値です。個数ごとに 120 通りの出発点から探しました。これより小さい誤差が見つかる可能性は残ります。</p>
 
-    <h2>映像に映っているもの</h2>
+    <h2 id="s3">映像に映っているもの</h2>
 
     <figure>
       <img src="hoshi.jpg" width="1600" height="900" loading="lazy" alt="星のまわりの 2 つの円。外側がガウス関数 7 個、内側が 8 個で近づける限界">
@@ -94,7 +92,7 @@
 
     <p>近い 2 個のガウス関数を大きく足して大きく引くと、1 個では作れない形に近づきます。金色の線は、その形が並んだ場所です。</p>
 
-    <h2>作り方</h2>
+    <h2 id="s4">作り方</h2>
 
     <ol>
       <li>目標に近い和を、個数 1 から 8 までそれぞれ計算する。</li>
@@ -107,7 +105,7 @@
 
     <p>音も同じ計算から作っています。ガウス関数 1 個を 1 つの音にして、幅が狭いほど高く短い音にしました。2 個が重なる場面では、2 つの音の高さを近づけています。音の高さは、和音に合うように寄せてあります。</p>
 
-    <h2>計算した値と演出</h2>
+    <h2 id="s5">計算した値と演出</h2>
 
     <ul>
       <li>計算した値: 点が表す関数、星からの距離、円の半径。</li>
@@ -118,7 +116,7 @@
 
     <p>計算したのは実数のガウス関数だけです。定理は複素数の場合も含みます。</p>
 
-    <h2>依頼の内容</h2>
+    <h2 id="s6">依頼の内容</h2>
 
     <p>僕は数学の専門家ではありません。この研究がいまどこまで進んでいるのかを、先に Claude に図と動画で解説してもらいました。個数と誤差のグラフが出てくる、63 秒の説明用の動画です。</p>
 
@@ -132,7 +130,7 @@
 
     <p>最初に静止画 2 枚と 14 秒の試作ができました。僕の感想は「なんかすっごい」「なにか生物の内部みたいだ」です。その方向のまま、90 秒にしてもらいました。</p>
 
-    <h2>参照</h2>
+    <h2 id="s7">参照</h2>
 
     <ul>
       <li>論文と Lean 4 のコード: <a href="https://doi.org/10.5281/zenodo.25620150">Limits of sums of k Gaussians with variable widths</a></li>
@@ -140,7 +138,11 @@
     </ul>
 
   </div><!-- /.article-body -->
+<!-- portal:toc --><nav class="p-toc" aria-label="目次"><p>目次</p><a href="#s1">元の定理</a><a href="#s2">個数と誤差</a><a href="#s3">映像に映っているもの</a><a href="#s4">作り方</a><a href="#s5">計算した値と演出</a><a href="#s6">依頼の内容</a><a href="#s7">参照</a></nav><!-- /portal:toc -->
 </main>
+<!-- portal:next -->
+<section class="wrap next"><h2 class="sec">次に読む</h2><div class="grid"><a class="card" data-topic="作品" href="../../articles/truman-to-shii/"><img src="../../articles/truman-to-shii/card.jpg" alt="" width="320" height="320" loading="lazy"><span class="tx"><span class="meta"><b>作品</b><span>2026.12.18</span></span><strong>次の私へ、絵の続きを。</strong><span class="ds">Truman 2046の実験でAIが書いた手紙から、シイちゃんが翌朝の自分に託した絵まで。二つの書き置きをたどる７か月の研究史。</span></span></a><a class="card moji" data-topic="作品" href="../../mathdesk/"><span class="tx"><span class="meta"><b>作品</b><span>2026.12.12</span></span><strong>MathDesk — つまずいた所まで、戻って学べる。</strong><span class="ds">ペンギン先生と学ぶ対話型の数学学習アプリの紹介ページ（無料のβテスト中）</span></span></a><a class="card moji" data-topic="作品" href="../../articles/mathdesk-hajimekata/"><span class="tx"><span class="meta"><b>作品</b><span>2026.11.21</span></span><strong>MathDesk のはじめ方（スマホで最初の授業まで）</strong><span class="ds">スマホでログインしてから最初の授業で質問するまでを、実際の画面で説明します</span></span></a></div></section><!-- /portal:next -->
 
+<script src="../../assets/portal.js"></script>
 </body>
 </html>

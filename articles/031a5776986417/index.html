@@ -11,19 +11,19 @@
   <meta property="og:type" content="article">
   <meta name="twitter:image" content="https://orangewks.com/assets/ogp.jpg">
   <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
   <link rel="stylesheet" href="../../assets/article.css">
 </head>
 <body>
 
-<header>
-  <h1>「どこが分からないか分からない」娘のために、数学AIチューターを作ってみた</h1>
-</header>
+<!-- portal:head -->
+<header class="bar on-orange"><a class="logo" href="../../"><img src="../../assets/orange.png" width="34" height="34" alt="">orange-wks</a><nav><a href="../../#list">記事</a><a href="../../archive.html">Archive</a></nav></header>
+<header class="hero plain"><div class="in"><div class="tx"><p class="meta"><b>作品</b><span>2026.02.15</span><span>約 11 分</span><span class="article-tag">React</span><span class="article-tag">Google Cloud</span><span class="article-tag">Gemini</span><span class="article-tag">Agentic AI</span><span class="article-tag">gch4</span></p><h1>「どこが分からないか分からない」娘のために、数学AIチューターを作ってみた</h1><p class="lede">第4回 Agentic AI Hackathon with Google Cloud 審査向け記事。「どこが分からないか分からない」状態の中学生向けに、AIが対話で理解度を探りながら教える数学チューターを開発中。</p></div></div></header>
+<!-- /portal:head -->
 
-<main>
-  <div class="nav-links"><a href="../../">&larr; orange-wks</a></div>
+<main class="cols">
   <div class="article-body">
-    <div class="article-meta"><span class="article-tag">React</span><span class="article-tag">Google Cloud</span><span class="article-tag">Gemini</span><span class="article-tag">Agentic AI</span><span class="article-tag">gch4</span><span>2026-02-15</span></div>
-    <img class="article-cover" src="../../assets/ogp.jpg" alt="「どこが分からないか分からない」娘のために、数学AIチューターを作ってみた">
+<!-- portal:toc-s --><details class="p-toc-s"><summary>目次</summary><a href="#%E3%81%AF%E3%81%98%E3%82%81%E3%81%AB%3A-%E3%80%8C%E6%95%B0%E5%AD%A6%E3%80%81%E3%81%A9%E3%81%A3%E3%81%8B%E3%82%89%E3%82%8F%E3%81%8B%E3%82%89%E3%81%AA%E3%81%84%E3%81%AE%E3%81%8B%E3%82%8F%E3%81%8B%E3%82%89%E3%81%AA%E3%81%84%E3%80%8D">はじめに: 「数学、どっからわからないのかわからない」</a><a href="#ai%E3%83%81%E3%83%A5%E3%83%BC%E3%82%BF%E3%83%BC%E3%82%92%E4%BD%9C%E3%82%8B">AIチューターを作る</a><a href="#%E4%B8%BB%E8%A6%81%E6%A9%9F%E8%83%BD">主要機能</a><a href="#%E3%81%A8%E3%81%AB%E3%81%8B%E3%81%8F%E6%99%82%E9%96%93%E3%81%8C%E3%81%AA%E3%81%84-%E2%80%94-%E9%96%8B%E7%99%BA%E3%82%82ai%E3%81%A7%E3%80%81%E5%BE%B9%E5%BA%95%E7%9A%84%E3%81%AB%E8%87%AA%E5%8B%95%E5%8C%96">とにかく時間がない — 開発もAIで、徹底的に自動化</a><a href="#%E6%8A%80%E8%A1%93%E3%82%B9%E3%82%BF%E3%83%83%E3%82%AF">技術スタック</a><a href="#%E3%82%B3%E3%82%B9%E3%83%88-%E2%80%94-%E9%96%8B%E7%99%BA%E4%B8%AD%E3%81%AB%E4%BD%BF%E3%81%A3%E3%81%9F%E3%81%8A%E9%87%91">コスト — 開発中に使ったお金</a><a href="#%E7%8F%BE%E5%9C%A8%E5%9C%B0%E3%81%A8%E4%BB%8A%E5%BE%8C">現在地と今後</a><a href="#%E3%81%8A%E3%82%8F%E3%82%8A%E3%81%AB">おわりに</a></details><!-- /portal:toc-s -->
     <aside class="msg message"><span class="msg-symbol">!</span><div class="msg-content">
 <p data-line="1" class="code-line">この記事は、第4回 Agentic AI Hackathon with Google Cloud 審査向け記事です。<br>
 アプリは開発中です。現時点では「中学レベルから数学をやり直したい」生徒がオンボーディング → 推薦スキルの学習と進む導線のみ整備されています。好きな単元を自由に選んで学ぶ等の機能はまだありません。</p>
@@ -374,12 +374,15 @@ Remotion（Reactベースの動画フレームワーク）で合成してMP4出�
 <em>第4回 Agentic AI Hackathon with Google Cloud に応募しています。</em></p>
 
     <div class="source-link">初出: <a href="https://zenn.dev/orangewk/articles/031a5776986417" target="_blank" rel="noopener">Zenn</a></div>
-<div class="bottom-nav"><a href="../../">&larr; orange-wks</a></div>
   </div>
+<!-- portal:toc --><nav class="p-toc" aria-label="目次"><p>目次</p><a href="#%E3%81%AF%E3%81%98%E3%82%81%E3%81%AB%3A-%E3%80%8C%E6%95%B0%E5%AD%A6%E3%80%81%E3%81%A9%E3%81%A3%E3%81%8B%E3%82%89%E3%82%8F%E3%81%8B%E3%82%89%E3%81%AA%E3%81%84%E3%81%AE%E3%81%8B%E3%82%8F%E3%81%8B%E3%82%89%E3%81%AA%E3%81%84%E3%80%8D">はじめに: 「数学、どっからわからないのかわからない」</a><a href="#ai%E3%83%81%E3%83%A5%E3%83%BC%E3%82%BF%E3%83%BC%E3%82%92%E4%BD%9C%E3%82%8B">AIチューターを作る</a><a href="#%E4%B8%BB%E8%A6%81%E6%A9%9F%E8%83%BD">主要機能</a><a href="#%E3%81%A8%E3%81%AB%E3%81%8B%E3%81%8F%E6%99%82%E9%96%93%E3%81%8C%E3%81%AA%E3%81%84-%E2%80%94-%E9%96%8B%E7%99%BA%E3%82%82ai%E3%81%A7%E3%80%81%E5%BE%B9%E5%BA%95%E7%9A%84%E3%81%AB%E8%87%AA%E5%8B%95%E5%8C%96">とにかく時間がない — 開発もAIで、徹底的に自動化</a><a href="#%E6%8A%80%E8%A1%93%E3%82%B9%E3%82%BF%E3%83%83%E3%82%AF">技術スタック</a><a href="#%E3%82%B3%E3%82%B9%E3%83%88-%E2%80%94-%E9%96%8B%E7%99%BA%E4%B8%AD%E3%81%AB%E4%BD%BF%E3%81%A3%E3%81%9F%E3%81%8A%E9%87%91">コスト — 開発中に使ったお金</a><a href="#%E7%8F%BE%E5%9C%A8%E5%9C%B0%E3%81%A8%E4%BB%8A%E5%BE%8C">現在地と今後</a><a href="#%E3%81%8A%E3%82%8F%E3%82%8A%E3%81%AB">おわりに</a></nav><!-- /portal:toc -->
 </main>
+<!-- portal:next -->
+<section class="wrap next"><h2 class="sec">次に読む</h2><div class="grid"><a class="card" data-topic="AI" data-featured href="../../articles/llm-mechanism-3/"><img src="../../articles/llm-mechanism-3/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>AI</b><span>2026.02</span></span><strong>AIに「お前どうやって喋ってるの？」— Part 3: モデルの違いから制御システムまで</strong><span class="ds">GPT・Claude・Geminiの違い、RLHFの比喩、オープンモデルの実態まで。</span></span></a><a class="card" data-topic="AI" data-featured href="../../articles/llm-mechanism-2/"><img src="../../articles/llm-mechanism-2/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>AI</b><span>2026.02</span></span><strong>AIに「お前どうやって喋ってるの？」— Part 2: 画像生成から意味空間まで</strong><span class="ds">画像生成のロジック、長文生成、ロングコンテキスト、RAGまで。</span></span></a><a class="card" data-topic="AI" data-featured href="../../articles/llm-mechanism/"><img src="../../articles/llm-mechanism/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>AI</b><span>2026.02</span></span><strong>AIに「お前どうやって喋ってるの？」って聞いてみた — 納得するまで問い詰めた</strong><span class="ds">ワードベクトルからRLHFまで、Geminiに根掘り葉掘り聞いた対話記録。</span></span></a></div></section><!-- /portal:next -->
 
 <footer><p>orange</p></footer>
 
 <script src="../../assets/share.js"></script>
+<script src="../../assets/portal.js"></script>
 </body>
 </html>
