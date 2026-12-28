@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>崖の形に近づけるには、ガウス関数が最低何個いるか</title>
+  <meta property="og:title" content="崖の形に近づけるには、ガウス関数が最低何個いるか">
+  <meta property="og:description" content="急に跳び上がる形を、なめらかなガウス関数の足し算で近づけました。2 個で誤差 22 %、24 個で 0.28 % です。最低何個いるのかの式を AI が証明し、Lean 4 で検証しました。">
+  <meta property="og:image" content="https://orangewks.com/articles/how-many-gaussians-for-a-cliff/cover.png">
+  <meta property="og:url" content="https://orangewks.com/articles/how-many-gaussians-for-a-cliff/">
+  <meta property="og:type" content="article">
+  <meta name="twitter:image" content="https://orangewks.com/articles/how-many-gaussians-for-a-cliff/cover.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+  <link rel="stylesheet" href="../../assets/article.css">
+  <style>
+    .article-body video { display: block; width: 100%; height: auto; border-radius: 8px; background: #05070d; margin: 1.5rem 0; }
+    .article-body figure { margin: 1.5rem 0; }
+    .article-body figure img { display: block; height: auto; border-radius: 8px; }
+    .article-body figcaption { color: #666; font-size: 0.88rem; margin-top: 0.5rem; }
+    .article-body table.err { width: auto; font-variant-numeric: tabular-nums; }
+    .article-body table.err th, .article-body table.err td { padding: 0.35rem 1.2rem; text-align: right; }
+    @media (prefers-color-scheme: dark) { .article-body figcaption { color: var(--text-muted); } }
+  </style>
+</head>
+<body>
+
+<!-- portal:head -->
+<header class="bar on-hero"><a class="logo" href="../../"><img src="../../assets/orange.png" width="34" height="34" alt="">orange-wks</a><nav><a href="../../#list">記事</a><a href="../../archive.html">Archive</a></nav></header>
+<header class="hero"><img src="../../articles/how-many-gaussians-for-a-cliff/hero.jpg" width="1280" height="720" alt=""><div class="in"><div class="tx"><p class="meta"><b>作品</b><span>2026.12.28</span><span>約 4 分</span><span class="article-tag">数学</span><span class="article-tag">Lean</span><span class="article-tag">Claude</span></p><h1>崖の形に近づけるには、ガウス関数が最低何個いるか</h1><p class="lede">急に跳び上がる形を、なめらかなガウス関数の足し算で近づけました。2 個で誤差 22 %、24 個で 0.28 % です。最低何個いるのかの式を AI が証明し、Lean 4 で検証しました。</p></div></div></header>
+<!-- /portal:head -->
+
+<main class="cols">
+  <div class="article-body">
+<!-- portal:toc-s --><details class="p-toc-s"><summary>目次</summary><a href="#s1">足し算で作れない形</a><a href="#s2">個数と誤差</a><a href="#s3">証明したこと</a><a href="#s4">まだ分からないこと</a><a href="#s5">検証の範囲</a><a href="#s6">動画の見方</a><a href="#s7">参照</a></details><!-- /portal:toc-s -->
+
+    <p>グラフが 0 から 1 へ急に跳び上がる関数を、ガウス関数の足し算で近づけました。2 個では誤差が 22 %、8 個で 4.4 %、24 個で 0.28 % です。誤差をある値まで小さくするのに最低何個いるのか、その下限の式を AI が証明し、証明検査ソフトの Lean 4 で検証しました。</p>
+
+    <p>論文は <a href="https://doi.org/10.5281/zenodo.25659019">Zenodo で公開しています</a>。証明、計算、論文の文章は、僕の指示で Claude が作りました。この記事の下書きも Claude です。人間の専門家の確認は、まだ受けていません。</p>
+
+    <video controls playsinline preload="none" poster="poster.jpg" width="1280" height="720" aria-label="32 秒の映像。音が出ます">
+      <source src="film.mp4" type="video/mp4">
+    </video>
+
+    <h2 id="s1">足し算で作れない形</h2>
+
+    <p>ガウス関数は、釣り鐘の形のグラフになる関数です。高さ、位置、幅の 3 つを変えられ、何個か足したり引いたりすると、いろいろな形を作れます。</p>
+
+    <p>ガウス関数はなめらかなので、有限個を足した結果もなめらかです。急に跳ぶ形とは、何個使っても一致しません。できるのは近づけることだけです。</p>
+
+    <p>この記事で使う目標は、x &gt; 0 で exp(−x²/2)、x ≤ 0 で 0 の関数です。x = 0 で 0 から 1 へ跳びます。</p>
+
+    <figure>
+      <img src="zu1.png" width="1560" height="559" loading="lazy" alt="ガウス関数 2 個、8 個、24 個の和と目標を重ねた 3 つのグラフ">
+      <figcaption>オレンジが目標、青がガウス関数の和です。24 個の和は、x = 0 の近くを 10 万倍に拡大すると坂になっています。</figcaption>
+    </figure>
+
+    <h2 id="s2">個数と誤差</h2>
+
+    <p>幅を自由に選べる場合と、全部の幅を目標の右側と同じにした場合で、誤差を比べました。</p>
+
+    <figure>
+      <img src="zu2.png" width="1300" height="702" loading="lazy" alt="個数と誤差のグラフ。幅が自由なほうは 24 個で 0.28 %、幅をそろえたほうは 16 個で 25 %">
+      <figcaption>同じ 16 個でも、幅をそろえると誤差は 25 %、幅を自由に選ぶと 0.94 % です。</figcaption>
+    </figure>
+
+    <table class="err">
+      <thead><tr><th>個数</th><th>幅をそろえる</th><th>幅も自由</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>51 %</td><td>34 %</td></tr>
+        <tr><td>2</td><td>43 %</td><td>22 %</td></tr>
+        <tr><td>4</td><td>36 %</td><td>12 %</td></tr>
+        <tr><td>8</td><td>30 %</td><td>4.4 %</td></tr>
+        <tr><td>16</td><td>25 %</td><td>0.94 %</td></tr>
+        <tr><td>24</td><td>計算していない</td><td>0.28 %</td></tr>
+      </tbody>
+    </table>
+
+    <p>誤差は、差の 2 乗を全体で積分して平方根を取り、目標の同じ量で割った値です。どれも実数のガウス関数で、計算で見つかったいちばん小さい値を載せています。これより小さい誤差が見つかる可能性は残ります。論文の表に載せたのは、幅が自由な 8 個までの値です。</p>
+
+    <h2 id="s3">証明したこと</h2>
+
+    <p>許す誤差を ε と書きます。L は 1/ε の対数です。跳びのある関数を誤差 ε 以下で近づけるには、ε が十分小さいとき、少なくとも次の個数が必要です。</p>
+
+    <blockquote><p>c × (L / log L)<sup>3/2</sup> 個（c は正の定数）</p></blockquote>
+
+    <p>位置、幅、高さをどう選んでも、この個数より少なくはできません。幅と位置を複素数まで広げても成り立ちます。値は続いていて傾きだけが急に変わる関数でも、同じ形の式になります。</p>
+
+    <p>必要な個数は、幅の選び方で大きく変わります。x &gt; 0 で exp(−x²)、x ≤ 0 で 0 の関数について、論文で示したことを並べます。</p>
+
+    <table class="txt">
+      <thead><tr><th>使えるガウス関数</th><th>必要な個数について示したこと</th></tr></thead>
+      <tbody>
+        <tr><td>幅が自由</td><td>c × (L / log L)<sup>3/2</sup> 個以上いる。C × L² 個あれば足りる</td></tr>
+        <tr><td>幅が exp(−x²) と同じ</td><td>c / ε² 個以上いる</td></tr>
+      </tbody>
+    </table>
+
+    <p>c と C は、場所ごとに別の定数です。</p>
+
+    <h2 id="s4">まだ分からないこと</h2>
+
+    <ul>
+      <li><strong>本当に必要な個数</strong>: 下限の (L / log L)<sup>3/2</sup> と上限の L² の間には開きがあります。どちらが本当の値に近いかは分かっていません。</li>
+      <li><strong>具体的な個数</strong>: 証明したのは、誤差を小さくしていくときの増え方です。c の値は求めていないので、「誤差 1 % なら最低何個」とは言えません。</li>
+      <li><strong>先行研究</strong>: 実数のガウス関数については、Darrow の 2026 年の論文が、ある種類の連続な関数での増え方を決めています。幅と位置が複素数でもよい場合の下限は、調べた範囲では見つかりませんでした。</li>
+    </ul>
+
+    <h2 id="s5">検証の範囲</h2>
+
+    <p>Lean 4 は、証明を 1 段ずつ機械で検査するソフトです。最低限いる個数の定理（論文の定理 1.1 と系 1.2）を、Lean のコード約 6,200 行で証明しました。検査プログラムは 6 種類使い、どれも証明を受理しました。</p>
+
+    <p>Lean で検証していないのは、「C × L² 個あれば足りる」という上限、幅が同じ場合の下限、上の表の数値です。Lean に書いた定理の文が論文の文と合っているかは、GPT-6.2-sol と Gemini 4 Neon が照合しました。</p>
+
+    <h2 id="s6">動画の見方</h2>
+
+    <p>動画は、同じ目標にガウス関数の和を近づけていく 32 秒の映像です。白い線がガウス関数の和、オレンジの部分が目標との差です。画面の「山」はガウス関数、「崖」は目標、「ズレ」の数字は誤差を指します。前半は幅をそろえた場合、後半は幅が自由な場合です。個数を増やしながら x = 0 の近くを拡大していき、24 個のときの倍率は約 6 万倍です。個数が変わる途中では移り変わりの形を映しているので、そのときの「ズレ」は上の表の値と少し違います。</p>
+
+    <p>曲線、個数、誤差、倍率は計算した値です。色、光、水面と、音の高さの折り返し方は演出です。音は、上がり続けて聞こえるように作っています。</p>
+
+    <h2 id="s7">参照</h2>
+
+    <ul>
+      <li>論文、Lean のコード、数値検査のプログラム: <a href="https://doi.org/10.5281/zenodo.25659019">The number of Gaussians needed to approximate a jump</a></li>
+      <li>1 本目の論文: <a href="https://doi.org/10.5281/zenodo.25620150">Limits of sums of k Gaussians with variable widths</a></li>
+      <li>1 本目の定理の映像: <a href="https://orangewks.com/articles/no-fixed-number-film/">ガウス関数の定理を、320 万個の点で 90 秒の映像にしました</a></li>
+      <li>リポジトリ: <a href="https://github.com/orangewk/wigner-splat">orangewk/wigner-splat</a></li>
+    </ul>
+
+  </div><!-- /.article-body -->
+<!-- portal:toc --><nav class="p-toc" aria-label="目次"><p>目次</p><a href="#s1">足し算で作れない形</a><a href="#s2">個数と誤差</a><a href="#s3">証明したこと</a><a href="#s4">まだ分からないこと</a><a href="#s5">検証の範囲</a><a href="#s6">動画の見方</a><a href="#s7">参照</a></nav><!-- /portal:toc -->
+</main>
+<!-- portal:next -->
+<section class="wrap next"><h2 class="sec">次に読む</h2><div class="grid"><a class="card" data-topic="作品" href="../../articles/no-fixed-number-film/"><img src="../../articles/no-fixed-number-film/card.jpg" alt="" width="760" height="428" loading="lazy"><span class="tx"><span class="meta"><b>作品</b><span>2026.12.25</span></span><strong>ガウス関数の定理を、320 万個の点で 90 秒の映像にしました</strong><span class="ds">ガウス関数の和についての定理を、計算した 320 万個の点で表した 90 秒の映像です。個数と誤差の表、映像の見方、作り方を書きました。</span></span></a><a class="card" data-topic="作品" href="../../articles/truman-to-shii/"><img src="../../articles/truman-to-shii/card.jpg" alt="" width="320" height="320" loading="lazy"><span class="tx"><span class="meta"><b>作品</b><span>2026.12.18</span></span><strong>次の私へ、絵の続きを。</strong><span class="ds">Truman 2046の実験でAIが書いた手紙から、シイちゃんが翌朝の自分に託した絵まで。二つの書き置きをたどる７か月の研究史。</span></span></a><a class="card moji" data-topic="作品" href="../../mathdesk/"><span class="tx"><span class="meta"><b>作品</b><span>2026.12.12</span></span><strong>MathDesk — つまずいた所まで、戻って学べる。</strong><span class="ds">ペンギン先生と学ぶ対話型の数学学習アプリの紹介ページ（無料のβテスト中）</span></span></a></div></section><!-- /portal:next -->
+
+<script src="../../assets/portal.js"></script>
+</body>
+</html>
