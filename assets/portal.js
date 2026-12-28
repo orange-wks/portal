@@ -38,7 +38,7 @@
   var heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
   function mark() {
     var now = -1;
-    var line = innerHeight * 0.35;
+    var line = 100;    // 押した見出しは上から 24px に来る。短い節の次の見出しまで数えない高さ
     heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < line) now = i; });
     if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) now = heads.length - 1;
     links.forEach(function (a, i) { a.classList.toggle('on', i === now); });
