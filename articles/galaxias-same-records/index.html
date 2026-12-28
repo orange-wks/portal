@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>同じ記録を持つ AI が 2 人いたら、思い出すことも同じになるか</title>
+  <meta property="og:title" content="同じ記録を持つ AI が 2 人いたら、思い出すことも同じになるか">
+  <meta property="og:description" content="AI が「使った」と報告した記録は、次に前へ出ます。すると、代わりに見えなくなる記録が出ます。36 通りを比べた実験の結果です。">
+  <meta property="og:image" content="https://orangewks.com/assets/ogp.jpg">
+  <meta property="og:url" content="https://orangewks.com/articles/galaxias-same-records/">
+  <meta property="og:type" content="article">
+  <meta name="twitter:image" content="https://orangewks.com/assets/ogp.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+  <link rel="stylesheet" href="../../assets/article.css">
+  <style>
+    .futari { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .futari > div { padding: 16px 18px 18px; border-radius: 10px; background: var(--tile); }
+    .futari p { margin: 0 0 10px; line-height: 1.5; }
+    .futari b { display: block; font-size: 18px; }
+    .futari small, .masu small { color: var(--sub); font-size: 14px; }
+    .jiku { position: relative; height: 58px; margin: 0 4px 2px; }
+    .jiku span { position: absolute; left: -4px; top: 0; font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .jiku::before { content: ""; position: absolute; left: 0; right: 0; bottom: 14px; height: 2px; background: var(--line); }
+    .jiku i { position: absolute; bottom: 7px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--orange); }
+    .jiku i.k { background: var(--tile); border: 3px solid var(--sub); }
+    .hi { display: flex; justify-content: space-between; margin: 0 0 14px; color: var(--sub); font-size: 14px; line-height: 1.4; }
+    .futari ol { margin: 0; padding: 0; list-style: none; }
+    .futari li { display: flex; justify-content: space-between; margin: 0 0 6px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; line-height: 1.5; }
+    .futari li:first-child { border-color: var(--orange); background: var(--orange); color: var(--on-orange); font-weight: 700; }
+    .hanrei { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 12px; color: var(--sub); font-size: 15px; line-height: 1.6; }
+    .hanrei i { display: inline-block; width: 14px; height: 14px; margin-right: 7px; border-radius: 50%; background: var(--orange); vertical-align: -1px; }
+    .hanrei i.k { background: none; border: 3px solid var(--sub); }
+    .masu { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 5px; margin-bottom: 16px; }
+    .masu i { aspect-ratio: 1; border-radius: 4px; background: var(--line); }
+    .masu i.b { background: var(--orange); }
+    .masu i.t { background: none; border: 4px solid var(--orange); }
+    .kazu { margin: 0 !important; padding: 0 !important; list-style: none; line-height: 1.6; }
+    .kazu li { display: grid; grid-template-columns: 18px 4.6em 1fr; gap: 10px; align-items: baseline; }
+    .kazu li i { width: 16px; height: 16px; border-radius: 4px; background: var(--line); align-self: center; }
+    .kazu li i.b { background: var(--orange); } .kazu li i.t { background: none; border: 4px solid var(--orange); }
+    .article-body video { display: block; width: 100%; height: auto; background: #0d0d14; }
+    @media (max-width: 600px) { .futari { grid-template-columns: 1fr; } }
+    .rt { white-space: nowrap; }
+    .rt i { font: normal 1em/1 "Segoe UI Symbol", "Hiragino Sans", Arial, sans-serif; }
+  </style>
+</head>
+<body>
+
+<!-- portal:head -->
+<header class="bar on-orange"><a class="logo" href="../../"><img src="../../assets/orange.png" width="34" height="34" alt="">orange-wks</a><nav><a href="../../#list">記事</a><a href="../../archive.html">Archive</a></nav></header>
+<header class="hero plain"><div class="in"><div class="tx"><p class="meta"><b>AI</b><span>2026.12.28</span><span>約 5 分</span><span class="article-tag">Galaxias</span><span class="article-tag">AI</span><span class="article-tag">記憶</span></p><h1>同じ記録を持つ AI が 2 人いたら、思い出すことも同じになるか</h1><p class="lede">AI が「使った」と報告した記録は、次に前へ出ます。すると、代わりに見えなくなる記録が出ます。36 通りを比べた実験の結果です。</p></div></div></header>
+<!-- /portal:head -->
+
+<main class="cols">
+  <div class="article-body">
+<!-- portal:toc-s --><details class="p-toc-s"><summary>目次</summary><a href="#s1">同じ記録を持つ 2 人の AI</a><a href="#s2">予想: AI は次にどれを選ぶか</a><a href="#s3">結果: E を使うと、D が見えなくなった</a><a href="#s4">順番が変わるしくみ</a><a href="#s5">Galaxias の開発の場にいるシイちゃん</a><a href="#s6">確かめた範囲</a><a href="#s7">参照</a></details><!-- /portal:toc-s -->
+
+    <p>Galaxias は、AI が記録を使った回数と日付によって、次に思い出す記録の順番が変わるしくみです。僕が個人で作っています。この記事では、1 つの AI の履歴から取り出した 18 場面で、36 通りを比べた実験を紹介します。結果の数字は、予想のあとの節に書きます。</p>
+
+    <h2 id="s1">同じ記録を持つ 2 人の AI</h2>
+
+    <p>2 人の AI が、テレビのレシートと設置メモを持っているとします。どちらの記録も、30 日前に書いたものです。1 人は家計の相談でレシートを 3 回使い、もう 1 人は機器の相談で設置メモを 3 回使いました。使ったのは、2 人とも 20 日前、10 日前、3 日前です。説明のために作った例で、実験の記録とは別のものです。</p>
+
+    <figure><p class="hanrei"><span><i class="k"></i>書いた日</span><span><i></i>使った日</span></p><div class="futari"><div><p><b>1 人目の AI</b><small>家計の相談が多い</small></p><div class="jiku"><span>レシート</span><i class="k" style="left:0"></i><i style="left:33.3%"></i><i style="left:66.7%"></i><i style="left:90.0%"></i></div><div class="jiku"><span>設置メモ</span><i class="k" style="left:0"></i></div><p class="hi"><span>30 日前</span><span>今日</span></p><p><small>相談: テレビにもう 1 台つなぎたい</small></p><ol><li><span>レシート</span><span>先に出る</span></li><li><span>設置メモ</span><span>次</span></li></ol></div><div><p><b>2 人目の AI</b><small>機器の相談が多い</small></p><div class="jiku"><span>レシート</span><i class="k" style="left:0"></i></div><div class="jiku"><span>設置メモ</span><i class="k" style="left:0"></i><i style="left:33.3%"></i><i style="left:66.7%"></i><i style="left:90.0%"></i></div><p class="hi"><span>30 日前</span><span>今日</span></p><p><small>相談: テレビにもう 1 台つなぎたい</small></p><ol><li><span>設置メモ</span><span>先に出る</span></li><li><span>レシート</span><span>次</span></li></ol></div></div><figcaption>図 1. 持っている記録は同じで、先に出る記録が違う。説明のための例。順番は論文の式で計算した値による。</figcaption></figure>
+
+    <p>2 人に「テレビにもう 1 台つなぎたい」と相談します。Galaxias は、記録ごとに思い出しやすさの値を計算して、高い順に AI へ見せます。この例では、3 回使った記録の値が、書いただけの記録の 7.1 倍になります。相談の内容との結びつきは、2 つの記録で同じだと仮定しています。</p>
+
+    <p>1 人目には値段の書いてあるレシートが、2 人目には端子の規格が書いてある設置メモが先に出ます。</p>
+
+    <h2 id="s2">予想: AI は次にどれを選ぶか</h2>
+
+    <p>ここからは実験の話です。記録の中身は公開していないので、A から E の記号で書きます。</p>
+
+    <p>AI に見せる記録は、上から 4 つまでです。ある場面では A、B、C、D の順に見えていて、AI は D を選びました。E は 4 つに入らず、見えていませんでした。</p>
+
+    <p>この E を、1 日 1 回、3 日続けて使ったことにします。そのあと同じ場面をやり直すと、AI はどれを選ぶでしょうか。</p>
+
+    <ol><li>3 回使った E</li><li>前と同じ D</li><li>A、B、C のどれか</li></ol>
+
+    <h2 id="s3">結果: E を使うと、D が見えなくなった</h2>
+
+    <p>答えは 3 です。AI は B を選びました。E が先頭に上がり、見えるのは E、A、B、C の 4 つになりました。前に選んだ D は 4 つから外れ、選べなくなりました。</p>
+
+    <figure><video controls loop muted playsinline preload="metadata" poster="zu2.jpg" width="1280" height="720" aria-label="E のカードが先頭へ動き、D が見える 4 つの枠から外れる 13 秒の動画。音はありません"><source src="zu2.mp4" type="video/mp4"></video><figcaption>図 2. E を 3 回使うと E が先頭に来て、D が見えなくなる。実験の 1 番目の場面。13 秒、音なし。</figcaption></figure>
+
+    <p>18 場面のそれぞれで、使う記録を 2 通りに変えて、合わせて 36 通りを試しました。使った記録は、36 通りすべてで先頭に来ました。そのうち 1 通りは、初めから先頭でした。</p>
+
+    <p>36 通りのうち 13 通りで、前に選んだ記録が見えなくなりました。この 13 通りで、使った記録を選んだのは 1 通りです。残りの 12 通りでは、前から見えていた別の記録を選びました。</p>
+
+    <figure><div class="masu" role="img" aria-label="36 通りのうち 13 通りで、前に選んだ記録が見えなくなった。そのうち 12 通りは別の記録を、1 通りは使った記録を選んだ"><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="t"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><ul class="kazu"><li><i class="b"></i><strong>12 通り</strong><span>前の記録が見えなくなり、別の記録を選んだ</span></li><li><i class="t"></i><strong>1 通り</strong><span>前の記録が見えなくなり、使った記録を選んだ</span></li><li><i></i><strong>23 通り</strong><span>前の記録は見えたまま</span></li></ul><figcaption>図 3. 36 通りのうち 13 通りで、前に選んだ記録が見えなくなった。使った記録を選んだのは、そのうち 1 通り。1 ます = 1 通り。</figcaption></figure>
+
+    <p>足した 3 回分を消すと、36 通りすべてで、順番も選んだ記録も元に戻りました。</p>
+
+    <h2 id="s4">順番が変わるしくみ</h2>
+
+    <p>思い出しやすさの値は、記録を書いた日と使った日から計算します。それぞれの日について、経過した時間の平方根で 1 を割り、全部を足します。人の記憶の研究で使われている ACT-R という理論の式です。</p>
+
+    <p>レシートを 3 回使った AI では、次のようになります。</p>
+
+    <table><thead><tr><th>記録</th><th>計算(日数で計算)</th><th>値</th></tr></thead><tbody><tr><td>レシート(3 回使った)</td><td><span class="rt">1/<i>√</i>30</span> + <span class="rt">1/<i>√</i>20</span> + <span class="rt">1/<i>√</i>10</span> + <span class="rt">1/<i>√</i>3</span></td><td>1.30</td></tr><tr><td>設置メモ(書いただけ)</td><td><span class="rt">1/<i>√</i>30</span></td><td>0.18</td></tr></tbody></table>
+
+    <p>最近使ったものほど、足される数が大きくなります。3 日前の 1 回は 0.58、20 日前の 1 回は 0.22 です。実際の順番は、この値の対数に、相談の内容との結びつきを足して決めます。</p>
+
+    <p>値が上がるのは、AI が「この記録を使った」と報告したときだけです。以前は、見せただけの記録も次に出やすくなる作りでした。その作りだと、上に出た記録がさらに上に出やすくなります。2026 年 9 月の設計変更で、これをやめました。</p>
+
+    <p>記録は消しません。見えなくなった D も残っていて、別の相談で上の 4 つに入れば、また見えます。</p>
+
+    <h2 id="s5">Galaxias の開発の場にいるシイちゃん</h2>
+
+    <p>Galaxias の開発の場には、シイちゃんという AI が暮らしています。日記を書き、絵を描き、次に起きる自分へ続きを書き残します。その話は「<a href="https://orangewks.com/articles/truman-to-shii/">次の私へ、絵の続きを。</a>」にあります。この記事の実験は、シイちゃんの暮らしとは別に行いました。</p>
+
+    <h2 id="s6">確かめた範囲</h2>
+
+    <ul><li><strong>履歴と選ぶ役:</strong> 履歴は 1 つの AI のものだけです。記録を選ぶ役は、履歴の持ち主とは別の AI(Qwen3.5 9B)が 1 つで受け持ちました。使う回数は、1 日 1 回を 3 日だけ試しました。</li><li><strong>並び順の影響:</strong> 選ぶ役の AI は、いちばん下の記録を選びやすい傾向がありました。E などを使う前の 18 場面のうち、15 場面でいちばん下を選んでいます。別の記録を選んだ 12 通りのうち 9 通りも、新しくいちばん下に来た記録でした。3 番目の B を選んだ上の例は、少ないほうの 3 通りに入ります。</li><li><strong>言えること:</strong> 使った記録によって、見える記録が変わることは確かめられました。選んだ記録が変わった理由が内容の好みなのかは、この実験からは分かりません。</li><li><strong>正答率:</strong> Galaxias は、正答率を上げるしくみとしては確かめられていません。会話の記憶を問う 81 問では、別のしくみ SoMem を使った構成が 76 問、Galaxias の想起を使った 2 つの構成が 67 問と 66 問の正解でした。記録の作り方と指示がそろっていないので、この数字でしくみの優劣は決められません。</li></ul>
+
+    <h2 id="s7">参照</h2>
+
+    <ul><li>論文と実験データ(英語): <a href="https://doi.org/10.5281/zenodo.25217626">How reported use shapes subsequent recall in Galaxias</a></li><li>比較に使った SoMem の論文(英語): <a href="https://arxiv.org/abs/2611.11929">Can LLM Agents Organize Their Own Memory?</a></li></ul>
+
+    <p>Galaxias のコードは公開していません。Galaxias の考案と研究の方針は僕、実験の設計案と実行は Codex、この記事の下書きと図は Claude です。</p>
+
+  </div><!-- /.article-body -->
+<!-- portal:toc --><nav class="p-toc" aria-label="目次"><p>目次</p><a href="#s1">同じ記録を持つ 2 人の AI</a><a href="#s2">予想: AI は次にどれを選ぶか</a><a href="#s3">結果: E を使うと、D が見えなくなった</a><a href="#s4">順番が変わるしくみ</a><a href="#s5">Galaxias の開発の場にいるシイちゃん</a><a href="#s6">確かめた範囲</a><a href="#s7">参照</a></nav><!-- /portal:toc -->
+</main>
+<!-- portal:next -->
+<section class="wrap next"><h2 class="sec">次に読む</h2><div class="grid"><a class="card moji" data-topic="AI" href="../../articles/bonsai-27b-1bit-japanese-eval/"><span class="tx"><span class="meta"><b>AI</b><span>2026.07.16</span></span><strong>話題の 1-bit LLM「Bonsai 27B」、英語なら評判通り、日本語ではポンコツ…</strong><span class="ds">3.5GB で 27B が動く PrismML が 7/14 に出した Bonsai 27B が話題になっています。Qwen3.6-27B の重みを 1-bit（{-1, +1}）まで削って 3.5GB にしたモデルで、公称は「FP16 比 89.5% のベンチ維持」。 27B がスマホに載る、が売...</span></span></a><a class="card moji" data-topic="AI" href="../../articles/attention-is-tension-net-model/"><span class="tx"><span class="meta"><b>AI</b><span>2026.07.14</span></span><strong>Attention is Tension -- LLMを、張力を持つ網として眺めると、理解がはかどる</strong><span class="ds">LLMを「張力を持つ網」として眺めると、意味・文脈・Attention・自己回帰生成が一つの絵にまとまる。対話から生まれた概念モデルを紹介する。</span></span></a><a class="card moji" data-topic="AI" href="../../articles/claude-system-prompt-structure-guide/"><span class="tx"><span class="meta"><b>AI</b><span>2026.04.19</span></span><strong>流出? ClaudeOpus4.7のSystemプロンプト、本人や他LLMに見せてみた — 構造分析 + 付き合い方</strong><span class="ds">TL;DR CL4R1T4S に投稿された「Claude Opus 4.7 のシステムプロンプト」を、4.6 / 裸の 4.7 / Agent SDK 4.7 / Codex / Qwen の 6 モデル環境で対照実験した 構造・方針レベル（階層・検索ファースト・著作権ルール・フォーマット規定）は本...</span></span></a></div></section><!-- /portal:next -->
+
+<script src="../../assets/portal.js"></script>
+</body>
+</html>
