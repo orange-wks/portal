@@ -19,16 +19,17 @@
 <header class="bar on-hero"><a class="logo" href="./"><img src="assets/orange.png" width="34" height="34" alt="">orange-wks</a><nav><a href="./#list">記事</a><a href="archive.html">Archive</a></nav></header>
 <main>
 <h1 class="vh">orange-wks</h1>
-<a class="hero" href="articles/no-fixed-number-film/"><img src="articles/no-fixed-number-film/hero.jpg" width="1280" height="720" alt=""><span class="in"><span class="tx"><span class="meta"><b>作品</b><span>2026.12.25</span></span><strong>ガウス関数の定理を、320 万個の点で 90 秒の映像にしました</strong><span class="ds">ガウス関数の和についての定理を、計算した 320 万個の点で表した 90 秒の映像です。個数と誤差の表、映像の見方、作り方を書きました。</span></span></span></a>
+<a class="hero" href="articles/how-many-gaussians-for-a-cliff/"><img src="articles/how-many-gaussians-for-a-cliff/hero.jpg" width="1280" height="720" alt=""><span class="in"><span class="tx"><span class="meta"><b>作品</b><span>2026.12.28</span></span><strong>崖の形に近づけるには、ガウス関数が最低何個いるか</strong><span class="ds">急に跳び上がる形を、なめらかなガウス関数の足し算で近づけました。2 個で誤差 22 %、24 個で 0.28 % です。最低何個いるのかの式を AI が証明し、Lean 4 で検証しました。</span></span></span></a>
 <section class="wrap sides" aria-label="新しい記事">
 <a class="card side moji" data-topic="AI" href="articles/galaxias-same-records/"><span class="tx"><span class="meta"><b>AI</b><span>2026.12.28</span></span><strong>同じ記録を持つ AI が 2 人いたら、思い出すことも同じになるか</strong><span class="ds">AI が「使った」と報告した記録は、次に前へ出ます。すると、代わりに見えなくなる記録が出ます。36 通りを比べた実験の結果です。</span></span></a>
+<a class="card side" data-topic="作品" href="articles/no-fixed-number-film/"><img src="articles/no-fixed-number-film/card.jpg" alt="" width="760" height="428" loading="lazy"><span class="tx"><span class="meta"><b>作品</b><span>2026.12.25</span></span><strong>ガウス関数の定理を、320 万個の点で 90 秒の映像にしました</strong><span class="ds">ガウス関数の和についての定理を、計算した 320 万個の点で表した 90 秒の映像です。個数と誤差の表、映像の見方、作り方を書きました。</span></span></a>
 <a class="card side" data-topic="作品" href="articles/truman-to-shii/"><img src="articles/truman-to-shii/card.jpg" alt="" width="320" height="320" loading="lazy"><span class="tx"><span class="meta"><b>作品</b><span>2026.12.18</span></span><strong>次の私へ、絵の続きを。</strong><span class="ds">Truman 2046の実験でAIが書いた手紙から、シイちゃんが翌朝の自分に託した絵まで。二つの書き置きをたどる７か月の研究史。</span></span></a>
-<a class="card side moji" data-topic="作品" href="mathdesk/"><span class="tx"><span class="meta"><b>作品</b><span>2026.12.12</span></span><strong>MathDesk — つまずいた所まで、戻って学べる。</strong><span class="ds">ペンギン先生と学ぶ対話型の数学学習アプリの紹介ページ（無料のβテスト中）</span></span></a>
 </section>
 <section class="wrap" id="list">
 <h2 class="sec">記事</h2>
 <div class="chips" role="group" aria-label="話題で絞る"><button type="button" aria-pressed="true">すべて</button><button type="button" aria-pressed="false">おすすめ</button><button type="button" aria-pressed="false">AI</button><button type="button" aria-pressed="false">開発</button><button type="button" aria-pressed="false">作品</button><button type="button" aria-pressed="false">考えごと</button></div>
 <div class="grid">
+<a class="card moji" data-topic="作品" href="mathdesk/"><span class="tx"><span class="meta"><b>作品</b><span>2026.12.12</span></span><strong>MathDesk — つまずいた所まで、戻って学べる。</strong><span class="ds">ペンギン先生と学ぶ対話型の数学学習アプリの紹介ページ（無料のβテスト中）</span></span></a>
 <a class="card moji" data-topic="作品" href="articles/mathdesk-hajimekata/"><span class="tx"><span class="meta"><b>作品</b><span>2026.11.21</span></span><strong>MathDesk のはじめ方（スマホで最初の授業まで）</strong><span class="ds">スマホでログインしてから最初の授業で質問するまでを、実際の画面で説明します</span></span></a>
 <a class="card moji" data-topic="開発" href="articles/claude-code-fast-jev-compaction/"><span class="tx"><span class="meta"><b>開発</b><span>2026.09.19</span></span><strong>fast-jev-compaction (Jev) で Claude Code の compaction を間引きに替えたら 1.4 秒</strong><span class="ds">Claude Code の compaction（context が溢れそうなときの会話圧縮）を、組込みの要約から fast-jev-compaction に替えました。Desktop app の session で 187,635 token を 33,447 token（82% 削減）に圧縮する...</span></span></a>
 <a class="card moji" data-topic="AI" href="articles/bonsai-27b-1bit-japanese-eval/"><span class="tx"><span class="meta"><b>AI</b><span>2026.07.16</span></span><strong>話題の 1-bit LLM「Bonsai 27B」、英語なら評判通り、日本語ではポンコツ…</strong><span class="ds">3.5GB で 27B が動く PrismML が 7/14 に出した Bonsai 27B が話題になっています。Qwen3.6-27B の重みを 1-bit（{-1, +1}）まで削って 3.5GB にしたモデルで、公称は「FP16 比 89.5% のベンチ維持」。 27B がスマホに載る、が売...</span></span></a>
@@ -62,7 +63,7 @@
 <a class="card" data-topic="AI" data-featured href="articles/llm-mechanism/"><img src="articles/llm-mechanism/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>AI</b><span>2026.02</span></span><strong>AIに「お前どうやって喋ってるの？」って聞いてみた — 納得するまで問い詰めた</strong><span class="ds">ワードベクトルからRLHFまで、Geminiに根掘り葉掘り聞いた対話記録。</span></span></a>
 </div>
 <button type="button" class="more" hidden>もっと見る</button>
-<p class="to-archive"><a href="archive.html">Archive（全 169 本）</a></p>
+<p class="to-archive"><a href="archive.html">Archive（全 170 本）</a></p>
 </section>
 </main>
 
