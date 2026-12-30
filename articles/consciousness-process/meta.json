@@ -1,8 +1,12 @@
 {
-  "title": "Consciousness Process (CP) — LLM にステートを与える仮説",
+  "title": "Consciousness Process (CP) — LLM にステートを与える仮説（2026年4月のメモ）",
   "description": "LLM のステートレス問題をどう解くか。走り続けるプロセスをステートと捉える CP 仮説と、左右脳が示す CP Stream の最小実現。",
-  "date": "2026-04-15",
-  "tags": ["AI", "意識研究"],
+  "date": "2026-12-30",
+  "tags": [
+    "AI",
+    "意識研究"
+  ],
   "cover": "cover.png",
-  "section": "recent"
+  "section": "recent",
+  "topic": "AI"
 }
