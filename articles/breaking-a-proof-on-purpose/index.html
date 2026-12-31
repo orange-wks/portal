@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>証明をわざと壊して、検査にかけた</title>
-  <meta property="og:title" content="証明をわざと壊して、検査にかけた">
-  <meta property="og:description" content="何でも通す検査では意味がないので、1 か所だけ差し替えた証明もかけてみた。">
+  <title>数学の証明をわざと壊して、検査にかけた</title>
+  <meta property="og:title" content="数学の証明をわざと壊して、検査にかけた">
+  <meta property="og:description" content="何でも通す検査では意味がないので、1 か所だけ差し替えた偽物の証明もかけてみた。">
   <meta property="og:image" content="https://orangewks.com/articles/breaking-a-proof-on-purpose/cover.png">
   <meta property="og:url" content="https://orangewks.com/articles/breaking-a-proof-on-purpose/">
   <meta property="og:type" content="article">
@@ -27,26 +27,26 @@
 
 <!-- portal:head -->
 <header class="bar on-hero"><a class="logo" href="../../"><img src="../../assets/orange.png" width="34" height="34" alt="">orange-wks</a><nav><a href="../../#list">記事</a><a href="../../archive.html">Archive</a></nav></header>
-<header class="hero bright"><img src="../../articles/breaking-a-proof-on-purpose/hero.jpg" width="1600" height="900" alt=""><div class="in"><div class="tx"><p class="meta"><b>作品</b><span>2026.12.31</span><span>約 1 分</span><span class="article-tag">数学</span><span class="article-tag">Lean</span><span class="article-tag">Claude</span></p><h1>証明をわざと壊して、検査にかけた</h1><p class="lede">何でも通す検査では意味がないので、1 か所だけ差し替えた証明もかけてみた。</p></div></div></header>
+<header class="hero bright"><img src="../../articles/breaking-a-proof-on-purpose/hero.jpg" width="1600" height="900" alt=""><div class="in"><div class="tx"><p class="meta"><b>作品</b><span>2026.12.31</span><span>約 1 分</span><span class="article-tag">数学</span><span class="article-tag">Lean</span><span class="article-tag">Claude</span></p><h1>数学の証明をわざと壊して、検査にかけた</h1><p class="lede">何でも通す検査では意味がないので、1 か所だけ差し替えた偽物の証明もかけてみた。</p></div></div></header>
 <!-- /portal:head -->
 
 <main class="cols">
   <div class="article-body">
 
-<p>研究を任せている AI に「Lean 4 などは使ってる？」と聞いた。Lean は、証明を 1 行ずつ機械で確かめるソフトだ。</p>
-<p>発表した 3 つの証明には使っていた。でも、いま進めている研究には使っていなかった。下書きが日ごとに変わる段階だから、だそうだ。それで、もう変わらない土台のところから Lean にかけてもらった。</p>
-<h2 id="s1">必ず奇数になる</h2>
-<p>研究は、<a href="../five-photos-of-an-atom/">原子の写真が何枚あれば、まっすぐ飛ぶ粒ではないとばれるか</a>、という話の続きだ。5 枚の例と 101 枚の例があった。どちらも奇数なのは偶然ではなくて、必要な最少の枚数は必ず奇数になる。これも Lean で証明できた。</p>
-<h2 id="s2">通るだけでは足りない</h2>
-<p>おもしろいのは検査のやり方だった。できた証明を、別々に作られた検査プログラム 6 本にかける。全部通った。</p>
-<p>でも、何でも通す検査だったら意味がない。そこで、証明を 1 か所だけわざと差し替えた控えを 4 種類作って、同じ 6 本にかける。こっちは 6 本とも、4 種類全部をはじいた。</p>
-<figure><video controls muted playsinline loop preload="none" poster="poster.jpg" width="1280" height="720" src="kensa.mp4" aria-label="正しい証明は 6 本とも通り、差し替えた控え 4 種類は 6 本ともはじかれる"></video><figcaption>正しい証明と、わざと差し替えた控え 4 種類。11 秒、音なし。</figcaption></figure>
-<p>Lean にかけたのは土台の部分で、定理は細かい物まで入れて 132 個。いちばん大きい定理の本体と、波そのものの計算は、まだかけていない。</p>
+<p>数学と物理の研究を AI に任せている。その AI に「Lean は使ってる？」と聞いた。Lean は、数学の証明を 1 行ずつ機械で確かめるソフトだ。</p>
+<p>前に発表した論文の証明には使っていた。でも、いま進めている分には使っていなかった。下書きが日ごとに変わる段階だから、という返事だった。それで、もう変わらない土台の定理から、Lean 用に書き直して確かめてもらった。</p>
+<h2 id="s1">通るだけでは足りない</h2>
+<p>おもしろいのはそのあとだ。Lean で通った証明を、Lean の証明を読める検査プログラム 6 本にもかける。1 本に間違いがあっても気づけるようにするためだ。全部通った。</p>
+<p>でも、何でも通す検査だったら意味がない。そこで、証明を 1 か所だけ別の物に差し替えた偽物を 4 種類作って、同じ 6 本にかける。こっちは 6 本とも、4 種類全部をはじいた。テストを書いたら、わざとバグを入れて落ちるかどうかを見るのと同じだ。</p>
+<figure><video controls muted playsinline loop preload="none" poster="poster.jpg" width="1280" height="720" src="kensa.mp4" aria-label="正しい証明は通り、偽物 4 種類ははじかれる"></video></figure>
+<h2 id="s2">最低限の回数は、必ず奇数</h2>
+<p>確かめた定理のひとつは、<a href="../five-photos-of-an-atom/">原子がただの粒ではないと見抜く</a>のに、最低何回測ればいいか、という話だ。見抜くには、決めた範囲の中に原子が何割いるかを何度か測って、割合が増えた分を足していく。増えた分を知るには、増える前と増えた後の 2 回が要る。最初の 1 回に 2 回ずつ足されていくので、答えは必ず 3、5、7 のような奇数になる。</p>
+<p>Lean にかけたのは土台の定理だけで、研究のいちばん大きい結果はまだかけていない。</p>
 
   </div><!-- /.article-body -->
 </main>
 <!-- portal:next -->
-<section class="wrap next"><h2 class="sec">次に読む</h2><div class="grid"><a class="card" data-topic="作品" href="../../articles/nutcracker-on-japanese-instruments/"><img src="../../articles/nutcracker-on-japanese-instruments/card.jpg" alt="" width="760" height="428" loading="lazy"><span class="tx"><span class="meta"><b>作品</b><span>2026.12.30</span></span><strong>和楽器で弾いても、洋風のままだった</strong><span class="ds">「くるみ割り人形」のパ・ド・ドゥを尺八と箏と三味線で編曲してもらったら、すっごい洋風だった。音階を日本の物に替える前と後を聴き比べられる。</span></span></a><a class="card" data-topic="作品" href="../../articles/five-photos-of-an-atom/"><img src="../../articles/five-photos-of-an-atom/card.jpg" alt="" width="760" height="428" loading="lazy"><span class="tx"><span class="meta"><b>作品</b><span>2026.12.30</span></span><strong>写真が 5 枚そろうと、原子が足りなくなる</strong><span class="ds">待つ時間を変えて原子の写真を 5 枚撮る。どの 1 枚を抜いても説明がつくのに、5 枚そろうと原子が足りなくなる、という計算の話。</span></span></a><a class="card" data-topic="作品" href="../../articles/how-many-gaussians-for-a-cliff/"><img src="../../articles/how-many-gaussians-for-a-cliff/card.jpg" alt="" width="760" height="428" loading="lazy"><span class="tx"><span class="meta"><b>作品</b><span>2026.12.28</span></span><strong>崖の形に近づけるには、ガウス関数が最低何個いるか</strong><span class="ds">急に跳び上がる形を、なめらかなガウス関数の足し算で近づけました。2 個で誤差 22 %、24 個で 0.28 % です。最低何個いるのかの式を AI が証明し、Lean 4 で検証しました。</span></span></a></div></section><!-- /portal:next -->
+<section class="wrap next"><h2 class="sec">次に読む</h2><div class="grid"><a class="card moji" data-topic="作品" href="../../articles/zero-defects-fails-the-experiment/"><span class="tx"><span class="meta"><b>作品</b><span>2026.12.30</span></span><strong>不良品が 0 個だと、不合格になる実験</strong><span class="ds">不良品は多すぎても、0 でも不合格になった…</span></span></a><a class="card" data-topic="作品" href="../../articles/nutcracker-on-japanese-instruments/"><img src="../../articles/nutcracker-on-japanese-instruments/card.jpg" alt="" width="760" height="428" loading="lazy"><span class="tx"><span class="meta"><b>作品</b><span>2026.12.30</span></span><strong>和楽器で弾いても、洋風のままだった</strong><span class="ds">「くるみ割り人形」のパ・ド・ドゥを尺八と箏と三味線で編曲してもらったら、すっごい洋風だった。音階を日本の物に替える前と後を聴き比べられる。</span></span></a><a class="card" data-topic="作品" href="../../articles/five-photos-of-an-atom/"><img src="../../articles/five-photos-of-an-atom/card.jpg" alt="" width="760" height="428" loading="lazy"><span class="tx"><span class="meta"><b>作品</b><span>2026.12.30</span></span><strong>5 回測ると、ただの粒ではないとばれる</strong><span class="ds">原子をただの粒だと考えて足し算すると、100% を超える。5 回のうちどの 1 回を抜いても超えないのに、という計算の話。</span></span></a></div></section><!-- /portal:next -->
 
 </body>
 </html>
