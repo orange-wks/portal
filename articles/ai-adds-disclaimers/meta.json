@@ -1,0 +1,13 @@
+{
+  "title": "AI に文章を直してもらうと、断り書きが増える",
+  "description": "Claude に手伝ってもらったら、冒頭に断り書きが 3 段落並んでいた。",
+  "date": "2026-12-31",
+  "tags": [
+    "AI",
+    "文章",
+    "Claude"
+  ],
+  "cover": "poster.jpg",
+  "topic": "AI",
+  "section": "recent"
+}
