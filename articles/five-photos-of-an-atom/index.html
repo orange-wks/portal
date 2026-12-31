@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>写真が 5 枚そろうと、原子が足りなくなる</title>
+  <meta property="og:title" content="写真が 5 枚そろうと、原子が足りなくなる">
+  <meta property="og:description" content="待つ時間を変えて原子の写真を 5 枚撮る。どの 1 枚を抜いても説明がつくのに、5 枚そろうと原子が足りなくなる、という計算の話。">
+  <meta property="og:image" content="https://orangewks.com/articles/five-photos-of-an-atom/cover.png">
+  <meta property="og:url" content="https://orangewks.com/articles/five-photos-of-an-atom/">
+  <meta property="og:type" content="article">
+  <meta name="twitter:image" content="https://orangewks.com/articles/five-photos-of-an-atom/cover.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+  <link rel="stylesheet" href="../../assets/article.css">
+  <style>
+    .article-body video { display: block; width: 100%; height: auto; border-radius: 8px; background: #05070d; }
+    .article-body figure { margin: 1.5rem 0; }
+    .article-body figcaption { color: #666; font-size: 0.88rem; margin-top: 0.5rem; }
+    .article-body .t { overflow-x: auto; }
+    .article-body .t table { width: auto; font-variant-numeric: tabular-nums; }
+    .article-body .t th, .article-body .t td { padding: 0.35rem 1rem; text-align: right; white-space: nowrap; }
+    @media (prefers-color-scheme: dark) { .article-body figcaption { color: var(--text-muted); } }
+  </style>
+</head>
+<body>
+
+<!-- portal:head -->
+<header class="bar on-hero"><a class="logo" href="../../"><img src="../../assets/orange.png" width="34" height="34" alt="">orange-wks</a><nav><a href="../../#list">記事</a><a href="../../archive.html">Archive</a></nav></header>
+<header class="hero bright"><img src="../../articles/five-photos-of-an-atom/hero.jpg" width="1600" height="900" alt=""><div class="in"><div class="tx"><p class="meta"><b>作品</b><span>2026.12.30</span><span>約 1 分</span><span class="article-tag">量子</span><span class="article-tag">数学</span><span class="article-tag">ガウス関数</span></p><h1>写真が 5 枚そろうと、原子が足りなくなる</h1><p class="lede">待つ時間を変えて原子の写真を 5 枚撮る。どの 1 枚を抜いても説明がつくのに、5 枚そろうと原子が足りなくなる、という計算の話。</p></div></div></header>
+<!-- /portal:head -->
+
+<main class="cols">
+  <div class="article-body">
+
+<p><a href="../how-many-gaussians-for-a-cliff/">ガウス関数の研究</a>を AI たちに任せている。ずっと個数を数える話が続いていたので、別の属性を掘ってほしいと頼んだら、原子の写真の話を持ってきた。</p>
+<p>原子を 1 個用意して、少し待って、どこにいるかを 1 回だけ記録する。これを大勢の原子で繰り返すと、「この時間だけ待つと、どこに何割いるか」という写真が 1 枚できる。待つ時間を変えて、5 枚撮る。</p>
+<p>写真の上に区間をひとつ決めて、その中にいた割合だけを読む。計算ではこうなる。</p>
+<div class="t"><table><thead><tr><th>1 枚目</th><th>2 枚目</th><th>3 枚目</th><th>4 枚目</th><th>5 枚目</th></tr></thead><tbody><tr><td>61.17%</td><td>8.92%</td><td>16.06%</td><td>8.73%</td><td>44.64%</td></tr></tbody></table></div>
+<h2 id="s1">足すと 100% を超える</h2>
+<p>原子が、ただの粒としてまっすぐ飛んでいるだけだと考えてみる。出発点も向きも速さも、1 個ずつ好きに決めていい。ただし、まっすぐ飛ぶので、一度区間を出た原子はもう戻ってこない。</p>
+<p>ということは、割合が増えたら、その分は新しく入ってきた原子だ。最初に 61.17% いて、2 枚目から 3 枚目で 7.14% 増えて、4 枚目から 5 枚目で 35.92% 増える。全部足すと 104.23%。原子が足りない。まっすぐ飛ぶ粒では、この 5 枚は説明できない。</p>
+<h2 id="s2">1 枚抜くと、説明がつく</h2>
+<p>ところが、5 枚のうちどの 1 枚を抜いても、残りの 4 枚は「まっすぐ飛んだだけ」で説明がついてしまう。5 枚そろって、初めてばれる。</p>
+<figure><video controls muted playsinline loop preload="none" poster="poster.jpg" width="1280" height="720" src="shashin.mp4" aria-label="5 枚の写真から 1 枚ずつ抜き、最後にそろえると 104.23% になる"></video><figcaption>1 枚ずつ抜いて、最後にそろえる。13 秒、音なし。</figcaption></figure>
+<p>もっと単純な、山を 2 つ重ねた波では、100 枚までは説明がついて、うまく選んだ 101 枚で初めてばれる例もあるそうだ。超える量は、ほんのわずか。</p>
+<p>5 枚の数字は、別の AI が別のやり方で計算しても同じになった。原子を使った実験は、まだしていない。</p>
+
+  </div><!-- /.article-body -->
+</main>
+<!-- portal:next -->
+<section class="wrap next"><h2 class="sec">次に読む</h2><div class="grid"><a class="card" data-topic="作品" href="../../articles/how-many-gaussians-for-a-cliff/"><img src="../../articles/how-many-gaussians-for-a-cliff/card.jpg" alt="" width="760" height="428" loading="lazy"><span class="tx"><span class="meta"><b>作品</b><span>2026.12.28</span></span><strong>崖の形に近づけるには、ガウス関数が最低何個いるか</strong><span class="ds">急に跳び上がる形を、なめらかなガウス関数の足し算で近づけました。2 個で誤差 22 %、24 個で 0.28 % です。最低何個いるのかの式を AI が証明し、Lean 4 で検証しました。</span></span></a><a class="card" data-topic="作品" href="../../articles/garden-that-follows-the-date/"><img src="../../articles/garden-that-follows-the-date/card.jpg" alt="" width="760" height="428" loading="lazy"><span class="tx"><span class="meta"><b>作品</b><span>2026.12.27</span></span><strong>日付で季節が変わる庭</strong><span class="ds">AI のシイちゃんの家に庭ができた。日付で季節が毎日少しずつ動いて、雪が積もる日も先に決まっている。iPhone を窓にして中を見る試作も。</span></span></a><a class="card" data-topic="作品" href="../../articles/no-fixed-number-film/"><img src="../../articles/no-fixed-number-film/card.jpg" alt="" width="760" height="428" loading="lazy"><span class="tx"><span class="meta"><b>作品</b><span>2026.12.25</span></span><strong>ガウス関数の定理を、320 万個の点で 90 秒の映像にしました</strong><span class="ds">ガウス関数の和についての定理を、計算した 320 万個の点で表した 90 秒の映像です。個数と誤差の表、映像の見方、作り方を書きました。</span></span></a></div></section><!-- /portal:next -->
+
+</body>
+</html>
