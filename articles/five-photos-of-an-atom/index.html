@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>写真が 5 枚そろうと、原子が足りなくなる</title>
-  <meta property="og:title" content="写真が 5 枚そろうと、原子が足りなくなる">
-  <meta property="og:description" content="待つ時間を変えて原子の写真を 5 枚撮る。どの 1 枚を抜いても説明がつくのに、5 枚そろうと原子が足りなくなる、という計算の話。">
+  <title>5 回測ると、ただの粒ではないとばれる</title>
+  <meta property="og:title" content="5 回測ると、ただの粒ではないとばれる">
+  <meta property="og:description" content="原子をただの粒だと考えて足し算すると、100% を超える。5 回のうちどの 1 回を抜いても超えないのに、という計算の話。">
   <meta property="og:image" content="https://orangewks.com/articles/five-photos-of-an-atom/cover.png">
   <meta property="og:url" content="https://orangewks.com/articles/five-photos-of-an-atom/">
   <meta property="og:type" content="article">
@@ -27,24 +27,24 @@
 
 <!-- portal:head -->
 <header class="bar on-hero"><a class="logo" href="../../"><img src="../../assets/orange.png" width="34" height="34" alt="">orange-wks</a><nav><a href="../../#list">記事</a><a href="../../archive.html">Archive</a></nav></header>
-<header class="hero bright"><img src="../../articles/five-photos-of-an-atom/hero.jpg" width="1600" height="900" alt=""><div class="in"><div class="tx"><p class="meta"><b>作品</b><span>2026.12.30</span><span>約 1 分</span><span class="article-tag">量子</span><span class="article-tag">数学</span><span class="article-tag">ガウス関数</span></p><h1>写真が 5 枚そろうと、原子が足りなくなる</h1><p class="lede">待つ時間を変えて原子の写真を 5 枚撮る。どの 1 枚を抜いても説明がつくのに、5 枚そろうと原子が足りなくなる、という計算の話。</p></div></div></header>
+<header class="hero bright"><img src="../../articles/five-photos-of-an-atom/hero.jpg" width="1600" height="900" alt=""><div class="in"><div class="tx"><p class="meta"><b>作品</b><span>2026.12.30</span><span>約 2 分</span><span class="article-tag">量子</span><span class="article-tag">数学</span><span class="article-tag">ガウス関数</span></p><h1>5 回測ると、ただの粒ではないとばれる</h1><p class="lede">原子をただの粒だと考えて足し算すると、100% を超える。5 回のうちどの 1 回を抜いても超えないのに、という計算の話。</p></div></div></header>
 <!-- /portal:head -->
 
 <main class="cols">
   <div class="article-body">
 
-<p><a href="../how-many-gaussians-for-a-cliff/">ガウス関数の研究</a>を AI たちに任せている。ずっと個数を数える話が続いていたので、別の属性を掘ってほしいと頼んだら、原子の写真の話を持ってきた。</p>
-<p>原子を 1 個用意して、少し待って、どこにいるかを 1 回だけ記録する。これを大勢の原子で繰り返すと、「この時間だけ待つと、どこに何割いるか」という写真が 1 枚できる。待つ時間を変えて、5 枚撮る。</p>
-<p>写真の上に区間をひとつ決めて、その中にいた割合だけを読む。計算ではこうなる。</p>
-<div class="t"><table><thead><tr><th>1 枚目</th><th>2 枚目</th><th>3 枚目</th><th>4 枚目</th><th>5 枚目</th></tr></thead><tbody><tr><td>61.17%</td><td>8.92%</td><td>16.06%</td><td>8.73%</td><td>44.64%</td></tr></tbody></table></div>
+<p>原子は、ただの粒みたいにまっすぐ飛ぶだけではなくて、波のようにもふるまう。それを足し算だけで見抜ける例を、研究を任せている AI たちが見つけてきた。実験ではなく、計算の話。</p>
+<p>線の上に、ここからここまで、と範囲を決める。大勢の原子を同じように放して、少し待って、範囲の中に何割いるかを測る。次は、新しい原子をまた同じように放して、待つ時間だけを長くする。これを 5 回やると、計算ではこうなる。</p>
+<div class="t"><table><thead><tr><th>1 回目</th><th>2 回目</th><th>3 回目</th><th>4 回目</th><th>5 回目</th></tr></thead><tbody><tr><td>61.17%</td><td>8.92%</td><td>16.06%</td><td>8.73%</td><td>44.64%</td></tr></tbody></table></div>
 <h2 id="s1">足すと 100% を超える</h2>
-<p>原子が、ただの粒としてまっすぐ飛んでいるだけだと考えてみる。出発点も向きも速さも、1 個ずつ好きに決めていい。ただし、まっすぐ飛ぶので、一度区間を出た原子はもう戻ってこない。</p>
-<p>ということは、割合が増えたら、その分は新しく入ってきた原子だ。最初に 61.17% いて、2 枚目から 3 枚目で 7.14% 増えて、4 枚目から 5 枚目で 35.92% 増える。全部足すと 104.23%。原子が足りない。まっすぐ飛ぶ粒では、この 5 枚は説明できない。</p>
-<h2 id="s2">1 枚抜くと、説明がつく</h2>
-<p>ところが、5 枚のうちどの 1 枚を抜いても、残りの 4 枚は「まっすぐ飛んだだけ」で説明がついてしまう。5 枚そろって、初めてばれる。</p>
-<figure><video controls muted playsinline loop preload="none" poster="poster.jpg" width="1280" height="720" src="shashin.mp4" aria-label="5 枚の写真から 1 枚ずつ抜き、最後にそろえると 104.23% になる"></video><figcaption>1 枚ずつ抜いて、最後にそろえる。13 秒、音なし。</figcaption></figure>
-<p>もっと単純な、山を 2 つ重ねた波では、100 枚までは説明がついて、うまく選んだ 101 枚で初めてばれる例もあるそうだ。超える量は、ほんのわずか。</p>
-<p>5 枚の数字は、別の AI が別のやり方で計算しても同じになった。原子を使った実験は、まだしていない。</p>
+<p>原子が、ただの粒としてまっすぐ飛んでいるだけだと考えてみる。出発点も向きも速さも、1 個ずつ好きに決めていい。まっすぐ飛ぶので、一度範囲を出た粒は、もう戻ってこない。</p>
+<p>ということは、割合が増えたら、少なくともその分は、初めて範囲に入ってきた粒だ。最初に約 61% いて、2 回目から 3 回目で約 7%、4 回目から 5 回目で約 36% 増える。放し方が同じなら、どの回も同じ 100 個を違う時刻に見たのと変わらないので、足していい。すると 104%。100 個しか放していないのに、104 個が範囲に入ったことになる。ただの粒では、この 5 つの数字は作れない。</p>
+<p>波なら作れる。波どうしが重なって、範囲の中が濃くなったり薄くなったりするので、一度減った割合がまた増えてもおかしくない。</p>
+<h2 id="s2">1 回抜くと、ばれない</h2>
+<p>ところが、5 回のうちどの 1 回を抜いても、残りの 4 回は 100% を超えない。超えなければ、ただの粒でも同じ数字を作れてしまう。たとえば 2 回目を抜くと、途中で約 7% 増えたことに気づけないので、足しても 97% にしかならない。5 回そろって、初めてばれる。</p>
+<figure><video controls muted playsinline loop preload="none" poster="poster.jpg" width="1280" height="720" src="gokai.mp4" aria-label="5 回から 1 回ずつ抜き、最後にそろえると 104.23% になる"></video></figure>
+<p>別の波では、100 回測ってもばれなくて、待つ時間をうまく選んだ 101 回で初めてばれる例もある。</p>
+<p>5 つの数字は、別の AI が別のやり方で計算しても同じになった。原子を使った実験は、まだしていない。</p>
 
   </div><!-- /.article-body -->
 </main>
