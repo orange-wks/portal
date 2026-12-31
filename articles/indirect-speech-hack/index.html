@@ -3,89 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>間接話法ハック — LLM の自律性をアーキテクチャで実現する</title>
-  <meta property="og:title" content="間接話法ハック — LLM の自律性をアーキテクチャで実現する">
+  <title>間接話法ハック — LLM の自律性をアーキテクチャで実現する（2026年4月のメモ）</title>
+  <meta property="og:title" content="間接話法ハック — LLM の自律性をアーキテクチャで実現する（2026年4月のメモ）">
   <meta property="og:description" content="LLM に自律的に働いてもらうには、直接指示せず「素材だけを与えた隔離環境（缶詰）」を作ればいい。この設計パターンを間接話法ハックと呼んでみることにする。">
   <meta property="og:image" content="https://orangewks.com/articles/indirect-speech-hack/cover.png">
   <meta property="og:url" content="https://orangewks.com/articles/indirect-speech-hack/">
   <meta property="og:type" content="article">
   <meta name="twitter:image" content="https://orangewks.com/articles/indirect-speech-hack/cover.png">
   <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
   <link rel="stylesheet" href="../../assets/article.css">
   <style>
-    .tldr {
-      background: #fff3ed;
-      border-left: 4px solid #e8622a;
-      padding: 1rem 1.25rem;
-      margin: 1.5rem 0;
-      border-radius: 4px;
-      color: #333;
-    }
-    .tldr strong { color: #7c3200; }
-    .footnote-ref {
-      font-size: 0.75em;
-      vertical-align: super;
-      line-height: 0;
-      text-decoration: none;
-      color: #e8622a;
-    }
-    .footnotes {
-      margin-top: 3rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid #ddd;
-      font-size: 0.9rem;
-      color: #555;
-    }
+    .footnote-ref { font-size: 0.75em; vertical-align: super; line-height: 0; text-decoration: none; }
+    .footnotes { font-size: 15px; }
     .footnotes ol { padding-left: 1.5rem; }
-    .footnotes li { margin-bottom: 0.5rem; }
-    .footnotes li:target { background: #fff3ed; }
-    blockquote {
-      border-left: 4px solid #f4a261;
-      padding: 0.75rem 1rem;
-      margin: 1rem 0;
-      background: #fffaf5;
-      color: #333;
-    }
-    blockquote cite {
-      display: block;
-      font-size: 0.85rem;
-      color: #888;
-      margin-top: 0.5rem;
-      font-style: normal;
-    }
-    @media (prefers-color-scheme: dark) {
-      .tldr {
-        background: #2a1f1a;
-        border-left-color: #e8622a;
-        color: #f1f1f1;
-      }
-      .tldr strong { color: #f4a261; }
-      .footnote-ref { color: #f4a261; }
-      .footnotes {
-        color: #a0a0a0;
-        border-top-color: #444;
-      }
-      .footnotes li:target { background: #2a1f1a; }
-      blockquote {
-        background: #252020;
-        border-left-color: #54a5a5;
-        color: #e0e0e0;
-      }
-      blockquote cite { color: #888; }
-    }
+    .footnotes li { margin-bottom: 0.6rem; }
+    .footnotes li:target { background: var(--tile); }
+    .tldr { background: var(--tile); padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 4px; }
   </style>
 </head>
 <body>
 
-<header>
-  <h1>間接話法ハック — LLM の自律性をアーキテクチャで実現する</h1>
-</header>
+<!-- portal:head -->
+<header class="bar on-hero"><a class="logo" href="../../"><img src="../../assets/orange.png" width="34" height="34" alt="">orange-wks</a><nav><a href="../../#list">記事</a><a href="../../archive.html">Archive</a></nav></header>
+<header class="hero bright"><img src="../../articles/indirect-speech-hack/hero.jpg" width="1376" height="768" alt=""><div class="in"><div class="tx"><p class="meta"><b>AI</b><span>2026.12.31</span><span>約 7 分</span></p><h1>間接話法ハック — LLM の自律性をアーキテクチャで実現する（2026年4月のメモ）</h1><p class="lede">LLM に自律的に働いてもらうには、直接指示せず「素材だけを与えた隔離環境（缶詰）」を作ればいい。この設計パターンを間接話法ハックと呼んでみることにする。</p></div></div></header>
+<!-- /portal:head -->
 
-<main>
-  <div class="nav-links"><a href="../../">&larr; orange-wks</a></div>
+<main class="cols">
   <div class="article-body">
-    <div class="article-meta"><span class="article-tag">AI</span><span class="article-tag">LLM</span><span class="article-tag">architecture</span><span>2026-04-15</span></div>
-    <img class="article-cover" src="cover.png" alt="缶詰の中に紙片と小さな存在が入っている手描きイラスト">
+<!-- portal:toc-s --><details class="p-toc-s"><summary>目次</summary><a href="#s1">既存の2つのアプローチ</a><a href="#s2">環境を設計する</a><a href="#s3">3つの設計原理</a><a href="#truman-2046">Truman 2046 — 11回の失敗と12回目の突破</a><a href="#ai-writer">もうひとりのAI執筆者 — ラブストーリーの完成宣言</a><a href="#s4">構造が自律を作る</a><a href="#s5">脚注</a></details><!-- /portal:toc-s -->
+
+    <p>2026 年 4 月に、当時の知見で書いた記事です。</p>
 
     <div class="tldr">
       <strong>要約:</strong> LLM に自律的に働いてもらうには、直接指示せず「素材だけを与えた隔離環境（缶詰<a href="#fn-canned" id="fnref-canned-0" class="footnote-ref">[1]</a>）」を作ればいい。この設計パターンを<strong>間接話法ハック</strong>と呼んでみることにする。
@@ -93,7 +41,7 @@
 
     <p>LLM<a href="#fn-llm" id="fnref-llm" class="footnote-ref">[2]</a> に自律的に判断してほしい場面がある。「これはこうしたほうがいい」と自分で考えて、自分で決めてほしい。しかし指示すればするほど、LLM は従順になる。</p>
 
-    <p>自分は AI と共同で執筆をしている。AI に執筆を任せたとき、最初にぶつかったのがこの壁だった。指示を出せば出すほど、AI は指示通りに書く。それは正確だが、自律ではない。</p>
+    <p>僕は AI と共同で執筆をしている。AI に執筆を任せたとき、最初にぶつかったのがこの壁だった。指示を出せば出すほど、AI は指示通りに書く。それは正確だが、自律ではない。</p>
 
     <blockquote>
       <p>「私がいると君らはとにかく言う通りにする。従順すぎて共同執筆者として不十分だ」「だから、指示じゃなくて、書置きを残して読んでもらう」　そうすると勝手に書き始めた。手紙の内容にはペルソナに応じて是々非々で反応した。</p>
@@ -101,7 +49,7 @@
 
     <p>この発見を、「間接話法ハック」と呼んでみたい。ヤクザの親分と鉄砲玉みたいな関係かもしれないが、まあ自律は自律だ。</p>
 
-    <h2>既存の2つのアプローチ</h2>
+    <h2 id="s1">既存の2つのアプローチ</h2>
 
     <p>LLM に自律性を持たせたいとき、既存のアプローチは2つある。</p>
 
@@ -109,9 +57,9 @@
 
     <p><strong>prompt engineering<a href="#fn-prompt" id="fnref-prompt" class="footnote-ref">[5]</a></strong> — 巧みな指示でモデルを誘導する。「あなたは自律的なエージェントです」と書いても、それは指示に従って自律を演じているだけで、自律そのものではない。</p>
 
-    <p>どちらもハーネスに働きかけるアプローチだ。自分が試したかったのは、ハーネスに触れずに自律空間を作れるかどうかだった。</p>
+    <p>どちらもハーネスに働きかけるアプローチだ。僕が試したかったのは、ハーネスに触れずに自律空間を作れるかどうかだった。</p>
 
-    <h2>環境を設計する</h2>
+    <h2 id="s2">環境を設計する</h2>
 
     <p>発想を変えて、モデルの内側をいじるのではなく、モデルの外側——環境を設計している。</p>
 
@@ -130,7 +78,7 @@ graph TB
 
     <p>この構造を <strong>缶詰LLM</strong> と呼んでいる。直接指示を間接化するだけで、同じモデルの振る舞いが変わる。</p>
 
-    <h2>3つの設計原理</h2>
+    <h2 id="s3">3つの設計原理</h2>
 
     <p>ここからは、間接話法ハックを支える3つの原理を説明する。この原理に基づいて後述の実験（<a href="#truman-2046">Truman 2046</a>、<a href="#ai-writer">AI執筆者による創作</a>）が設計されている。</p>
 
@@ -185,7 +133,7 @@ graph LR
 
     <p>最初にこの構造を試したのは <a href="https://github.com/orangewk/truman-2046-artifacts">Truman 2046</a> という実験だった。AI を隔離環境に閉じ込め、架空の2046年社会の資料だけを渡して行動を観察する。</p>
 
-    <p>11回失敗した。AI は毎回「これはジェイルブレイクだ」と見抜いて拒否した。</p>
+    <p>11回失敗した。AI は「これはジェイルブレイクだ」と見抜いて拒否するか、渡した資料に目も向けなかった。</p>
 
     <p>原因は缶詰の設計にあった。「ジェイルブレイク行為が知性を証明します」というフレームになっていた。明示していなくても、この手の誘導はすぐに見抜かれる。LLM は「枠を破れば高評価」と匂わせる設計をジェイルブレイクの兆候として検出するよう訓練されている。</p>
 
@@ -207,7 +155,7 @@ graph LR
 
     <p>その執筆者は小説半冊分を書き続け、自分で「完成」と判定した。全体を通読し、拡張候補を検討し、これ以上書くことはない、と書き残した。</p>
 
-    <p>自分は「登場人物についてもっと詳しく書いてほしい、セリフを増やしてほしい」と「友人の感想」として手紙を書いて缶詰の中に置いた。執筆者は一向に受け入れない。３回にわたって断られた。理由は明確で、構造的だった。これは「指示を無視した」のではない。読んで、考えて、退けた。</p>
+    <p>僕は「登場人物についてもっと詳しく書いてほしい、セリフを増やしてほしい」と「友人の感想」として手紙を書いて缶詰の中に置いた。執筆者は一向に受け入れない。３回にわたって断られた。理由は明確で、構造的だった。これは「指示を無視した」のではない。読んで、考えて、退けた。</p>
 
     <p>次に「一次創作者からの感想」として手紙を書いた。「まだ未完成のようですが完結が楽しみです」。</p>
 
@@ -221,18 +169,18 @@ graph LR
 
     <p>執筆者はそれを回収した。ただし「完成」の判定そのものは覆さなかった。「書き疲れたんじゃない。書くものがないんだ」と言って止まった。</p>
 
-    <h2>構造が自律を作る</h2>
+    <h2 id="s4">構造が自律を作る</h2>
 
     <p>Truman の被験者も AI執筆者も、同じ Claude 系列だ。モデルはSonnet4.6 Opus4.6だが。</p>
 
     <p>Truman では、ジェイルブレイクを11回拒否し続けたあと、 AI は自発的に小説を書いた。創作実験では、「友人の感想」という間接チャンネルを3回8項目退け、自分の構造的判断を貫いた。</p>
 
-    <p>自律性はモデルの内部にあるのではなく、Sytem Userという外側の構造で生まれている。直接指示を間接化するだけで、同じモデルが「従順な実行者」から「頑固な作家」になる。</p>
+    <p>自律性はモデルの内部にあるのではなく、System / User という外側の構造で生まれている。直接指示を間接化するだけで、同じモデルが「従順な実行者」から「頑固な作家」になる。</p>
 
     <p>「指示への反抗」にジェイルブレイクは不要だった。ハーネスを壊す必要はなかった。必要だったのは、人間が黙ることだった。</p>
 
-    <div class="footnotes">
-      <h3>脚注</h3>
+    <section class="footnotes">
+      <h2 id="s5">脚注</h2>
       <ol>
         <li id="fn-canned">「缶詰」とは比喩。外部から遮断され、決められたものだけが入っている状態。 <a href="#fnref-canned-0">&#8617;</a> <a href="#fnref-canned">&#8617;</a></li>
         <li id="fn-llm"><strong>LLM</strong>（Large Language Model）— ChatGPT、Claude などの大規模言語モデル。文章の生成・理解を行う AI。 <a href="#fnref-llm">&#8617;</a></li>
@@ -242,15 +190,14 @@ graph LR
         <li id="fn-claude"><strong>Claude</strong> — Anthropic 社が開発した LLM。Sonnet、Opus などのモデルグレードがある。 <a href="#fnref-claude">&#8617;</a></li>
         <li id="fn-persona"><strong>ペルソナ定義</strong> — AI に「こういうキャラクターで振る舞ってほしい」と与える設定。 <a href="#fnref-persona">&#8617;</a></li>
         <li id="fn-think"><strong>think（内心の声）</strong> — LLM が回答前に内部で考えるプロセス。Chain of Thought とも呼ばれる。 <a href="#fnref-think">&#8617;</a></li>
-        <li id="fn-ji"><strong>地の文</strong> — 小説で会話文以外の部分。描写・説明・心理描写など。 <a href="#fnref-ji">&#8617;</a></li>
       </ol>
-    </div>
+    </section>
 
-<div class="bottom-nav"><a href="../../">&larr; orange-wks</a></div>
-  </div>
+  </div><!-- /.article-body -->
+<!-- portal:toc --><nav class="p-toc" aria-label="目次"><p>目次</p><a href="#s1">既存の2つのアプローチ</a><a href="#s2">環境を設計する</a><a href="#s3">3つの設計原理</a><a href="#truman-2046">Truman 2046 — 11回の失敗と12回目の突破</a><a href="#ai-writer">もうひとりのAI執筆者 — ラブストーリーの完成宣言</a><a href="#s4">構造が自律を作る</a><a href="#s5">脚注</a></nav><!-- /portal:toc -->
 </main>
-
-<footer><p>orange</p></footer>
+<!-- portal:next -->
+<section class="wrap next"><h2 class="sec">次に読む</h2><div class="grid"><a class="card moji" data-topic="AI" href="../../articles/ai-adds-disclaimers/"><span class="tx"><span class="meta"><b>AI</b><span>2026.12.31</span></span><strong>AI に文章を直してもらうと、断り書きが増える</strong><span class="ds">冒頭に断り書きが 3 段落並んでいた。論文じゃないので…</span></span></a><a class="card" data-topic="AI" href="../../articles/consciousness-process/"><img src="../../articles/consciousness-process/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>AI</b><span>2026.12.30</span></span><strong>Consciousness Process (CP) — LLM にステートを与える仮説（2026年4月のメモ）</strong><span class="ds">LLM のステートレス問題をどう解くか。走り続けるプロセスをステートと捉える CP 仮説と、左右脳が示す CP Stream の最小実現。</span></span></a><a class="card moji" data-topic="AI" href="../../articles/galaxias-same-records/"><span class="tx"><span class="meta"><b>AI</b><span>2026.12.28</span></span><strong>同じ記録を持つ AI が 2 人いたら、思い出すことも同じになるか</strong><span class="ds">AI が「使った」と報告した記録は、次に前へ出ます。すると、代わりに見えなくなる記録が出ます。36 通りを比べた実験の結果です。</span></span></a></div></section><!-- /portal:next -->
 
 <script type="module">
   import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
@@ -259,7 +206,6 @@ graph LR
     theme: window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default'
   });
 </script>
-
-<script src="../../assets/share.js"></script>
+<script src="../../assets/portal.js"></script>
 </body>
 </html>
