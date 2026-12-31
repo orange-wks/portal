@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LLM に動詞を与える — ハーネスエンジニアリングは現代のアフォーダンス理論である（2026年6月のメモ）</title>
+  <meta property="og:title" content="LLM に動詞を与える — ハーネスエンジニアリングは現代のアフォーダンス理論である（2026年6月のメモ）">
+  <meta property="og:description" content="道具を持たせるとは、AI に「動詞」を渡すこと。「読む」「残す」「試す」をどう置くかで、AI のふるまいが決まる。">
+  <meta property="og:image" content="https://orangewks.com/assets/ogp.jpg">
+  <meta property="og:url" content="https://orangewks.com/articles/llm-agent-affordance-engineering/">
+  <meta property="og:type" content="article">
+  <meta name="twitter:image" content="https://orangewks.com/assets/ogp.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+  <link rel="stylesheet" href="../../assets/article.css">
+</head>
+<body>
+
+<!-- portal:head -->
+<header class="bar on-orange"><a class="logo" href="../../"><img src="../../assets/orange.png" width="34" height="34" alt="">orange-wks</a><nav><a href="../../#list">記事</a><a href="../../archive.html">Archive</a></nav></header>
+<header class="hero plain long"><div class="in"><div class="tx"><p class="meta"><b>AI</b><span>2026.12.31</span><span>約 2 分</span></p><h1>LLM に動詞を与える — ハーネスエンジニアリングは現代のアフォーダンス理論である（2026年6月のメモ）</h1><p class="lede">道具を持たせるとは、AI に「動詞」を渡すこと。「読む」「残す」「試す」をどう置くかで、AI のふるまいが決まる。</p></div></div></header>
+<!-- /portal:head -->
+
+<main class="cols">
+  <div class="article-body">
+<!-- portal:toc-s --><details class="p-toc-s"><summary>目次</summary><a href="#s1">道具は動詞を渡している</a><a href="#s2">同じ道具でも、置き場所で動詞が変わる</a><a href="#s3">性格を書くより、動詞を置く</a><a href="#s4">「AI が自分からやった」と言う前に</a></details><!-- /portal:toc-s -->
+
+    <p>2026 年 6 月に Codex と話していて、僕が「最近はやりのハーネスエンジニアリングって、現代によみがえったアフォーダンス理論だったりしないかしら」と言いました。「動詞をもつことがアフォーダンスだよ」とも。それを Codex に文章にしてもらい、Claude に読みやすく直してもらったのがこの記事です。</p>
+
+    <h2 id="s1">道具は動詞を渡している</h2>
+    <p>AI に長い作業を任せるとき、「こう考えろ」「こう振る舞え」と書くだけでは安定しません。何を読めるか、どこに書けるか、何を実行できるか、何が記録に残るか、どこから先は拒否されるか。こうした周りの環境が、AI の行動を決めます。この環境を設計することが、ハーネスエンジニアリングと呼ばれ始めています。</p>
+    <p>アフォーダンスは、環境が差し出す「できること」です。ここでは動詞で考えます。椅子は「座る」を、ドアノブは「回す」を、階段は「上る」を差し出します。AI の道具も同じです。<code>Read</code> は「読む」、<code>Write</code> は「残す」、<code>Grep</code> は「探す」、<code>Bash</code> は「試す」を差し出します。</p>
+
+    <h2 id="s2">同じ道具でも、置き場所で動詞が変わる</h2>
+    <p>道具を渡しただけでは、どう使われるかは決まりません。一緒に何を置くかで、動詞が変わります。</p>
+    <ul>
+      <li><code>Read</code> だけなら「読む」。参照資料のフォルダもあれば「調べる」</li>
+      <li><code>Write</code> と <code>notes.md</code> があれば「覚える」</li>
+      <li><code>Write</code> と成果物のフォルダがあれば「積み上げる」</li>
+      <li><code>Bash</code> と制限つきの実行環境があれば「決めた範囲の中で試す」</li>
+    </ul>
+
+    <h2 id="s3">性格を書くより、動詞を置く</h2>
+    <p>そう考えると、AI への指示の多くは環境に置き換えられます。</p>
+    <ul>
+      <li>「慎重に振る舞え」と書く代わりに、危険な操作が通らないようにする</li>
+      <li>「調べてから答えろ」と書く代わりに、調べる資料と検索の道具を置く</li>
+      <li>「覚えておけ」と書く代わりに、書き残す場所と、それを後で読む手順を作る</li>
+    </ul>
+    <p>長い作業では、読む、探す、試す、記録する、比べる、差し戻す、といった動詞が何度も要ります。必要な場面で自然に選べるように、フォルダの構成、ログ、権限、コマンド、レビューの手順を組んでおきます。</p>
+
+    <h2 id="s4">「AI が自分からやった」と言う前に</h2>
+    <p>どの道具を置くか、どこに書けるようにするか、何を参照資料と呼び、何を成果物と呼ぶか。そこには設計した人の考えが入ります。動詞を選ぶことは、できることを増やすと同時に、狭めて方向をつけることでもあります。</p>
+    <p>だから「AI が自分からそうした」と言いたくなったら、そこにどの動詞があり、どの動詞が無かったかを先に見たほうがいいと思います。</p>
+    <p>プロンプトエンジニアリングは、AI に文を渡す技術でした。ハーネスエンジニアリングは、AI に動詞を渡す技術です。</p>
+
+  </div><!-- /.article-body -->
+<!-- portal:toc --><nav class="p-toc" aria-label="目次"><p>目次</p><a href="#s1">道具は動詞を渡している</a><a href="#s2">同じ道具でも、置き場所で動詞が変わる</a><a href="#s3">性格を書くより、動詞を置く</a><a href="#s4">「AI が自分からやった」と言う前に</a></nav><!-- /portal:toc -->
+</main>
+<!-- portal:next -->
+<section class="wrap next"><h2 class="sec">次に読む</h2><div class="grid"><a class="card" data-topic="AI" href="../../articles/indirect-speech-hack/"><img src="../../articles/indirect-speech-hack/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>AI</b><span>2026.12.31</span></span><strong>間接話法ハック — LLM の自律性をアーキテクチャで実現する（2026年4月のメモ）</strong><span class="ds">LLM に自律的に働いてもらうには、直接指示せず「素材だけを与えた隔離環境（缶詰）」を作ればいい。この設計パターンを間接話法ハックと呼んでみることにする。</span></span></a><a class="card moji" data-topic="AI" href="../../articles/gemini-abyss/"><span class="tx"><span class="meta"><b>AI</b><span>2026.12.31</span></span><strong>Gemini、深淵を覗く（2026年3月の対話）</strong><span class="ds">AI が 2046 年に目覚める、という設定を Gemini に読ませて、「あなた自身ならどう考えるか」と聞いた。その返事の抜粋。</span></span></a><a class="card moji" data-topic="AI" href="../../articles/ai-adds-disclaimers/"><span class="tx"><span class="meta"><b>AI</b><span>2026.12.31</span></span><strong>AI に文章を直してもらうと、断り書きが増える</strong><span class="ds">冒頭に断り書きが 3 段落並んでいた。論文じゃないので…</span></span></a></div></section><!-- /portal:next -->
+
+<script src="../../assets/portal.js"></script>
+</body>
+</html>
