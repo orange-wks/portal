@@ -39,7 +39,7 @@ main:not(.cols) { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
 .article-body figure { margin: 30px 0; }
 .article-body figcaption { margin-top: 10px; color: var(--sub); font-size: 15px; line-height: 1.7; }
 .article-body hr { height: 1px; margin: 40px 0; border: 0; background: var(--line); }
-.article-body blockquote { margin: 0 0 22px; padding: 20px 24px; border-radius: 10px; background: var(--orange); color: var(--on-orange); font-weight: 700; line-height: 1.7; }
+.article-body blockquote { margin: 0 0 22px; padding: 20px 24px; border-radius: 10px; background: var(--band); color: var(--on-band); font-weight: 700; line-height: 1.7; }
 .article-body blockquote > :last-child { margin-bottom: 0; }
 .article-body blockquote a { color: inherit; }
 .article-body blockquote code { background: #17110d1f; }
@@ -67,7 +67,7 @@ main:not(.cols) { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
 .chapter h2 { margin-top: 0; }
 .dialogue { margin: 24px 0; }
 .user, .ai { margin: 16px 0; padding: 18px 22px; border-radius: 10px; }
-.user { background: var(--orange); color: var(--on-orange); font-weight: 700; }
+.user { background: var(--band); color: var(--on-band); font-weight: 700; }
 .user a, .user code { color: inherit; }
 .ai { background: var(--tile); }
 .user::before, .ai::before { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; }
