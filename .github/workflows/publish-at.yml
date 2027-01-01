@@ -1,0 +1,31 @@
+name: 時刻を決めて PR をマージする（1回だけ）
+
+# publish-at/ で始まるブランチに push した時だけ動く。main には入れない。
+on:
+  push:
+    branches: ['publish-at/**']
+
+permissions:
+  contents: write
+  pull-requests: write
+  pages: write
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: '86'
+      HEAD_SHA: '3f181a5f4b99671c333a0816f55529b708a645da'
+      AT: '2027-01-01T14:00:00+09:00'
+    steps:
+      - name: 時刻まで待つ
+        run: |
+          s=$(( $(date -d "$AT" +%s) - $(date +%s) ))
+          echo "${s} 秒"
+          if [ "$s" -gt 0 ]; then sleep "$s"; fi
+      - name: マージして、サイトを作り直す
+        run: |
+          gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$PR/merge" -f merge_method=merge -f sha="$HEAD_SHA"
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
