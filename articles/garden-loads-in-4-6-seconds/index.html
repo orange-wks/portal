@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>庭が開くまで、14 秒が 4.6 秒になった</title>
+  <meta property="og:title" content="庭が開くまで、14 秒が 4.6 秒になった">
+  <meta property="og:description" content="約 60 本の小さなプログラムを、同時に組み立てるようにした…">
+  <meta property="og:image" content="https://orangewks.com/articles/garden-loads-in-4-6-seconds/poster.jpg">
+  <meta property="og:url" content="https://orangewks.com/articles/garden-loads-in-4-6-seconds/">
+  <meta property="og:type" content="article">
+  <meta name="twitter:image" content="https://orangewks.com/articles/garden-loads-in-4-6-seconds/poster.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+  <link rel="stylesheet" href="../../assets/article.css">
+  <style>
+    .article-body video { display: block; width: 100%; height: auto; border-radius: 8px; background: #05070d; }
+    .article-body figure { margin: 1.5rem 0; }
+    .article-body figcaption { color: #666; font-size: 0.88rem; margin-top: 0.5rem; }
+    .article-body .t { overflow-x: auto; }
+    .article-body .t table { width: auto; font-variant-numeric: tabular-nums; }
+    .article-body .t th, .article-body .t td { padding: 0.35rem 1rem; text-align: right; white-space: nowrap; }
+    @media (prefers-color-scheme: dark) { .article-body figcaption { color: var(--text-muted); } }
+  </style>
+</head>
+<body>
+
+<!-- portal:head -->
+<header class="bar on-orange"><a class="logo" href="../../"><img src="../../assets/orange.png" width="34" height="34" alt="">orange-wks</a><nav><a href="../../#list">記事</a><a href="../../archive.html">Archive</a></nav></header>
+<header class="hero plain"><div class="in"><div class="tx"><p class="meta"><b>開発</b><span>2027.01.01</span><span>約 1 分</span><span class="article-tag">3D</span><span class="article-tag">ブラウザ</span></p><h1>庭が開くまで、14 秒が 4.6 秒になった</h1></div></div></header>
+<!-- /portal:head -->
+
+<main class="cols">
+  <div class="article-body">
+
+<p>ブラウザで開く 3D の庭が、最初に表示されるまで 14 秒かかっていた。光や水の描き方を決める小さなプログラム（シェーダー）が約 60 本あって、どれも使う前にパソコンの中で組み立てられる。いままでは、1 本できあがるのを待ってから次に進んでいた。60 本を同時に組み立てるようにしたら、4.6 秒になった。</p>
+<p>見た目は変わっていない。そのあと庭石と町を足したので、今は 5.3 秒。</p>
+<figure><video controls muted playsinline loop preload="none" poster="poster.jpg" width="1280" height="720" src="race.mp4" aria-label="1 本ずつ組み立てる場合の 14.2 秒と、同時に組み立てる場合の 4.6 秒を並べた図の動画"></video></figure>
+
+  </div><!-- /.article-body -->
+</main>
+<!-- portal:next -->
+<section class="wrap next"><h2 class="sec">次に読む</h2><div class="grid"><a class="card moji" data-topic="開発" href="../../articles/claude-code-fast-jev-compaction/"><span class="tx"><span class="meta"><b>開発</b><span>2026.09.19</span></span><strong>fast-jev-compaction (Jev) で Claude Code の compaction を間引きに替えたら 1.4 秒</strong><span class="ds">Claude Code の compaction（context が溢れそうなときの会話圧縮）を、組込みの要約から fast-jev-compaction に替えました。Desktop app の session で 187,635 token を 33,447 token（82% 削減）に圧縮する...</span></span></a><a class="card" data-topic="開発" href="../../articles/claude-limit-qwen/"><img src="../../articles/claude-limit-qwen/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>開発</b><span>2026.04.05</span></span><strong>Claude難民になったので Alibaba Cloud に行ってみた話（Codexではなく）</strong><span class="ds">ClaudeQuotaGate の週、詫び石 $200 をもらって1時間強で $70 溶かし、Alibaba Cloud に逃げた記録。</span></span></a><a class="card" data-topic="開発" href="../../articles/security-zero-burden-2026-03/"><img src="../../articles/security-zero-burden-2026-03/card.jpg" alt="" width="760" height="424" loading="lazy"><span class="tx"><span class="meta"><b>開発</b><span>2026.03.22</span></span><strong>GlassWorm を調べたら自分のリポが丸裸だった — 半日で防御を組んだ記録</strong><span class="ds">VS Code拡張900万件汚染、GitHub履歴改竄。個人リポ17個を監査して対策を組んだ記録。</span></span></a></div></section><!-- /portal:next -->
+
+</body>
+</html>
