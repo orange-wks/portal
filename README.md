@@ -43,6 +43,19 @@ python build.py
 - `articles/<slug>/index.html`: `assets/article.css` を使う記事に、先頭、目次、「次に読む」を付ける。記事は `articles/_template.html` の形のまま書く。`<!-- portal:... -->` で囲まれた所は `build.py` が毎回書き直すので、手で直さない（題だけは、囲みの中の `<h1>` を直すとそのまま残る）
 - `articles/<slug>/card.jpg`、`hero.jpg`: `cover.png` から作る軽い画像
 
+### 時刻を決めて出す
+
+記事を `articles/` ではなく `_scheduled/<slug>/` に置き、`meta.json` に出す時刻を書いて main に入れる。
+
+```json
+"date": "2027-01-01",
+"publish_at": "2027-01-01T14:00:00+09:00"
+```
+
+`.github/workflows/publish-scheduled.yml` が、時刻に `articles/` へ移して `build.py` を実行し、公開する。起動は 6・10・14・18・22 時（日本時間）の前なので、時刻はこの 5 つから選ぶ。過ぎた時刻を書くと、main に入れた時にすぐ出る。
+
+`_scheduled/` はサイトには出ないが、このリポジトリは公開なので、GitHub では読める。
+
 ### GitHub に push する
 
 ```bash

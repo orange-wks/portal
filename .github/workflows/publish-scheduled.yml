@@ -1,0 +1,45 @@
+name: 予約した記事を公開する
+
+# _scheduled/<slug>/ の記事を、meta.json の publish_at の時刻に出す (README「時刻を決めて出す」)。
+# 定時の起動は遅れることがあるので、6・10・14・18・22 時 (日本時間) の前に起動して、時刻まで待つ。
+on:
+  schedule:
+    - cron: '17,47 20,0,4,8,12 * * *'
+  push:
+    branches: [main]
+    paths: ['_scheduled/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: publish-scheduled
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 出す時刻まで待つ
+        run: python3 scripts/publish_due.py --wait 60
+      - name: 公開する
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git pull --ff-only
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pillow==13.0.0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          before=$(git rev-parse HEAD)
+          "$RUNNER_TEMP/venv/bin/python" scripts/publish_due.py
+          if [ "$before" != "$(git rev-parse HEAD)" ]; then
+            git push origin HEAD:main
+            # この仕組みからの push だけでは Pages が作り直されないことがあるので、頼む
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi
