@@ -71,7 +71,7 @@ def load_articles():
             r, g, b = im.resize((1, 1), Image.Resampling.BOX).getpixel((0, 0))
             a['_bright'] = (r * 299 + g * 587 + b * 114) / 1000 > 110
         articles.append(a)
-    articles.sort(key=lambda a: (a.get('date', '0000-00-00'), a['_dir']), reverse=True)
+    articles.sort(key=lambda a: (a.get('date', '0000-00-00'), a.get('publish_at', ''), a['_dir']), reverse=True)
     return articles
 
 
